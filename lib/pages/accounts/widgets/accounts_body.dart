@@ -1,13 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
-import 'package:money_manager/core/utils/money_format.dart';
 import 'package:money_manager/pages/accounts/bloc/accounts_bloc.dart';
 import 'package:money_manager/pages/accounts/bloc/accounts_event.dart';
 import 'package:money_manager/pages/accounts/bloc/accounts_state.dart';
-import 'package:money_manager/pages/accounts/widgets/account_section_label.dart';
-import 'package:money_manager/pages/accounts/widgets/account_sliver.dart';
-import 'package:money_manager/themes/app_themes.dart';
+import 'package:money_manager/pages/accounts/widgets/account_group.dart';
+import 'package:money_manager/pages/accounts/widgets/accounts_net_worth.dart';
 
 class AccountsBody extends StatelessWidget {
   const AccountsBody({super.key});
@@ -29,57 +27,32 @@ class AccountsBody extends StatelessWidget {
           return Center(child: Text(context.l10n.emptyAccounts));
         }
         final locale = Localizations.localeOf(context).toString();
+        void reorder(List<int> ids) {
+          context.read<AccountsBloc>().add(AccountsReorderPressed(ids));
+        }
+
         return CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.l,
-                  AppSpacing.l,
-                  AppSpacing.l,
-                  AppSpacing.s,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.l10n.netWorth,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    Text(
-                      formatAmount(overview.netWorth, locale: locale),
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                  ],
-                ),
+              child: AccountsNetWorth(
+                netWorth: overview.netWorth,
+                locale: locale,
               ),
             ),
-            if (overview.assets.isNotEmpty) ...[
-              SliverToBoxAdapter(
-                child: AccountSectionLabel(context.l10n.assets),
-              ),
-              AccountSliver(
+            if (overview.assets.isNotEmpty)
+              AccountGroup(
                 key: const ValueKey('assets'),
+                title: context.l10n.assets,
                 lines: overview.assets,
-                onReorder: (ids) => context.read<AccountsBloc>().add(
-                  AccountsReorderPressed(ids),
-                ),
+                onReorder: reorder,
               ),
-            ],
-            if (overview.liabilities.isNotEmpty) ...[
-              SliverToBoxAdapter(
-                child: AccountSectionLabel(context.l10n.liabilities),
-              ),
-              AccountSliver(
+            if (overview.liabilities.isNotEmpty)
+              AccountGroup(
                 key: const ValueKey('liabilities'),
+                title: context.l10n.liabilities,
                 lines: overview.liabilities,
-                onReorder: (ids) => context.read<AccountsBloc>().add(
-                  AccountsReorderPressed(ids),
-                ),
+                onReorder: reorder,
               ),
-            ],
           ],
         );
       },

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/pages/record/models/amount_expression.dart';
+import 'package:money_manager/pages/record/widgets/record_keypad_key.dart';
 import 'package:money_manager/themes/app_themes.dart';
 
 class RecordKeypad extends StatelessWidget {
@@ -30,26 +30,8 @@ class RecordKeypad extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    Color operatorColor(AmountOperator op) {
-      return expression.operator == op
-          ? scheme.primary
-          : scheme.onSurfaceVariant;
-    }
-
-    Widget key(String label, VoidCallback? onPressed, {Color? color}) {
-      return SizedBox(
-        height: 48,
-        child: TextButton(
-          onPressed: onPressed,
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(color: color ?? scheme.onSurface),
-          ),
-        ),
-      );
-    }
-
+    final pending = scheme.primary;
+    final quiet = scheme.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.s,
@@ -61,34 +43,14 @@ class RecordKeypad extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: key(
-                  '+',
-                  () => onOperator(AmountOperator.add),
-                  color: operatorColor(AmountOperator.add),
+              for (final (label, operator) in _operators)
+                Expanded(
+                  child: RecordKeypadKey(
+                    label: label,
+                    color: expression.operator == operator ? pending : quiet,
+                    onPressed: () => onOperator(operator),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: key(
-                  '−',
-                  () => onOperator(AmountOperator.subtract),
-                  color: operatorColor(AmountOperator.subtract),
-                ),
-              ),
-              Expanded(
-                child: key(
-                  '×',
-                  () => onOperator(AmountOperator.multiply),
-                  color: operatorColor(AmountOperator.multiply),
-                ),
-              ),
-              Expanded(
-                child: key(
-                  '÷',
-                  () => onOperator(AmountOperator.divide),
-                  color: operatorColor(AmountOperator.divide),
-                ),
-              ),
             ],
           ),
           Row(
@@ -98,32 +60,38 @@ class RecordKeypad extends StatelessWidget {
                 flex: 3,
                 child: Column(
                   children: [
+                    for (final row in _digits)
+                      Row(
+                        children: [
+                          for (final digit in row)
+                            Expanded(
+                              child: RecordKeypadKey(
+                                label: digit,
+                                onPressed: () => onDigit(digit),
+                              ),
+                            ),
+                        ],
+                      ),
                     Row(
                       children: [
-                        Expanded(child: key('1', () => onDigit('1'))),
-                        Expanded(child: key('2', () => onDigit('2'))),
-                        Expanded(child: key('3', () => onDigit('3'))),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(child: key('4', () => onDigit('4'))),
-                        Expanded(child: key('5', () => onDigit('5'))),
-                        Expanded(child: key('6', () => onDigit('6'))),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(child: key('7', () => onDigit('7'))),
-                        Expanded(child: key('8', () => onDigit('8'))),
-                        Expanded(child: key('9', () => onDigit('9'))),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(child: key('0', () => onDigit('0'))),
-                        Expanded(child: key('.', onDecimal)),
-                        Expanded(child: key('00', onDoubleZero)),
+                        Expanded(
+                          child: RecordKeypadKey(
+                            label: '0',
+                            onPressed: () => onDigit('0'),
+                          ),
+                        ),
+                        Expanded(
+                          child: RecordKeypadKey(
+                            label: '.',
+                            onPressed: onDecimal,
+                          ),
+                        ),
+                        Expanded(
+                          child: RecordKeypadKey(
+                            label: '00',
+                            onPressed: onDoubleZero,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -132,9 +100,17 @@ class RecordKeypad extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    key('C', onClear, color: scheme.onSurfaceVariant),
-                    key('←', onBackspace, color: scheme.onSurfaceVariant),
-                    _CommitKey(
+                    RecordKeypadKey(
+                      label: 'C',
+                      color: quiet,
+                      onPressed: onClear,
+                    ),
+                    RecordKeypadKey(
+                      label: '←',
+                      color: quiet,
+                      onPressed: onBackspace,
+                    ),
+                    RecordCommitKey(
                       calculating: expression.hasOperator,
                       onEquals: onEquals,
                       onSubmit: onSubmit,
@@ -150,57 +126,15 @@ class RecordKeypad extends StatelessWidget {
   }
 }
 
-class _CommitKey extends StatelessWidget {
-  final bool calculating;
-  final VoidCallback onEquals;
-  final VoidCallback onSubmit;
-  static const _height = 96.0;
-  static const _maxWidth = 72.0;
+const _operators = [
+  ('+', AmountOperator.add),
+  ('−', AmountOperator.subtract),
+  ('×', AmountOperator.multiply),
+  ('÷', AmountOperator.divide),
+];
 
-  const _CommitKey({
-    required this.calculating,
-    required this.onEquals,
-    required this.onSubmit,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth < _maxWidth
-            ? constraints.maxWidth
-            : _maxWidth;
-        return SizedBox(
-          height: _height,
-          width: double.infinity,
-          child: Align(
-            child: SizedBox(
-              width: width,
-              height: _height,
-              child: Tooltip(
-                message: calculating ? context.l10n.equals : context.l10n.save,
-                child: FilledButton(
-                  onPressed: calculating ? onEquals : onSubmit,
-                  style: FilledButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.m),
-                    ),
-                  ),
-                  child: calculating
-                      ? Text(
-                          '=',
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(color: scheme.onPrimary),
-                        )
-                      : const Icon(Icons.check),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
+const _digits = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+];

@@ -2,14 +2,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
-import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/pages/categories/bloc/categories_bloc.dart';
 import 'package:money_manager/pages/categories/bloc/categories_event.dart';
 import 'package:money_manager/pages/categories/bloc/categories_state.dart';
-import 'package:money_manager/pages/categories/widgets/category_icon_choice.dart';
+import 'package:money_manager/pages/categories/widgets/category_form_actions.dart';
+import 'package:money_manager/pages/categories/widgets/category_form_fields.dart';
 import 'package:money_manager/themes/app_themes.dart';
-import 'package:money_manager/themes/account_book_palette.dart';
 import 'package:money_manager/widgets/confirm_delete_dialog.dart';
 
 class CategoryFormBody extends StatefulWidget {
@@ -98,71 +98,29 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
         return ListView(
           padding: const EdgeInsets.all(AppSpacing.l),
           children: [
-            Text(
-              context.l10n.name,
-              style: Theme.of(context).textTheme.labelLarge,
+            CategoryFormFields(
+              name: _name,
+              editing: editing,
+              type: _type,
+              icon: _icon,
+              error: _error,
+              onType: (type) {
+                final categories = context
+                    .read<CategoriesBloc>()
+                    .state
+                    .categories;
+                setState(() {
+                  _type = type;
+                  _sortOrder = _nextSortOrder(categories, type);
+                });
+              },
+              onIcon: (icon) => setState(() => _icon = icon),
             ),
-            const SizedBox(height: AppSpacing.s),
-            TextField(controller: _name),
-            const SizedBox(height: AppSpacing.xl),
-            if (!editing)
-              SegmentedButton<CategoryKind>(
-                segments: [
-                  ButtonSegment(
-                    value: CategoryKind.expense,
-                    label: Text(context.l10n.expense),
-                  ),
-                  ButtonSegment(
-                    value: CategoryKind.income,
-                    label: Text(context.l10n.income),
-                  ),
-                ],
-                selected: {_type},
-                onSelectionChanged: (value) {
-                  final type = value.first;
-                  final categories = context
-                      .read<CategoriesBloc>()
-                      .state
-                      .categories;
-                  setState(() {
-                    _type = type;
-                    _sortOrder = _nextSortOrder(categories, type);
-                  });
-                },
-              ),
-            const SizedBox(height: AppSpacing.xl),
-            Text(
-              context.l10n.icon,
-              style: Theme.of(context).textTheme.labelLarge,
+            CategoryFormActions(
+              editing: editing,
+              onSave: _save,
+              onDelete: _delete,
             ),
-            const SizedBox(height: AppSpacing.s),
-            Wrap(
-              spacing: AppSpacing.s,
-              runSpacing: AppSpacing.s,
-              children: [
-                for (final key in AccountBookPalette.iconKeys)
-                  CategoryIconChoice(
-                    iconKey: key,
-                    selected: key == _icon,
-                    color: context.accountBookColor(
-                      income: _type == CategoryKind.income,
-                    ),
-                    onPressed: () => setState(() => _icon = key),
-                  ),
-              ],
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: AppSpacing.m),
-              Text(
-                _error!,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: Theme.of(context).colorScheme.error),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.xl),
-            FilledButton(onPressed: _save, child: Text(context.l10n.save)),
-            if (editing)
-              TextButton(onPressed: _delete, child: Text(context.l10n.delete)),
           ],
         );
       },

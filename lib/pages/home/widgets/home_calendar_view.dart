@@ -7,7 +7,7 @@ import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/enums/first_day_of_week.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/account_book_calendar.dart';
-import 'package:money_manager/widgets/transaction_item.dart';
+import 'package:money_manager/widgets/transaction_list.dart';
 
 class HomeCalendarView extends StatelessWidget {
   final DateTime month;

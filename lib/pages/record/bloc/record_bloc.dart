@@ -11,7 +11,6 @@ import 'package:money_manager/services/account_book_service.dart';
 
 class RecordBloc extends Bloc<RecordEvent, RecordState> {
   final AccountBookService _accountBook;
-  final DateTime Function() _now;
   int? _transactionId;
   TransactionType? _initialType;
   int? _initialAccountId;
@@ -22,8 +21,7 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
   List<CategoryModel> _categoryRows = const [];
 
   RecordBloc({required this._accountBook, DateTime Function()? now})
-    : _now = now ?? DateTime.now,
-      super(RecordState(date: (now ?? DateTime.now)())) {
+    : super(RecordState(date: (now ?? DateTime.now)())) {
     on<RecordInitialized>(_onInitialized);
     on<RecordTypeSelected>(_onTypeSelected);
     on<RecordDateSelected>(_onDateSelected);
@@ -91,13 +89,7 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
       categoryId = null;
       clearCategory = true;
     } else {
-      CategoryModel? selected;
-      for (final item in _categoryRows) {
-        if (item.id == categoryId) {
-          selected = item;
-          break;
-        }
-      }
+      final selected = _category(categoryId);
       if (selected != null && selected.type.name != next.name) {
         categoryId = null;
         clearCategory = true;
@@ -117,75 +109,39 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
   }
 
   void _onDateSelected(RecordDateSelected event, Emitter<RecordState> emit) {
-    emit(
-      state.copyWith(
-        date: event.date,
-        error: RecordError.none,
-        status: RecordStatus.success,
-      ),
-    );
+    _accept(emit, state.copyWith(date: event.date));
   }
 
   void _onNoteChanged(RecordNoteChanged event, Emitter<RecordState> emit) {
-    emit(
-      state.copyWith(
-        note: event.note,
-        error: RecordError.none,
-        status: RecordStatus.success,
-      ),
-    );
+    _accept(emit, state.copyWith(note: event.note));
   }
 
   void _onAccountSelected(
     RecordAccountSelected event,
     Emitter<RecordState> emit,
   ) {
-    emit(
-      state.copyWith(
-        accountId: event.accountId,
-        error: RecordError.none,
-        status: RecordStatus.success,
-      ),
-    );
+    _accept(emit, state.copyWith(accountId: event.accountId));
   }
 
   void _onCategorySelected(
     RecordCategorySelected event,
     Emitter<RecordState> emit,
   ) {
-    emit(
-      state.copyWith(
-        categoryId: event.categoryId,
-        error: RecordError.none,
-        status: RecordStatus.success,
-      ),
-    );
+    _accept(emit, state.copyWith(categoryId: event.categoryId));
   }
 
   void _onFromSelected(
     RecordTransferFromSelected event,
     Emitter<RecordState> emit,
   ) {
-    emit(
-      state.copyWith(
-        fromId: event.accountId,
-        error: RecordError.none,
-        status: RecordStatus.success,
-      ),
-    );
+    _accept(emit, state.copyWith(fromId: event.accountId));
   }
 
   void _onToSelected(
     RecordTransferToSelected event,
     Emitter<RecordState> emit,
   ) {
-    emit(
-      state.copyWith(
-        toId: event.accountId,
-        error: RecordError.none,
-        status: RecordStatus.success,
-      ),
-    );
+    _accept(emit, state.copyWith(toId: event.accountId));
   }
 
   void _onDigit(RecordDigitPressed event, Emitter<RecordState> emit) {
@@ -227,13 +183,11 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
   }
 
   void _edit(Emitter<RecordState> emit, AmountExpression next) {
-    emit(
-      state.copyWith(
-        expression: next,
-        error: RecordError.none,
-        status: RecordStatus.success,
-      ),
-    );
+    _accept(emit, state.copyWith(expression: next));
+  }
+
+  void _accept(Emitter<RecordState> emit, RecordState next) {
+    emit(next.copyWith(error: RecordError.none, status: RecordStatus.success));
   }
 
   Future<void> _onSave(
@@ -302,58 +256,81 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
       for (final account in _accountRows)
         if (account.isActive) account,
     ];
-    var next = current;
+    final opened = _applyOpening(current);
+    final edited = _applyExisting(opened);
+    final filled = _applyDefaultAccounts(edited, loaded);
+    return _withCategories(filled, loaded);
+  }
 
-    if (!_opened) {
-      _opened = true;
-      next = next.copyWith(
-        type: _initialType ?? TransactionType.expense,
-        accountId: _initialAccountId,
-        fromId: _initialAccountId,
-      );
+  RecordState _applyOpening(RecordState current) {
+    if (_opened) {
+      return current;
     }
+    _opened = true;
+    return current.copyWith(
+      type: _initialType ?? TransactionType.expense,
+      accountId: _initialAccountId,
+      fromId: _initialAccountId,
+    );
+  }
 
-    if (!_existingReady && _transactionId != null) {
-      TransactionModel? existing;
-      for (final item in _transactionRows) {
-        if (item.id == _transactionId) {
-          existing = item;
-          break;
-        }
-      }
-      if (existing == null) {
-        _existingReady = true;
-      } else {
-        next = next.copyWith(
-          type: existing.type,
-          date: existing.date,
-          note: existing.note,
-          accountId: existing.accountId,
-          clearAccountId: existing.accountId == null,
-          categoryId: existing.categoryId,
-          clearCategoryId: existing.categoryId == null,
-          fromId: existing.fromAccountId,
-          clearFromId: existing.fromAccountId == null,
-          toId: existing.toAccountId,
-          clearToId: existing.toAccountId == null,
-          expression: AmountExpression.fromMinor(
-            (existing.amount * 100).round(),
-          ),
-        );
-        _existingReady = true;
+  RecordState _applyExisting(RecordState current) {
+    if (_existingReady || _transactionId == null) {
+      return current;
+    }
+    final existing = _transaction(_transactionId);
+    _existingReady = true;
+    if (existing == null) {
+      return current;
+    }
+    return current.copyWith(
+      type: existing.type,
+      date: existing.date,
+      note: existing.note,
+      accountId: existing.accountId,
+      clearAccountId: existing.accountId == null,
+      categoryId: existing.categoryId,
+      clearCategoryId: existing.categoryId == null,
+      fromId: existing.fromAccountId,
+      clearFromId: existing.fromAccountId == null,
+      toId: existing.toAccountId,
+      clearToId: existing.toAccountId == null,
+      expression: AmountExpression.fromMinor((existing.amount * 100).round()),
+    );
+  }
+
+  RecordState _applyDefaultAccounts(
+    RecordState current,
+    List<AccountModel> loaded,
+  ) {
+    if (_transactionId != null || loaded.isEmpty) {
+      return current;
+    }
+    final withAccount =
+        current.type == TransactionType.transfer || current.accountId != null
+        ? current
+        : current.copyWith(accountId: _accountOn(loaded, _initialAccountId));
+    return withAccount.copyWith(
+      fromId: withAccount.fromId ?? _accountOn(loaded, _initialAccountId),
+    );
+  }
+
+  CategoryModel? _category(int? id) {
+    for (final item in _categoryRows) {
+      if (item.id == id) {
+        return item;
       }
     }
+    return null;
+  }
 
-    if (_transactionId == null && loaded.isNotEmpty) {
-      if (next.type != TransactionType.transfer && next.accountId == null) {
-        next = next.copyWith(accountId: _accountOn(loaded, _initialAccountId));
+  TransactionModel? _transaction(int? id) {
+    for (final item in _transactionRows) {
+      if (item.id == id) {
+        return item;
       }
-      next = next.copyWith(
-        fromId: next.fromId ?? _accountOn(loaded, _initialAccountId),
-      );
     }
-
-    return _withCategories(next, loaded);
+    return null;
   }
 
   RecordState _withCategories(RecordState current, List<AccountModel> loaded) {

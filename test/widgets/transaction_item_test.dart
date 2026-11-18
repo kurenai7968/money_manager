@@ -11,6 +11,7 @@ import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/themes/account_book_palette.dart';
 import 'package:money_manager/widgets/app_tab_bar.dart';
 import 'package:money_manager/widgets/transaction_item.dart';
+import 'package:money_manager/widgets/transaction_list.dart';
 
 import '../support/pump_app.dart';
 

@@ -3,12 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/blocs/app_setting_bloc/app_setting_bloc.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/core/utils/cached_date_format.dart';
-import 'package:money_manager/l10n/app_localizations.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/pages/record/bloc/record_bloc.dart';
 import 'package:money_manager/pages/record/bloc/record_event.dart';
 import 'package:money_manager/pages/record/bloc/record_state.dart';
 import 'package:money_manager/pages/record/widgets/record_date_dialog.dart';
+import 'package:money_manager/pages/record/widgets/record_type_bar.dart';
 import 'package:money_manager/widgets/base_app_bar.dart';
 import 'package:money_manager/widgets/confirm_delete_dialog.dart';
 
@@ -16,7 +15,8 @@ class RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
   const RecordAppBar({super.key});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 48);
+  Size get preferredSize =>
+      const Size.fromHeight(kToolbarHeight + RecordTypeBar.height);
 
   @override
   Widget build(BuildContext context) {
@@ -26,50 +26,30 @@ class RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
           previous.date != current.date ||
           previous.transactionId != current.transactionId ||
           previous.type != current.type,
-      builder: (context, state) => BaseAppBar(
-        title: TextButton(
-          onPressed: () => _pickDate(context),
-          child: Text(
-            _title(locale, state.date),
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-        ),
-        actions: [
-          if (state.transactionId != null)
-            TextButton(
-              onPressed: () => _delete(context),
-              child: Text(context.l10n.delete),
+      builder: (context, state) {
+        return BaseAppBar(
+          title: TextButton(
+            onPressed: () => _pickDate(context),
+            child: Text(
+              _title(locale, state.date),
+              style: Theme.of(context).textTheme.titleLarge,
             ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(48),
-          child: Row(
-            children: [
-              for (final type in TransactionType.values)
-                Expanded(
-                  child: TextButton(
-                    onPressed: () => context.read<RecordBloc>().add(
-                      RecordTypeSelected(type),
-                    ),
-                    child: Text(
-                      _typeLabel(context.l10n, type),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: state.type == type
-                            ? Theme.of(context).colorScheme.primary
-                            : Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontWeight: state.type == type
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
           ),
-        ),
-      ),
+          actions: [
+            if (state.transactionId != null)
+              TextButton(
+                onPressed: () => _delete(context),
+                child: Text(context.l10n.delete),
+              ),
+          ],
+          bottom: RecordTypeBar(
+            selected: state.type,
+            onSelected: (type) {
+              context.read<RecordBloc>().add(RecordTypeSelected(type));
+            },
+          ),
+        );
+      },
     );
   }
 
@@ -109,12 +89,4 @@ String _title(String locale, DateTime date) {
   return locale.startsWith('zh')
       ? cachedDateFormat(locale, 'M月d日').format(date)
       : cachedMonthDay(locale).format(date);
-}
-
-String _typeLabel(AppLocalizations l10n, TransactionType value) {
-  return switch (value) {
-    TransactionType.expense => l10n.expense,
-    TransactionType.income => l10n.income,
-    TransactionType.transfer => l10n.transfer,
-  };
 }

@@ -1,15 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:money_manager/core/extensions/context_extension.dart';
-import 'package:money_manager/core/utils/money_format.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/pages/accounts/bloc/account_detail_bloc.dart';
-import 'package:money_manager/pages/accounts/bloc/account_detail_state.dart';
 import 'package:money_manager/pages/accounts/bloc/account_detail_event.dart';
-import 'package:money_manager/routes/app_routes.dart';
-import 'package:money_manager/themes/app_themes.dart';
-import 'package:money_manager/widgets/transaction_item.dart';
+import 'package:money_manager/pages/accounts/bloc/account_detail_state.dart';
+import 'package:money_manager/pages/accounts/widgets/account_balance_header.dart';
+import 'package:money_manager/pages/accounts/widgets/account_transfer_button.dart';
+import 'package:money_manager/widgets/transaction_list.dart';
 
 class AccountDetailBody extends StatelessWidget {
   final int accountId;
@@ -32,7 +29,6 @@ class AccountDetailBody extends StatelessWidget {
           return const SizedBox.shrink();
         }
         final locale = Localizations.localeOf(context).toString();
-        final isCredit = account.type == AccountType.credit;
         void reload() {
           context.read<AccountDetailBloc>().add(
             const AccountDetailInitialized(),
@@ -42,27 +38,10 @@ class AccountDetailBody extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.l),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    isCredit ? context.l10n.owed : context.l10n.balance,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  Text(
-                    formatAmount(state.balance, locale: locale),
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: isCredit
-                          ? Theme.of(context).colorScheme.primary
-                          : null,
-                    ),
-                  ),
-                ],
-              ),
+            AccountBalanceHeader(
+              credit: account.type == AccountType.credit,
+              balance: state.balance,
+              locale: locale,
             ),
             Expanded(
               child: TransactionList(
@@ -73,27 +52,7 @@ class AccountDetailBody extends StatelessWidget {
                 onReturned: reload,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.l),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () async {
-                    await context.push(
-                      AppRoutes.recordLocation(
-                        type: TransactionType.transfer.name,
-                        from: account.id,
-                      ),
-                    );
-                    if (!context.mounted) {
-                      return;
-                    }
-                    reload();
-                  },
-                  child: Text(context.l10n.transfer),
-                ),
-              ),
-            ),
+            AccountTransferButton(accountId: account.id, onReturned: reload),
           ],
         );
       },
