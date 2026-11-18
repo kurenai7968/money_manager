@@ -15,7 +15,6 @@ class AppSettingBloc extends Bloc<AppSettingEvent, AppSettingState> {
     on<AppSettingThemeModeChanged>(_onAppSettingThemeModeChanged);
     on<AppSettingFirstDayOfWeekChanged>(_onAppSettingFirstDayOfWeekChanged);
     on<AppSettingColorPairChanged>(_onAppSettingColorPairChanged);
-    add(const AppSettingInitialized());
   }
 
   Future<void> _onAppSettingInitialized(

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/blocs/app_setting_bloc/app_setting_bloc.dart';
+import 'package:money_manager/blocs/app_setting_bloc/app_setting_event.dart';
 import 'package:money_manager/database/shared_preferences/shared_preference_store.dart';
 import 'package:money_manager/database/sqlite/app_database.dart';
 import 'package:money_manager/repositories/account_repository.dart';
@@ -43,7 +44,8 @@ class AppProviders extends StatelessWidget {
       ],
       child: BlocProvider(
         create: (context) =>
-            AppSettingBloc(appSettingRepository: context.read()),
+            AppSettingBloc(appSettingRepository: context.read())
+              ..add(const AppSettingInitialized()),
         child: child,
       ),
     );

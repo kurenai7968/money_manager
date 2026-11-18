@@ -11,17 +11,6 @@ abstract final class AccountBookPalette {
   static const green = Color(0xFF0E7A42);
   static const slate = Color(0xFF3F4A57);
 
-  static const colorKeys = [
-    'coral',
-    'red',
-    'blue',
-    'amber',
-    'teal',
-    'pink',
-    'green',
-    'slate',
-  ];
-
   static const iconKeys = [
     'food',
     'transit',
@@ -53,15 +42,6 @@ abstract final class AccountBookPalette {
     AccountBookColor expenseColor = AccountBookColor.red,
   }) {
     return of(income ? incomeColor : expenseColor);
-  }
-
-  static Color color(String key) {
-    for (final color in AccountBookColor.values) {
-      if (color.name == key) {
-        return of(color);
-      }
-    }
-    return coral;
   }
 
   static IconData icon(String key) {

@@ -1,21 +1,6 @@
 import 'package:intl/intl.dart';
 
-final _amountPattern = RegExp(r'^(-)?(\d+)(?:\.(\d{1,2}))?$');
 final _decimalPatterns = <String, NumberFormat>{};
-
-double? parseAmount(String text) {
-  final normalized = text.trim().replaceAll(',', '');
-  if (normalized.isEmpty) return 0;
-  final match = _amountPattern.firstMatch(normalized);
-  if (match == null) return null;
-  final whole = int.parse(match.group(2)!);
-  final fractionText = match.group(3);
-  final fraction = fractionText == null
-      ? 0
-      : int.parse(fractionText.padRight(2, '0'));
-  final amount = whole + fraction / 100;
-  return match.group(1) == null ? amount : -amount;
-}
 
 String formatAmount(
   double amount, {

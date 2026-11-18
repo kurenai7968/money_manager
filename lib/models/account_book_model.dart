@@ -14,18 +14,6 @@ class AccountBookModel extends Equatable {
     required this.transactions,
   });
 
-  AccountBookModel copyWith({
-    AccountModel? account,
-    double? balance,
-    List<TransactionModel>? transactions,
-  }) {
-    return AccountBookModel(
-      account: account ?? this.account,
-      balance: balance ?? this.balance,
-      transactions: transactions ?? this.transactions,
-    );
-  }
-
   @override
   List<Object?> get props => [account, balance, transactions];
 }

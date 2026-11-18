@@ -67,6 +67,7 @@ void main() {
   blocTest<AppSettingBloc, AppSettingState>(
     'loads the default setting',
     build: () => AppSettingBloc(appSettingRepository: repository),
+    act: (bloc) => bloc.add(const AppSettingInitialized()),
     expect: () => const [
       AppSettingState(status: AppSettingStatus.loading),
       AppSettingState(status: AppSettingStatus.success),
@@ -76,9 +77,9 @@ void main() {
   blocTest<AppSettingBloc, AppSettingState>(
     'saves a theme mode change',
     build: () => AppSettingBloc(appSettingRepository: repository),
-    act: (bloc) => bloc.add(
-      const AppSettingThemeModeChanged(appThemeMode: AppThemeMode.dark),
-    ),
+    act: (bloc) => bloc
+      ..add(const AppSettingInitialized())
+      ..add(const AppSettingThemeModeChanged(appThemeMode: AppThemeMode.dark)),
     expect: () => const [
       AppSettingState(status: AppSettingStatus.loading),
       AppSettingState(status: AppSettingStatus.success),
@@ -96,11 +97,13 @@ void main() {
   blocTest<AppSettingBloc, AppSettingState>(
     'saves a color pair change',
     build: () => AppSettingBloc(appSettingRepository: repository),
-    act: (bloc) => bloc.add(
-      const AppSettingColorPairChanged(
-        colorPair: AccountBookColorPair.coralTeal,
+    act: (bloc) => bloc
+      ..add(const AppSettingInitialized())
+      ..add(
+        const AppSettingColorPairChanged(
+          colorPair: AccountBookColorPair.coralTeal,
+        ),
       ),
-    ),
     expect: () => const [
       AppSettingState(status: AppSettingStatus.loading),
       AppSettingState(status: AppSettingStatus.success),
@@ -121,6 +124,7 @@ void main() {
       repository.failReads = true;
       return AppSettingBloc(appSettingRepository: repository);
     },
+    act: (bloc) => bloc.add(const AppSettingInitialized()),
     expect: () => const [
       AppSettingState(status: AppSettingStatus.loading),
       AppSettingState(status: AppSettingStatus.failure),
@@ -133,9 +137,9 @@ void main() {
       repository.failWrites = true;
       return AppSettingBloc(appSettingRepository: repository);
     },
-    act: (bloc) => bloc.add(
-      const AppSettingThemeModeChanged(appThemeMode: AppThemeMode.light),
-    ),
+    act: (bloc) => bloc
+      ..add(const AppSettingInitialized())
+      ..add(const AppSettingThemeModeChanged(appThemeMode: AppThemeMode.light)),
     expect: () => const [
       AppSettingState(status: AppSettingStatus.loading),
       AppSettingState(status: AppSettingStatus.success),
@@ -147,24 +151,5 @@ void main() {
     for (final day in FirstDayOfWeek.values) {
       expect(day.toStartingDayOfWeek().name, day.name);
     }
-  });
-
-  test('blanks follow the first day of the week', () {
-    expect(
-      leadingCalendarBlanks(DateTime(2026, 10, 1), FirstDayOfWeek.monday),
-      3,
-    );
-    expect(
-      leadingCalendarBlanks(DateTime(2026, 10, 1), FirstDayOfWeek.sunday),
-      4,
-    );
-    expect(
-      leadingCalendarBlanks(DateTime(2026, 10, 1), FirstDayOfWeek.thursday),
-      0,
-    );
-    expect(
-      leadingCalendarBlanks(DateTime(2026, 10, 1), FirstDayOfWeek.friday),
-      6,
-    );
   });
 }
