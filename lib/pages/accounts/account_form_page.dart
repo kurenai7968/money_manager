@@ -18,10 +18,8 @@ class AccountFormPage extends StatelessWidget {
     return BlocSelector<AppSettingBloc, AppSettingState, AppSettingModel>(
       selector: (state) => state.appSetting,
       builder: (context, appSetting) {
-        final languageCode = categoryLanguageCodeFor(
-          appSetting.locale ?? Localizations.localeOf(context),
-        );
         final locale = context.formatLocale(appSetting);
+        final languageCode = categoryLanguageCodeFor(locale);
         return BlocProvider(
           create: (context) =>
               AccountFormBloc(

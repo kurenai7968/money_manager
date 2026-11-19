@@ -35,12 +35,8 @@ extension ContextExtension on BuildContext {
     return categoryLanguageCodeFor(Localizations.localeOf(this));
   }
 
-  String formatLocale(AppSettingModel setting) {
-    final stored = setting.locale;
-    if (stored != null) {
-      return stored.toString();
-    }
-    return Localizations.localeOf(this).toString();
+  Locale formatLocale(AppSettingModel setting) {
+    return setting.locale ?? Localizations.localeOf(this);
   }
 
   AppSettingModel get appSetting {

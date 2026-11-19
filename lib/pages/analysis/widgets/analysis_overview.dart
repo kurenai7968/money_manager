@@ -7,7 +7,7 @@ import 'package:money_manager/themes/app_themes.dart';
 
 class AnalysisOverview extends StatelessWidget {
   final AnalysisRollup rollup;
-  final String locale;
+  final Locale locale;
 
   const AnalysisOverview({
     required this.rollup,

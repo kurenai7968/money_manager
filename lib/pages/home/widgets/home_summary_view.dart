@@ -16,7 +16,7 @@ class HomeSummaryView extends StatelessWidget {
   final List<DayAccountBook> days;
   final List<CategoryModel> categories;
   final List<AccountModel> accounts;
-  final String locale;
+  final Locale locale;
   final EdgeInsets listPadding;
   final VoidCallback onRecordReturned;
 

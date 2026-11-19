@@ -13,7 +13,7 @@ class AccountDetailBody extends StatelessWidget {
   final List<DayAccountBook> days;
   final List<CategoryModel> categories;
   final List<AccountModel> accounts;
-  final String locale;
+  final Locale locale;
   final VoidCallback onReturned;
 
   const AccountDetailBody({

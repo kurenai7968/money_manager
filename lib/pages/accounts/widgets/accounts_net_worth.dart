@@ -5,7 +5,7 @@ import 'package:money_manager/themes/app_themes.dart';
 
 class AccountsNetWorth extends StatelessWidget {
   final double netWorth;
-  final String locale;
+  final Locale locale;
 
   const AccountsNetWorth({
     required this.netWorth,

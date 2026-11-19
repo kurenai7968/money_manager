@@ -8,7 +8,7 @@ import 'package:money_manager/widgets/account_book_calendar.dart';
 class RecordDateDialog extends StatefulWidget {
   final DateTime initial;
   final FirstDayOfWeek firstDayOfWeek;
-  final String locale;
+  final Locale locale;
 
   const RecordDateDialog({
     required this.initial,

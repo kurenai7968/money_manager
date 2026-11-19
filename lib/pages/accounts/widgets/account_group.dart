@@ -6,7 +6,7 @@ import 'package:money_manager/pages/accounts/widgets/account_sliver.dart';
 class AccountGroup extends StatelessWidget {
   final String title;
   final List<AccountLine> lines;
-  final String locale;
+  final Locale locale;
   final ValueChanged<List<int>> onReorder;
 
   const AccountGroup({

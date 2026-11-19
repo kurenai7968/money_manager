@@ -17,7 +17,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final int? selectedAccountId;
   final DateTime month;
   final HomeView view;
-  final String locale;
+  final Locale locale;
   final ValueChanged<int?> onAccountSelected;
   final ValueChanged<int> onMonthShifted;
   final ValueChanged<DateTime> onMonthSelected;

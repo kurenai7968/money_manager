@@ -16,7 +16,7 @@ class HomeCalendarView extends StatelessWidget {
   final List<AccountModel> accounts;
   final DateTime? selectedDay;
   final FirstDayOfWeek firstDayOfWeek;
-  final String locale;
+  final Locale locale;
   final ValueChanged<DateTime> onSelect;
   final EdgeInsets listPadding;
   final VoidCallback onRecordReturned;

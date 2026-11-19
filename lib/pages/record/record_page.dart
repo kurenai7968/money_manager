@@ -61,7 +61,7 @@ class RecordPage extends StatelessWidget {
 }
 
 class _RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String locale;
+  final Locale locale;
   final FirstDayOfWeek firstDayOfWeek;
 
   const _RecordAppBar({required this.locale, required this.firstDayOfWeek});

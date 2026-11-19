@@ -12,7 +12,7 @@ class AnalysisBreakdown extends StatelessWidget {
   final AnalysisRollup rollup;
   final List<CategoryModel> categories;
   final List<AccountModel> accounts;
-  final String locale;
+  final Locale locale;
 
   const AnalysisBreakdown({
     required this.rollup,

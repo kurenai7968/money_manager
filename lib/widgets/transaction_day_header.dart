@@ -7,7 +7,7 @@ import 'package:money_manager/themes/app_themes.dart';
 class TransactionDayHeader extends StatelessWidget {
   final DateTime day;
   final double expense;
-  final String locale;
+  final Locale locale;
   final bool first;
   final bool collapsed;
   final VoidCallback onToggle;

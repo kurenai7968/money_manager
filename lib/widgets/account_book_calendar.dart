@@ -11,7 +11,7 @@ class AccountBookCalendar extends StatelessWidget {
   final DateTime focusedDay;
   final DateTime? selectedDay;
   final FirstDayOfWeek firstDayOfWeek;
-  final String locale;
+  final Locale locale;
   final void Function(DateTime selectedDay, DateTime focusedDay) onDaySelected;
   final ValueChanged<DateTime>? onPageChanged;
   final Widget? Function(BuildContext context, DateTime day)? dayDetail;
@@ -59,7 +59,7 @@ class AccountBookCalendar extends StatelessWidget {
     final focused = _clamp(focusedDay);
 
     return TableCalendar<void>(
-      locale: locale,
+      locale: locale.toString(),
       firstDay: firstDay,
       lastDay: lastDay,
       focusedDay: focused,

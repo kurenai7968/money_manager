@@ -10,7 +10,7 @@ sealed class AccountFormEvent extends Equatable {
 class AccountFormInitialized extends AccountFormEvent {
   final int? accountId;
   final String languageCode;
-  final String locale;
+  final Locale locale;
 
   const AccountFormInitialized({
     required this.languageCode,

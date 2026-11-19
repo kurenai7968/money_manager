@@ -12,7 +12,7 @@ class AccountRow extends StatelessWidget {
   final AccountModel account;
   final double balance;
   final int index;
-  final String locale;
+  final Locale locale;
 
   const AccountRow({
     required this.account,

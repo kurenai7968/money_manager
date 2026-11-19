@@ -8,7 +8,7 @@ class AccountsBody extends StatelessWidget {
   final List<AccountLine> assets;
   final List<AccountLine> liabilities;
   final double netWorth;
-  final String locale;
+  final Locale locale;
   final ValueChanged<List<int>> onReorder;
 
   const AccountsBody({

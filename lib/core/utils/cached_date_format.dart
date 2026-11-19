@@ -1,25 +1,28 @@
+import 'dart:ui';
+
 import 'package:intl/intl.dart';
 
 final _formats = <String, DateFormat>{};
 
-DateFormat cachedDateFormat(String locale, String pattern) {
+DateFormat cachedDateFormat(Locale locale, String pattern) {
+  final name = locale.toString();
   return _formats.putIfAbsent(
-    '$locale|$pattern',
-    () => DateFormat(pattern, locale),
+    '$name|$pattern',
+    () => DateFormat(pattern, name),
   );
 }
 
-DateFormat cachedYearMonth(String locale) {
-  return _formats.putIfAbsent('$locale|yMMMM', () => DateFormat.yMMMM(locale));
+DateFormat cachedYearMonth(Locale locale) {
+  final name = locale.toString();
+  return _formats.putIfAbsent('$name|yMMMM', () => DateFormat.yMMMM(name));
 }
 
-DateFormat cachedMonthDay(String locale) {
-  return _formats.putIfAbsent('$locale|MMMd', () => DateFormat.MMMd(locale));
+DateFormat cachedMonthDay(Locale locale) {
+  final name = locale.toString();
+  return _formats.putIfAbsent('$name|MMMd', () => DateFormat.MMMd(name));
 }
 
-DateFormat cachedYearMonthDay(String locale) {
-  return _formats.putIfAbsent(
-    '$locale|yMMMEd',
-    () => DateFormat.yMMMEd(locale),
-  );
+DateFormat cachedYearMonthDay(Locale locale) {
+  final name = locale.toString();
+  return _formats.putIfAbsent('$name|yMMMEd', () => DateFormat.yMMMEd(name));
 }

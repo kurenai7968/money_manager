@@ -6,7 +6,7 @@ import 'package:money_manager/themes/app_themes.dart';
 class HomeMonthTotals extends StatelessWidget {
   final double income;
   final double expense;
-  final String locale;
+  final Locale locale;
 
   const HomeMonthTotals({
     required this.income,

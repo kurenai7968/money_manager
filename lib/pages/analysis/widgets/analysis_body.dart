@@ -10,7 +10,7 @@ class AnalysisBody extends StatelessWidget {
   final AnalysisRollup rollup;
   final List<CategoryModel> categories;
   final List<AccountModel> accounts;
-  final String locale;
+  final Locale locale;
 
   const AnalysisBody({
     required this.rollup,

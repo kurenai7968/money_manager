@@ -1,17 +1,20 @@
+import 'dart:ui';
+
 import 'package:intl/intl.dart';
 
 final _decimalPatterns = <String, NumberFormat>{};
 
 String formatAmount(
   double amount, {
-  required String locale,
+  required Locale locale,
   bool signed = false,
 }) {
   final negative = amount < 0;
   final scaled = (amount.abs() * 100).round();
+  final name = locale.toString();
   final pattern = _decimalPatterns.putIfAbsent(
-    locale,
-    () => NumberFormat.decimalPattern(locale),
+    name,
+    () => NumberFormat.decimalPattern(name),
   );
   final whole = pattern.format(scaled ~/ 100);
   final fraction = scaled % 100;

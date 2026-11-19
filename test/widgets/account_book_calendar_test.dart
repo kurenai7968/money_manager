@@ -29,7 +29,7 @@ void main() {
                   focusedDay: DateTime(2026, 11, 2),
                   selectedDay: DateTime(2026, 11, 2),
                   firstDayOfWeek: FirstDayOfWeek.monday,
-                  locale: 'en',
+                  locale: const Locale('en'),
                   onDaySelected: (_, _) {},
                   dayDetail: (context, day) {
                     if (day.month != 11) {
@@ -85,7 +85,7 @@ void main() {
                   focusedDay: DateTime(2026, 11, 2),
                   selectedDay: DateTime(2026, 11, 2),
                   firstDayOfWeek: FirstDayOfWeek.monday,
-                  locale: 'en',
+                  locale: const Locale('en'),
                   onDaySelected: (_, _) {},
                 ),
               );
@@ -114,7 +114,7 @@ void main() {
                   focusedDay: DateTime(2026, 11, 2),
                   selectedDay: DateTime(2026, 11, 2),
                   firstDayOfWeek: FirstDayOfWeek.monday,
-                  locale: 'en',
+                  locale: const Locale('en'),
                   onDaySelected: (_, _) {},
                   dayDetail: (_, _) => null,
                 ),

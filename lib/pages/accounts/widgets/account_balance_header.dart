@@ -6,7 +6,7 @@ import 'package:money_manager/themes/app_themes.dart';
 class AccountBalanceHeader extends StatelessWidget {
   final bool credit;
   final double balance;
-  final String locale;
+  final Locale locale;
 
   const AccountBalanceHeader({
     required this.credit,

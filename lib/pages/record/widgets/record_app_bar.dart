@@ -12,7 +12,7 @@ class RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
   final DateTime date;
   final int? transactionId;
   final TransactionType type;
-  final String locale;
+  final Locale locale;
   final FirstDayOfWeek firstDayOfWeek;
   final ValueChanged<TransactionType> onType;
   final VoidCallback onDelete;
@@ -82,8 +82,8 @@ class RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-String _title(String locale, DateTime date) {
-  return locale.startsWith('zh')
+String _title(Locale locale, DateTime date) {
+  return locale.languageCode == 'zh'
       ? cachedDateFormat(locale, 'M月d日').format(date)
       : cachedMonthDay(locale).format(date);
 }

@@ -6,7 +6,7 @@ import 'package:money_manager/themes/app_themes.dart';
 
 class HomeMonthTitle extends StatelessWidget {
   final DateTime month;
-  final String locale;
+  final Locale locale;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
   final VoidCallback onPick;

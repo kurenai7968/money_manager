@@ -6,7 +6,7 @@ import 'package:money_manager/widgets/account_book_calendar.dart';
 
 class HomeMonthDialog extends StatefulWidget {
   final DateTime month;
-  final String locale;
+  final Locale locale;
 
   const HomeMonthDialog({required this.month, required this.locale, super.key});
 

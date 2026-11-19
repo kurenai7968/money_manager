@@ -15,7 +15,7 @@ class TransactionItem extends StatelessWidget {
   final TransactionModel transaction;
   final List<CategoryModel> categories;
   final List<AccountModel> accounts;
-  final String locale;
+  final Locale locale;
   final Map<int, CategoryModel>? categoriesById;
   final Map<int, AccountModel>? accountsById;
   final VoidCallback? onReturned;

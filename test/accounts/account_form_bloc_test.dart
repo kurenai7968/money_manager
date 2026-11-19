@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/account_model.dart';
@@ -42,7 +44,9 @@ void main() {
     'rejects a blank name',
     build: buildBloc,
     act: (bloc) async {
-      bloc.add(const AccountFormInitialized(languageCode: 'en', locale: 'en'));
+      bloc.add(
+        const AccountFormInitialized(languageCode: 'en', locale: Locale('en')),
+      );
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
@@ -73,7 +77,9 @@ void main() {
     'saves a new account from the form fields',
     build: buildBloc,
     act: (bloc) async {
-      bloc.add(const AccountFormInitialized(languageCode: 'en', locale: 'en'));
+      bloc.add(
+        const AccountFormInitialized(languageCode: 'en', locale: Locale('en')),
+      );
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
@@ -118,7 +124,7 @@ void main() {
         const AccountFormInitialized(
           accountId: 1,
           languageCode: 'en',
-          locale: 'en',
+          locale: Locale('en'),
         ),
       );
       if (!bloc.state.prepared) {
@@ -154,7 +160,9 @@ void main() {
     'emits failure when the account cannot be saved',
     build: buildBloc,
     act: (bloc) async {
-      bloc.add(const AccountFormInitialized(languageCode: 'en', locale: 'en'));
+      bloc.add(
+        const AccountFormInitialized(languageCode: 'en', locale: Locale('en')),
+      );
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
