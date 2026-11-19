@@ -1,5 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/account_model.dart';
+part of 'accounts_bloc.dart';
 
 sealed class AccountsEvent extends Equatable {
   const AccountsEvent();

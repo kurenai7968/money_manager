@@ -5,8 +5,6 @@ import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/pages/accounts/bloc/account_detail_bloc.dart';
-import 'package:money_manager/pages/accounts/bloc/account_detail_event.dart';
-import 'package:money_manager/pages/accounts/bloc/account_detail_state.dart';
 import 'package:money_manager/repositories/account_repository.dart';
 import 'package:money_manager/services/account_book_service.dart';
 

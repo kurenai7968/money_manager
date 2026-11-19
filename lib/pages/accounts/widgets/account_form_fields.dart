@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/l10n/app_localizations.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
-import 'package:money_manager/pages/accounts/bloc/account_form_state.dart';
+import 'package:money_manager/pages/accounts/bloc/account_form_bloc.dart';
 import 'package:money_manager/pages/categories/widgets/icon_choice_grid.dart';
 import 'package:money_manager/themes/app_themes.dart';
 

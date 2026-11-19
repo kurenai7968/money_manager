@@ -1,5 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/category_model.dart';
+part of 'categories_bloc.dart';
 
 enum CategoriesStatus { initial, loading, success, failure }
 

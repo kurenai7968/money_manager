@@ -1,8 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/day_account_book.dart';
-import 'package:money_manager/models/transaction_model.dart';
+part of 'home_bloc.dart';
 
 enum HomeView { summary, calendar }
 

@@ -1,4 +1,4 @@
-import 'package:equatable/equatable.dart';
+part of 'account_detail_bloc.dart';
 
 sealed class AccountDetailEvent extends Equatable {
   const AccountDetailEvent();

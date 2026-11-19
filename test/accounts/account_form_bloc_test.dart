@@ -3,8 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/pages/accounts/bloc/account_form_bloc.dart';
-import 'package:money_manager/pages/accounts/bloc/account_form_event.dart';
-import 'package:money_manager/pages/accounts/bloc/account_form_state.dart';
 import 'package:money_manager/services/account_book_service.dart';
 
 import '../support/memory_account_repository.dart';

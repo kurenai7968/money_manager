@@ -1,18 +1,34 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:money_manager/blocs/app_setting_bloc/app_setting_bloc.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/core/utils/cached_date_format.dart';
-import 'package:money_manager/pages/record/bloc/record_bloc.dart';
-import 'package:money_manager/pages/record/bloc/record_event.dart';
-import 'package:money_manager/pages/record/bloc/record_state.dart';
+import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/enums/first_day_of_week.dart';
 import 'package:money_manager/pages/record/widgets/record_date_dialog.dart';
 import 'package:money_manager/pages/record/widgets/record_type_bar.dart';
 import 'package:money_manager/widgets/base_app_bar.dart';
 import 'package:money_manager/widgets/confirm_delete_dialog.dart';
 
 class RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const RecordAppBar({super.key});
+  final DateTime date;
+  final int? transactionId;
+  final TransactionType type;
+  final String locale;
+  final FirstDayOfWeek firstDayOfWeek;
+  final ValueChanged<TransactionType> onType;
+  final VoidCallback onDelete;
+  final ValueChanged<DateTime> onDate;
+
+  const RecordAppBar({
+    required this.date,
+    required this.transactionId,
+    required this.type,
+    required this.locale,
+    required this.firstDayOfWeek,
+    required this.onType,
+    required this.onDelete,
+    required this.onDate,
+    super.key,
+  });
 
   @override
   Size get preferredSize =>
@@ -20,36 +36,22 @@ class RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toString();
-    return BlocBuilder<RecordBloc, RecordState>(
-      buildWhen: (previous, current) =>
-          previous.date != current.date ||
-          previous.transactionId != current.transactionId ||
-          previous.type != current.type,
-      builder: (context, state) {
-        return BaseAppBar(
-          title: TextButton(
-            onPressed: () => _pickDate(context),
-            child: Text(
-              _title(locale, state.date),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+    return BaseAppBar(
+      title: TextButton(
+        onPressed: () => _pickDate(context),
+        child: Text(
+          _title(locale, date),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      ),
+      actions: [
+        if (transactionId != null)
+          TextButton(
+            onPressed: () => _delete(context),
+            child: Text(context.l10n.delete),
           ),
-          actions: [
-            if (state.transactionId != null)
-              TextButton(
-                onPressed: () => _delete(context),
-                child: Text(context.l10n.delete),
-              ),
-          ],
-          bottom: RecordTypeBar(
-            selected: state.type,
-            onSelected: (type) {
-              context.read<RecordBloc>().add(RecordTypeSelected(type));
-            },
-          ),
-        );
-      },
+      ],
+      bottom: RecordTypeBar(selected: type, onSelected: onType),
     );
   }
 
@@ -59,28 +61,23 @@ class RecordAppBar extends StatelessWidget implements PreferredSizeWidget {
       context.l10n.deleteTransactionMessage,
     );
     if (confirmed && context.mounted) {
-      context.read<RecordBloc>().add(const RecordDeletePressed());
+      onDelete();
     }
   }
 
   Future<void> _pickDate(BuildContext context) async {
-    final bloc = context.read<RecordBloc>();
-    final firstDay = context
-        .read<AppSettingBloc>()
-        .state
-        .appSetting
-        .firstDayOfWeek;
     final picked = await showDialog<DateTime>(
       context: context,
       builder: (context) {
         return RecordDateDialog(
-          initial: bloc.state.date,
-          firstDayOfWeek: firstDay,
+          initial: date,
+          firstDayOfWeek: firstDayOfWeek,
+          locale: locale,
         );
       },
     );
     if (picked != null) {
-      bloc.add(RecordDateSelected(picked));
+      onDate(picked);
     }
   }
 }

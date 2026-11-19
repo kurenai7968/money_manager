@@ -1,5 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/app_setting_model.dart';
+part of 'app_setting_bloc.dart';
 
 enum AppSettingStatus { initial, loading, success, failure }
 

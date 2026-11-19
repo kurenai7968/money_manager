@@ -11,6 +11,7 @@ class AccountBookCalendar extends StatelessWidget {
   final DateTime focusedDay;
   final DateTime? selectedDay;
   final FirstDayOfWeek firstDayOfWeek;
+  final String locale;
   final void Function(DateTime selectedDay, DateTime focusedDay) onDaySelected;
   final ValueChanged<DateTime>? onPageChanged;
   final Widget? Function(BuildContext context, DateTime day)? dayDetail;
@@ -21,6 +22,7 @@ class AccountBookCalendar extends StatelessWidget {
     required this.focusedDay,
     required this.selectedDay,
     required this.firstDayOfWeek,
+    required this.locale,
     required this.onDaySelected,
     this.onPageChanged,
     this.dayDetail,
@@ -49,7 +51,6 @@ class AccountBookCalendar extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final locale = Localizations.localeOf(context).toString();
     final weekday = textTheme.labelMedium?.copyWith(
       color: scheme.onSurfaceVariant,
     );

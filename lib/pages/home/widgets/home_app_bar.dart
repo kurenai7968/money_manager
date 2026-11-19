@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/pages/home/bloc/home_state.dart';
+import 'package:money_manager/pages/home/bloc/home_bloc.dart';
 import 'package:money_manager/pages/home/models/home_account_pick.dart';
 import 'package:money_manager/pages/home/widgets/home_account_button.dart';
 import 'package:money_manager/pages/home/widgets/home_account_sheet.dart';
@@ -17,6 +17,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final int? selectedAccountId;
   final DateTime month;
   final HomeView view;
+  final String locale;
   final ValueChanged<int?> onAccountSelected;
   final ValueChanged<int> onMonthShifted;
   final ValueChanged<DateTime> onMonthSelected;
@@ -27,6 +28,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.selectedAccountId,
     required this.month,
     required this.view,
+    required this.locale,
     required this.onAccountSelected,
     required this.onMonthShifted,
     required this.onMonthSelected,
@@ -60,6 +62,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 Expanded(
                   child: HomeMonthTitle(
                     month: month,
+                    locale: locale,
                     onPrevious: () => onMonthShifted(-1),
                     onNext: () => onMonthShifted(1),
                     onPick: () => _pickMonth(context),
@@ -104,7 +107,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   Future<void> _pickMonth(BuildContext context) async {
     final picked = await showDialog<DateTime>(
       context: context,
-      builder: (context) => HomeMonthDialog(month: month),
+      builder: (context) => HomeMonthDialog(month: month, locale: locale),
     );
     if (picked != null && context.mounted) {
       onMonthSelected(picked);

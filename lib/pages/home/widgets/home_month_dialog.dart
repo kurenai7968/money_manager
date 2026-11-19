@@ -6,8 +6,9 @@ import 'package:money_manager/widgets/account_book_calendar.dart';
 
 class HomeMonthDialog extends StatefulWidget {
   final DateTime month;
+  final String locale;
 
-  const HomeMonthDialog({required this.month, super.key});
+  const HomeMonthDialog({required this.month, required this.locale, super.key});
 
   @override
   State<HomeMonthDialog> createState() => _HomeMonthDialogState();
@@ -18,7 +19,7 @@ class _HomeMonthDialogState extends State<HomeMonthDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toString();
+    final locale = widget.locale;
     final scheme = Theme.of(context).colorScheme;
     final firstYear = AccountBookCalendar.firstDay.year;
     final lastYear = AccountBookCalendar.lastDay.year;
@@ -73,7 +74,7 @@ class _HomeMonthDialogState extends State<HomeMonthDialog> {
   }
 
   Widget _month(BuildContext context, int month) {
-    final locale = Localizations.localeOf(context).toString();
+    final locale = widget.locale;
     final scheme = Theme.of(context).colorScheme;
     final selected = _year == widget.month.year && month == widget.month.month;
     final radius = BorderRadius.circular(AppRadius.m);

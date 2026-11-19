@@ -16,11 +16,32 @@ String categoryLanguageCodeFor(Locale locale) {
   return simplified ? 'zh_CN' : 'zh';
 }
 
+Locale? _storedLocale(BuildContext context) {
+  try {
+    return context.read<AppSettingBloc>().state.appSetting.locale;
+  } on ProviderNotFoundException {
+    return null;
+  }
+}
+
 extension ContextExtension on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 
-  String get categoryLanguageCode =>
-      categoryLanguageCodeFor(Localizations.localeOf(this));
+  String get categoryLanguageCode {
+    final stored = _storedLocale(this);
+    if (stored != null) {
+      return categoryLanguageCodeFor(stored);
+    }
+    return categoryLanguageCodeFor(Localizations.localeOf(this));
+  }
+
+  String formatLocale(AppSettingModel setting) {
+    final stored = setting.locale;
+    if (stored != null) {
+      return stored.toString();
+    }
+    return Localizations.localeOf(this).toString();
+  }
 
   AppSettingModel get appSetting {
     try {

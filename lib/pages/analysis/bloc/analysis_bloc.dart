@@ -1,13 +1,15 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/account_book_model.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/transaction_model.dart';
-import 'package:money_manager/pages/analysis/bloc/analysis_event.dart';
-import 'package:money_manager/pages/analysis/bloc/analysis_state.dart';
 import 'package:money_manager/pages/analysis/models/analysis_rollup.dart';
 import 'package:money_manager/services/account_book_service.dart';
+
+part 'analysis_event.dart';
+part 'analysis_state.dart';
 
 class AnalysisBloc extends Bloc<AnalysisEvent, AnalysisState> {
   final AccountBookService _accountBook;

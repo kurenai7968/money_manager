@@ -8,10 +8,12 @@ import 'package:money_manager/widgets/account_book_calendar.dart';
 class RecordDateDialog extends StatefulWidget {
   final DateTime initial;
   final FirstDayOfWeek firstDayOfWeek;
+  final String locale;
 
   const RecordDateDialog({
     required this.initial,
     required this.firstDayOfWeek,
+    required this.locale,
     super.key,
   });
 
@@ -40,7 +42,7 @@ class _RecordDateDialogState extends State<RecordDateDialog> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final locale = Localizations.localeOf(context).toString();
+    final locale = widget.locale;
     final screen = MediaQuery.sizeOf(context);
     final cap = AppSpacing.xl * 16;
     final available = screen.width - AppSpacing.l * 2;
@@ -89,6 +91,7 @@ class _RecordDateDialogState extends State<RecordDateDialog> {
                   focusedDay: _focused,
                   selectedDay: _day,
                   firstDayOfWeek: widget.firstDayOfWeek,
+                  locale: locale,
                   onDaySelected: (selected, focused) {
                     setState(() {
                       _day = DateTime(

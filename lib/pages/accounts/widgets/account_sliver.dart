@@ -5,10 +5,12 @@ import 'package:money_manager/widgets/account_book_reorder.dart';
 
 class AccountSliver extends StatefulWidget {
   final List<AccountLine> lines;
+  final String locale;
   final ValueChanged<List<int>> onReorder;
 
   const AccountSliver({
     required this.lines,
+    required this.locale,
     required this.onReorder,
     super.key,
   });
@@ -39,6 +41,7 @@ class _AccountSliverState extends State<AccountSliver> {
           account: line.account,
           balance: line.balance,
           index: index,
+          locale: widget.locale,
         );
       },
     );

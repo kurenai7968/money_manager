@@ -1,5 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
+part of 'account_form_bloc.dart';
 
 enum AccountFormStatus { initial, loading, success, failure }
 

@@ -6,11 +6,13 @@ import 'package:money_manager/pages/accounts/widgets/account_sliver.dart';
 class AccountGroup extends StatelessWidget {
   final String title;
   final List<AccountLine> lines;
+  final String locale;
   final ValueChanged<List<int>> onReorder;
 
   const AccountGroup({
     required this.title,
     required this.lines,
+    required this.locale,
     required this.onReorder,
     super.key,
   });
@@ -20,7 +22,7 @@ class AccountGroup extends StatelessWidget {
     return SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(child: AccountSectionLabel(title)),
-        AccountSliver(lines: lines, onReorder: onReorder),
+        AccountSliver(lines: lines, locale: locale, onReorder: onReorder),
       ],
     );
   }

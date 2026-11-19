@@ -1,7 +1,4 @@
-import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/enums/app_theme_mode.dart';
-import 'package:money_manager/models/enums/first_day_of_week.dart';
-import 'package:money_manager/models/enums/account_book_color.dart';
+part of 'app_setting_bloc.dart';
 
 sealed class AppSettingEvent extends Equatable {
   const AppSettingEvent();

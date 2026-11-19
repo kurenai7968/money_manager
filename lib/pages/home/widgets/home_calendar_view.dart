@@ -55,6 +55,7 @@ class HomeCalendarView extends StatelessWidget {
               focusedDay: focused,
               selectedDay: selected,
               firstDayOfWeek: firstDayOfWeek,
+              locale: locale,
               enableSwipe: false,
               onDaySelected: (day, _) =>
                   onSelect(DateTime(day.year, day.month, day.day)),

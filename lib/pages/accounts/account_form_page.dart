@@ -1,8 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:money_manager/blocs/app_setting_bloc/app_setting_bloc.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
+import 'package:money_manager/models/app_setting_model.dart';
 import 'package:money_manager/pages/accounts/bloc/account_form_bloc.dart';
-import 'package:money_manager/pages/accounts/bloc/account_form_event.dart';
 import 'package:money_manager/pages/accounts/widgets/account_form_app_bar.dart';
 import 'package:money_manager/pages/accounts/widgets/account_form_body.dart';
 
@@ -13,22 +15,63 @@ class AccountFormPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.categoryLanguageCode;
-    final locale = Localizations.localeOf(context).toString();
-    return BlocProvider(
-      create: (context) =>
-          AccountFormBloc(accounts: context.read(), accountBook: context.read())
-            ..add(
-              AccountFormInitialized(
-                accountId: accountId,
-                languageCode: languageCode,
-                locale: locale,
+    return BlocSelector<AppSettingBloc, AppSettingState, AppSettingModel>(
+      selector: (state) => state.appSetting,
+      builder: (context, appSetting) {
+        final languageCode = categoryLanguageCodeFor(
+          appSetting.locale ?? Localizations.localeOf(context),
+        );
+        final locale = context.formatLocale(appSetting);
+        return BlocProvider(
+          create: (context) =>
+              AccountFormBloc(
+                accounts: context.read(),
+                accountBook: context.read(),
+              )..add(
+                AccountFormInitialized(
+                  accountId: accountId,
+                  languageCode: languageCode,
+                  locale: locale,
+                ),
               ),
+          child: BlocListener<AccountFormBloc, AccountFormState>(
+            listenWhen: (previous, current) => current.saved && !previous.saved,
+            listener: (context, state) => context.pop(),
+            child: BlocBuilder<AccountFormBloc, AccountFormState>(
+              buildWhen: (previous, current) =>
+                  previous.prepared != current.prepared ||
+                  previous.name != current.name ||
+                  previous.icon != current.icon ||
+                  previous.type != current.type ||
+                  previous.error != current.error,
+              builder: (context, state) {
+                return Scaffold(
+                  appBar: AccountFormAppBar(editing: accountId != null),
+                  body: AccountFormBody(
+                    accountId: accountId,
+                    state: state,
+                    onIcon: (icon) => context.read<AccountFormBloc>().add(
+                      AccountFormIconSelected(icon),
+                    ),
+                    onType: (type) => context.read<AccountFormBloc>().add(
+                      AccountFormTypeSelected(type),
+                    ),
+                    onSave: (name) => context.read<AccountFormBloc>().add(
+                      AccountFormSavePressed(
+                        name: name,
+                        languageCode: languageCode,
+                      ),
+                    ),
+                    onDelete: () => context.read<AccountFormBloc>().add(
+                      const AccountFormArchivePressed(),
+                    ),
+                  ),
+                );
+              },
             ),
-      child: Scaffold(
-        appBar: AccountFormAppBar(editing: accountId != null),
-        body: AccountFormBody(accountId: accountId),
-      ),
+          ),
+        );
+      },
     );
   }
 }

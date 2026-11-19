@@ -1,11 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/pages/categories/bloc/categories_bloc.dart';
-import 'package:money_manager/pages/categories/bloc/categories_event.dart';
 import 'package:money_manager/routes/app_routes.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/themes/account_book_palette.dart';
@@ -13,8 +10,13 @@ import 'package:money_manager/widgets/account_book_reorder.dart';
 
 class CategoryList extends StatefulWidget {
   final List<CategoryModel> categories;
+  final ValueChanged<List<int>> onReorder;
 
-  const CategoryList({required this.categories, super.key});
+  const CategoryList({
+    required this.categories,
+    required this.onReorder,
+    super.key,
+  });
 
   @override
   State<CategoryList> createState() => _CategoryListState();
@@ -89,11 +91,9 @@ class _CategoryListState extends State<CategoryList> {
     }
     updated.insert(target, moved);
     setState(() => _categories = updated);
-    context.read<CategoriesBloc>().add(
-      CategoriesReorderPressed(moved.type, [
-        for (final category in updated)
-          if (category.id != null) category.id!,
-      ]),
-    );
+    widget.onReorder([
+      for (final category in updated)
+        if (category.id != null) category.id!,
+    ]);
   }
 }

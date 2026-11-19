@@ -6,12 +6,14 @@ import 'package:money_manager/themes/app_themes.dart';
 
 class HomeMonthTitle extends StatelessWidget {
   final DateTime month;
+  final String locale;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
   final VoidCallback onPick;
 
   const HomeMonthTitle({
     required this.month,
+    required this.locale,
     required this.onPrevious,
     required this.onNext,
     required this.onPick,
@@ -20,7 +22,6 @@ class HomeMonthTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toString();
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,

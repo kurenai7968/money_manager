@@ -1,46 +1,58 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
-import 'package:money_manager/pages/record/bloc/record_bloc.dart';
-import 'package:money_manager/pages/record/bloc/record_event.dart';
-import 'package:money_manager/pages/record/bloc/record_state.dart';
+import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/pages/record/widgets/record_account_sheet.dart';
 import 'package:money_manager/pages/record/widgets/record_note_dialog.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/account_book_sheet.dart';
 
 class RecordMeta extends StatelessWidget {
-  const RecordMeta({super.key});
+  final String note;
+  final TransactionType type;
+  final List<AccountModel> accounts;
+  final int? accountId;
+  final ValueChanged<String> onNote;
+  final ValueChanged<int> onAccount;
+
+  const RecordMeta({
+    required this.note,
+    required this.type,
+    required this.accounts,
+    required this.accountId,
+    required this.onNote,
+    required this.onAccount,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<RecordBloc, RecordState>(
-      buildWhen: (previous, current) =>
-          previous.note != current.note ||
-          previous.type != current.type ||
-          previous.accounts != current.accounts ||
-          previous.accountId != current.accountId,
-      builder: (context, state) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s),
-          child: Row(
-            children: [
-              Expanded(child: _NoteButton(note: state.note)),
-              if (state.type != TransactionType.transfer)
-                Expanded(child: _AccountButton(state: state)),
-            ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s),
+      child: Row(
+        children: [
+          Expanded(
+            child: _NoteButton(note: note, onNote: onNote),
           ),
-        );
-      },
+          if (type != TransactionType.transfer)
+            Expanded(
+              child: _AccountButton(
+                accounts: accounts,
+                accountId: accountId,
+                onAccount: onAccount,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
 
 class _NoteButton extends StatelessWidget {
   final String note;
+  final ValueChanged<String> onNote;
 
-  const _NoteButton({required this.note});
+  const _NoteButton({required this.note, required this.onNote});
 
   @override
   Widget build(BuildContext context) {
@@ -63,22 +75,28 @@ class _NoteButton extends StatelessWidget {
       builder: (context) => RecordNoteDialog(initial: note),
     );
     if (result != null && context.mounted) {
-      context.read<RecordBloc>().add(RecordNoteChanged(result.trim()));
+      onNote(result.trim());
     }
   }
 }
 
 class _AccountButton extends StatelessWidget {
-  final RecordState state;
+  final List<AccountModel> accounts;
+  final int? accountId;
+  final ValueChanged<int> onAccount;
 
-  const _AccountButton({required this.state});
+  const _AccountButton({
+    required this.accounts,
+    required this.accountId,
+    required this.onAccount,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Align(
       alignment: AlignmentDirectional.centerEnd,
       child: TextButton(
-        onPressed: state.accounts.isEmpty ? null : () => _pick(context),
+        onPressed: accounts.isEmpty ? null : () => _pick(context),
         child: Text(
           _label(context),
           maxLines: 1,
@@ -89,8 +107,8 @@ class _AccountButton extends StatelessWidget {
   }
 
   String _label(BuildContext context) {
-    for (final account in state.accounts) {
-      if (account.id == state.accountId) {
+    for (final account in accounts) {
+      if (account.id == accountId) {
         return account.labelFor(context.categoryLanguageCode);
       }
     }
@@ -102,14 +120,11 @@ class _AccountButton extends StatelessWidget {
       context: context,
       maxHeightFactor: 0.5,
       builder: (context) {
-        return RecordAccountSheet(
-          accounts: state.accounts,
-          selectedId: state.accountId,
-        );
+        return RecordAccountSheet(accounts: accounts, selectedId: accountId);
       },
     );
     if (selected != null && context.mounted) {
-      context.read<RecordBloc>().add(RecordAccountSelected(selected));
+      onAccount(selected);
     }
   }
 }

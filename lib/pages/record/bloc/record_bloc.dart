@@ -1,13 +1,15 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/account_book_model.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/transaction_model.dart';
-import 'package:money_manager/pages/record/bloc/record_event.dart';
-import 'package:money_manager/pages/record/bloc/record_state.dart';
 import 'package:money_manager/pages/record/models/amount_expression.dart';
 import 'package:money_manager/services/account_book_service.dart';
+
+part 'record_event.dart';
+part 'record_state.dart';
 
 class RecordBloc extends Bloc<RecordEvent, RecordState> {
   final AccountBookService _accountBook;

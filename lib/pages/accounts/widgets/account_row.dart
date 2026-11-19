@@ -12,17 +12,18 @@ class AccountRow extends StatelessWidget {
   final AccountModel account;
   final double balance;
   final int index;
+  final String locale;
 
   const AccountRow({
     required this.account,
     required this.balance,
     required this.index,
+    required this.locale,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    final locale = Localizations.localeOf(context).toString();
     final scheme = Theme.of(context).colorScheme;
     final isCredit = account.type == AccountType.credit;
     final color = switch (account.type) {
