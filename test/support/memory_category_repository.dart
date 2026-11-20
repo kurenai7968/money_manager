@@ -1,3 +1,4 @@
+import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/repositories/category_repository.dart';
 
@@ -7,7 +8,16 @@ class MemoryCategoryRepository implements CategoryRepository {
 
   @override
   Future<void> delete(int id) async {
-    categories.removeWhere((category) => category.id == id);
+    final index = categories.indexWhere((category) => category.id == id);
+    if (index == -1) {
+      return;
+    }
+    final active = categories.where((category) => category.isActive).length;
+    final target = categories[index];
+    if (categories.length <= 1 || (target.isActive && active <= 1)) {
+      throw const LastItemException();
+    }
+    categories.removeAt(index);
   }
 
   @override
@@ -16,9 +26,6 @@ class MemoryCategoryRepository implements CategoryRepository {
     copy.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
     return copy;
   }
-
-  @override
-  Future<bool> isEmpty() async => categories.isEmpty;
 
   @override
   Future<void> reorder(List<int> ids) async {
@@ -34,6 +41,16 @@ class MemoryCategoryRepository implements CategoryRepository {
 
   @override
   Future<int> save(CategoryModel category) async {
+    final currentId = category.id;
+    if (currentId != null && !category.isActive) {
+      final index = categories.indexWhere((item) => item.id == currentId);
+      if (index != -1 && categories[index].isActive) {
+        final active = categories.where((item) => item.isActive).length;
+        if (active <= 1) {
+          throw const LastItemException();
+        }
+      }
+    }
     final id = category.id ?? _nextId++;
     if (id >= _nextId) {
       _nextId = id + 1;

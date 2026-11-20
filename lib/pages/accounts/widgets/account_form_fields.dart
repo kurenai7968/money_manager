@@ -82,5 +82,6 @@ String _errorLabel(AppLocalizations l10n, AccountFormError error) {
     AccountFormError.none => '',
     AccountFormError.nameRequired => l10n.nameRequired,
     AccountFormError.archiveBlocked => l10n.archiveBlocked,
+    AccountFormError.lastRemaining => l10n.keepOne,
   };
 }

@@ -43,19 +43,12 @@ void main() {
   );
 
   blocTest<AccountsBloc, AccountsState>(
-    'seeds a cash account when the store is empty',
+    'loads an empty store without inserting an account',
     build: () => buildBloc(),
     act: (bloc) => bloc.add(const AccountsInitialized()),
     verify: (bloc) {
-      final account = bloc.state.accounts.single;
-      expect(account.type, AccountType.cash);
-      expect(account.name, isNull);
-      expect(account.languageEn, 'Cash');
-      expect(account.languageZh, '現金');
-      expect(account.languageZhCn, '现金');
-      expect(account.icon, 'other');
-      expect(account.isActive, isTrue);
-      expect(transactions.transactions, isEmpty);
+      expect(bloc.state.accounts, isEmpty);
+      expect(repository.accounts, isEmpty);
     },
   );
 
@@ -149,15 +142,48 @@ void main() {
   );
 
   blocTest<AccountsBloc, AccountsState>(
-    'archives an account at zero',
+    'keeps the last account',
     build: () => buildBloc(),
     setUp: () {
       repository.accounts.add(cash);
     },
     act: (bloc) => bloc.add(const AccountArchivePressed(cash, balance: 0.0)),
+    expect: () => const [
+      AccountsState(
+        status: AccountsStatus.failure,
+        error: AccountsError.lastRemaining,
+      ),
+    ],
+    verify: (_) {
+      expect(repository.accounts.single.isActive, isTrue);
+    },
+  );
+
+  blocTest<AccountsBloc, AccountsState>(
+    'archives an account when another remains',
+    build: () => buildBloc(),
+    setUp: () {
+      repository.accounts.addAll(const [
+        cash,
+        AccountModel(
+          id: 2,
+          name: 'Bank',
+          type: AccountType.bank,
+          icon: 'other',
+          sortOrder: 1,
+        ),
+      ]);
+    },
+    act: (bloc) => bloc.add(const AccountArchivePressed(cash, balance: 0.0)),
     verify: (bloc) {
-      expect(bloc.state.active, isEmpty);
-      expect(bloc.state.accounts.single.isActive, isFalse);
+      expect(
+        bloc.state.accounts.singleWhere((account) => account.id == 1).isActive,
+        isFalse,
+      );
+      expect(
+        bloc.state.accounts.singleWhere((account) => account.id == 2).isActive,
+        isTrue,
+      );
     },
   );
 
@@ -254,9 +280,6 @@ class _FailingAccounts implements AccountRepository {
 
   @override
   Future<AccountBalances> balances() async => throw StateError('unavailable');
-
-  @override
-  Future<bool> isEmpty() async => throw StateError('unavailable');
 
   @override
   Future<void> reorder(List<int> ids) async {}

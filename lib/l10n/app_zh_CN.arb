@@ -29,6 +29,7 @@
   "liabilities": "负债",
   "emptyAccounts": "还没有账户",
   "archiveBlocked": "先把余额转走，才能封存",
+  "keepOne": "至少要留下一个",
   "nameRequired": "请输入名称",
   "iconRequired": "请选择图标",
   "amountInvalid": "请输入有效金额",

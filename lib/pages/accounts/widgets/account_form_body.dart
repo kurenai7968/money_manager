@@ -63,7 +63,7 @@ class _AccountFormBodyState extends State<AccountFormBody> {
           onType: widget.onType,
         ),
         AccountFormActions(
-          editing: widget.accountId != null,
+          canDelete: state.canDelete,
           onSave: () => widget.onSave(_name.text),
           onDelete: _delete,
         ),

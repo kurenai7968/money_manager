@@ -11,7 +11,6 @@ import 'package:money_manager/models/account_book_kinds.dart';
 abstract interface class AccountRepository {
   Future<List<AccountModel>> getAll();
   Future<AccountBalances> balances();
-  Future<bool> isEmpty();
   Future<int> save(AccountModel account);
   Future<void> archive(int id);
   Future<void> reorder(List<int> ids);
@@ -63,16 +62,6 @@ class AccountRepositoryImpl implements AccountRepository {
   }
 
   @override
-  Future<bool> isEmpty() {
-    return guard('Accounts could not be read.', () async {
-      final count = await _database.count(
-        'SELECT COUNT(*) FROM ${AccountTable.tableName}',
-      );
-      return count == 0;
-    });
-  }
-
-  @override
   Future<int> save(AccountModel account) {
     return guard('Account could not be saved.', () {
       return _database.insert(
@@ -85,6 +74,23 @@ class AccountRepositoryImpl implements AccountRepository {
   @override
   Future<void> archive(int id) {
     return guard('Account could not be archived.', () async {
+      final rows = await _database.query(
+        AccountTable.tableName,
+        columns: [AccountTable.isActive],
+        where: '${AccountTable.id} = ?',
+        whereArgs: [id],
+      );
+      final activeRow =
+          rows.isNotEmpty && rows.single[AccountTable.isActive] == 1;
+      if (activeRow) {
+        final active = await _database.count(
+          'SELECT COUNT(*) FROM ${AccountTable.tableName} '
+          'WHERE ${AccountTable.isActive} = 1',
+        );
+        if (active <= 1) {
+          throw const LastItemException();
+        }
+      }
       await _database.update(
         AccountTable.tableName,
         {AccountTable.isActive: 0},

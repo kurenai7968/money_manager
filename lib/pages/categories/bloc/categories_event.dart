@@ -8,12 +8,7 @@ sealed class CategoriesEvent extends Equatable {
 }
 
 class CategoriesInitialized extends CategoriesEvent {
-  final List<CategoryModel> defaults;
-
-  const CategoriesInitialized(this.defaults);
-
-  @override
-  List<Object?> get props => [defaults];
+  const CategoriesInitialized();
 }
 
 class CategorySavePressed extends CategoriesEvent {

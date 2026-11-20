@@ -148,9 +148,6 @@ class _FailingAccounts implements AccountRepository {
   Future<AccountBalances> balances() async => throw StateError('unavailable');
 
   @override
-  Future<bool> isEmpty() async => throw StateError('unavailable');
-
-  @override
   Future<void> reorder(List<int> ids) async {}
 
   @override

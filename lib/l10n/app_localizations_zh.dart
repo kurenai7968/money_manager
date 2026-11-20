@@ -97,6 +97,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get archiveBlocked => '先把餘額轉走，才能封存';
 
   @override
+  String get keepOne => '至少要留下一個';
+
+  @override
   String get nameRequired => '請輸入名稱';
 
   @override
@@ -397,6 +400,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get archiveBlocked => '先把余额转走，才能封存';
+
+  @override
+  String get keepOne => '至少要留下一个';
 
   @override
   String get nameRequired => '请输入名称';

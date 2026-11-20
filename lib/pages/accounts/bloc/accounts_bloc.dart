@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/account_book_model.dart';
 import 'package:money_manager/models/account_model.dart';
@@ -81,7 +82,36 @@ class AccountsBloc extends Bloc<AccountsEvent, AccountsState> {
       if (id == null) {
         return;
       }
+      final accounts = await _repository.getAll();
+      var active = 0;
+      var targetActive = false;
+      for (final account in accounts) {
+        if (!account.isActive) {
+          continue;
+        }
+        active++;
+        if (account.id == id) {
+          targetActive = true;
+        }
+      }
+      if (targetActive && active <= 1) {
+        emit(
+          state.copyWith(
+            status: AccountsStatus.failure,
+            error: AccountsError.lastRemaining,
+          ),
+        );
+        return;
+      }
       await _repository.archive(id);
+    } on LastItemException {
+      emit(
+        state.copyWith(
+          status: AccountsStatus.failure,
+          error: AccountsError.lastRemaining,
+        ),
+      );
+      return;
     } catch (_) {
       emit(
         state.copyWith(

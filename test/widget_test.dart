@@ -129,7 +129,7 @@ void main() {
     expect(find.text('Wallet'), findsOneWidget);
   });
 
-  testWidgets('deleting an account asks for confirmation', (tester) async {
+  testWidgets('the last account cannot be deleted', (tester) async {
     tester.platformDispatcher.localeTestValue = const Locale('en');
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
@@ -143,6 +143,30 @@ void main() {
     await tester.tap(find.text('Edit'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Delete'), findsNothing);
+    expect((await loadAccounts()).single.isActive, isTrue);
+  });
+
+  testWidgets('deleting an account asks for confirmation', (tester) async {
+    tester.platformDispatcher.localeTestValue = const Locale('en');
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+
+    await pumpApp(tester);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Accounts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Wallet');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Wallet'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+
     await tester.ensureVisible(find.text('Delete'));
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
@@ -150,7 +174,12 @@ void main() {
 
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
-    expect((await loadAccounts()).single.isActive, isTrue);
+    expect(
+      (await loadAccounts())
+          .singleWhere((account) => account.name == 'Wallet')
+          .isActive,
+      isTrue,
+    );
 
     await tester.ensureVisible(find.text('Delete'));
     await tester.tap(find.text('Delete'));
@@ -163,6 +192,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect((await loadAccounts()).single.isActive, isFalse);
+    final accounts = await loadAccounts();
+    expect(
+      accounts.singleWhere((account) => account.languageEn == 'Cash').isActive,
+      isTrue,
+    );
+    expect(
+      accounts.singleWhere((account) => account.name == 'Wallet').isActive,
+      isFalse,
+    );
   });
 }

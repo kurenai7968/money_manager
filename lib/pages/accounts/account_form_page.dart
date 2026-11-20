@@ -41,7 +41,8 @@ class AccountFormPage extends StatelessWidget {
                   previous.name != current.name ||
                   previous.icon != current.icon ||
                   previous.type != current.type ||
-                  previous.error != current.error,
+                  previous.error != current.error ||
+                  previous.canDelete != current.canDelete,
               builder: (context, state) {
                 return Scaffold(
                   appBar: AccountFormAppBar(editing: accountId != null),

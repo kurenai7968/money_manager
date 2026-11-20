@@ -16,6 +16,10 @@ class CacheException extends AppException {
   const CacheException(super.message, {super.cause});
 }
 
+class LastItemException extends CacheException {
+  const LastItemException() : super('At least one must remain.');
+}
+
 /// Runs [action] and wraps any non-[AppException] error as [CacheException].
 Future<T> guard<T>(String message, Future<T> Function() action) async {
   try {

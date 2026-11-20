@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/repositories/category_repository.dart';
@@ -21,7 +22,7 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
   }
 
   Future<void> _onCategoriesInitialized(
-    CategoriesInitialized event,
+    CategoriesInitialized _,
     Emitter<CategoriesState> emit,
   ) async {
     emit(
@@ -31,11 +32,6 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
       ),
     );
     try {
-      if (await _repository.isEmpty()) {
-        for (final category in event.defaults) {
-          await _repository.save(category);
-        }
-      }
       final categories = await _repository.getAll();
       emit(
         state.copyWith(
@@ -91,22 +87,59 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
     Emitter<CategoriesState> emit,
   ) async {
     try {
-      final existing = state.categories.where(
-        (category) => category.id == event.id,
-      );
+      final categories = await _repository.getAll();
+      CategoryModel? existing;
+      for (final category in categories) {
+        if (category.id == event.id) {
+          existing = category;
+          break;
+        }
+      }
+      if (existing == null) {
+        emit(
+          state.copyWith(
+            status: CategoriesStatus.success,
+            categories: categories,
+            error: CategoriesError.none,
+          ),
+        );
+        return;
+      }
+      final activeCount = categories
+          .where((category) => category.isActive)
+          .length;
+      if (categories.length <= 1 || (existing.isActive && activeCount <= 1)) {
+        emit(
+          state.copyWith(
+            status: CategoriesStatus.failure,
+            categories: categories,
+            error: CategoriesError.lastRemaining,
+          ),
+        );
+        return;
+      }
       final source = transactions;
       final used = source == null ? 0 : await source.countForCategory(event.id);
-      if (existing.isNotEmpty && used > 0) {
-        await _repository.save(existing.first.copyWith(isActive: false));
+      if (used > 0) {
+        await _repository.save(existing.copyWith(isActive: false));
       } else {
         await _repository.delete(event.id);
       }
-      final categories = await _repository.getAll();
+      final loaded = await _repository.getAll();
       emit(
         state.copyWith(
           status: CategoriesStatus.success,
-          categories: categories,
+          categories: loaded,
           error: CategoriesError.none,
+        ),
+      );
+    } on LastItemException {
+      final categories = await _repository.getAll();
+      emit(
+        state.copyWith(
+          status: CategoriesStatus.failure,
+          categories: categories,
+          error: CategoriesError.lastRemaining,
         ),
       );
     } catch (_) {

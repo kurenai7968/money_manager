@@ -3,12 +3,12 @@ import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/themes/app_themes.dart';
 
 class AccountFormActions extends StatelessWidget {
-  final bool editing;
+  final bool canDelete;
   final VoidCallback onSave;
   final VoidCallback onDelete;
 
   const AccountFormActions({
-    required this.editing,
+    required this.canDelete,
     required this.onSave,
     required this.onDelete,
     super.key,
@@ -22,7 +22,7 @@ class AccountFormActions extends StatelessWidget {
       children: [
         const SizedBox(height: AppSpacing.xl),
         FilledButton(onPressed: onSave, child: Text(context.l10n.save)),
-        if (editing)
+        if (canDelete)
           TextButton(onPressed: onDelete, child: Text(context.l10n.delete)),
       ],
     );

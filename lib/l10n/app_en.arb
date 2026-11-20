@@ -35,6 +35,7 @@
   "liabilities": "Liabilities",
   "emptyAccounts": "No accounts yet",
   "archiveBlocked": "Transfer the balance out before archiving",
+  "keepOne": "At least one must remain",
   "nameRequired": "Enter a name",
   "iconRequired": "Choose an icon",
   "amountInvalid": "Enter a valid amount",

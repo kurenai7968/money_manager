@@ -194,8 +194,16 @@ void main() {
     expect(saved.labelFor('zh_CN'), 'Groceries');
   });
 
-  testWidgets('deleting a category asks for confirmation', (tester) async {
+  testWidgets('the last category cannot be deleted', (tester) async {
     final categories = _repository([_food]);
+    await _pumpForm(tester, categories, categoryId: 1);
+
+    expect(find.text('Delete'), findsNothing);
+    expect(await categories.getAll(), hasLength(1));
+  });
+
+  testWidgets('deleting a category asks for confirmation', (tester) async {
+    final categories = _repository([_food, _transit]);
     await _pumpForm(tester, categories, categoryId: 1);
 
     await tester.ensureVisible(find.text('Delete'));
@@ -205,7 +213,7 @@ void main() {
 
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
-    expect(await categories.getAll(), hasLength(1));
+    expect(await categories.getAll(), hasLength(2));
 
     await tester.ensureVisible(find.text('Delete'));
     await tester.tap(find.text('Delete'));
@@ -218,7 +226,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(await categories.getAll(), isEmpty);
+    final saved = await categories.getAll();
+    expect(saved, hasLength(1));
+    expect(saved.single.id, 2);
   });
 }
 

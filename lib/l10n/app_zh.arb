@@ -29,6 +29,7 @@
   "liabilities": "負債",
   "emptyAccounts": "還沒有帳戶",
   "archiveBlocked": "先把餘額轉走，才能封存",
+  "keepOne": "至少要留下一個",
   "nameRequired": "請輸入名稱",
   "iconRequired": "請選擇圖示",
   "amountInvalid": "請輸入有效金額",

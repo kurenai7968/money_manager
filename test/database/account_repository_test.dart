@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/database/sqlite/app_database.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
@@ -202,5 +203,52 @@ void main() {
 
     expect(balances.balanceById[1], -5);
     expect(balances.netWorth, -5);
+  });
+
+  test('does not archive the last account', () async {
+    await openTestDatabase();
+    final repository = AccountRepositoryImpl(database: AppDatabase.instance);
+    await repository.save(
+      const AccountModel(
+        id: 1,
+        name: 'Cash',
+        type: AccountType.cash,
+        icon: 'other',
+        sortOrder: 0,
+      ),
+    );
+
+    await expectLater(repository.archive(1), throwsA(isA<LastItemException>()));
+
+    expect((await repository.getAll()).single.isActive, isTrue);
+  });
+
+  test('archives an account when another remains', () async {
+    await openTestDatabase();
+    final repository = AccountRepositoryImpl(database: AppDatabase.instance);
+    await repository.save(
+      const AccountModel(
+        id: 1,
+        name: 'Cash',
+        type: AccountType.cash,
+        icon: 'other',
+        sortOrder: 0,
+      ),
+    );
+    await repository.save(
+      const AccountModel(
+        id: 2,
+        name: 'Bank',
+        type: AccountType.bank,
+        icon: 'other',
+        sortOrder: 1,
+      ),
+    );
+
+    await repository.archive(1);
+
+    final loaded = await repository.getAll();
+    expect(loaded.singleWhere((account) => account.id == 1).isActive, isFalse);
+    expect(loaded.singleWhere((account) => account.id == 2).isActive, isTrue);
   });
 }

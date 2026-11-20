@@ -9,6 +9,7 @@ import 'package:money_manager/repositories/account_repository.dart';
 import 'package:money_manager/repositories/category_repository.dart';
 import 'package:money_manager/repositories/transaction_repository.dart';
 import 'package:money_manager/routes/app_router.dart';
+import 'package:money_manager/services/account_book_service.dart';
 
 import 'test_stores.dart';
 
@@ -37,6 +38,10 @@ Future<void> pumpApp(
   for (final transaction in transactions) {
     await transactionRepository.save(transaction);
   }
+  await seedAccountBook(
+    accounts: accountRepository,
+    categories: categoryRepository,
+  );
   AppRouter.reset();
   await tester.pumpWidget(const App());
 }

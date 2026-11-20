@@ -17,6 +17,20 @@ abstract interface class AccountBookService {
   Future<void> deleteTransaction(int id);
 }
 
+Future<void> seedAccountBook({
+  required AccountRepository accounts,
+  required CategoryRepository categories,
+}) async {
+  if ((await accounts.getAll()).isEmpty) {
+    await accounts.save(defaultAccount());
+  }
+  if ((await categories.getAll()).isEmpty) {
+    for (final category in defaultCategories()) {
+      await categories.save(category);
+    }
+  }
+}
+
 class AccountBookServiceImpl implements AccountBookService {
   final AccountRepository _accounts;
   final CategoryRepository _categories;
@@ -30,9 +44,6 @@ class AccountBookServiceImpl implements AccountBookService {
 
   @override
   Future<List<AccountBookModel>> loadAccounts() async {
-    if (await _accounts.isEmpty()) {
-      await _accounts.save(defaultAccount());
-    }
     final balances = await _accounts.balances();
     final transactions = await _transactions.getAll();
     return [
@@ -52,12 +63,7 @@ class AccountBookServiceImpl implements AccountBookService {
   }
 
   @override
-  Future<List<CategoryModel>> loadCategories() async {
-    if (await _categories.isEmpty()) {
-      for (final category in defaultCategories()) {
-        await _categories.save(category);
-      }
-    }
+  Future<List<CategoryModel>> loadCategories() {
     return _categories.getAll();
   }
 

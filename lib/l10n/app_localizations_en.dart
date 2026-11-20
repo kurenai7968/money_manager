@@ -97,6 +97,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archiveBlocked => 'Transfer the balance out before archiving';
 
   @override
+  String get keepOne => 'At least one must remain';
+
+  @override
   String get nameRequired => 'Enter a name';
 
   @override

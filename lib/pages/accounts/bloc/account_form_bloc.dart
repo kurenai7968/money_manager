@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/repositories/account_repository.dart';
@@ -158,6 +159,15 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
       );
       return;
     }
+    if (!_canDelete(account)) {
+      emit(
+        state.copyWith(
+          status: AccountFormStatus.failure,
+          error: AccountFormError.lastRemaining,
+        ),
+      );
+      return;
+    }
     try {
       await _accounts.archive(id);
       emit(
@@ -167,9 +177,29 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
           saved: true,
         ),
       );
+    } on LastItemException {
+      emit(
+        state.copyWith(
+          status: AccountFormStatus.failure,
+          error: AccountFormError.lastRemaining,
+        ),
+      );
     } catch (_) {
       emit(state.copyWith(status: AccountFormStatus.failure));
     }
+  }
+
+  bool _canDelete(AccountModel account) {
+    if (!account.isActive) {
+      return false;
+    }
+    var active = 0;
+    for (final item in _accountRows) {
+      if (item.isActive) {
+        active++;
+      }
+    }
+    return active > 1;
   }
 
   void _emitPrepared(Emitter<AccountFormState> emit, AccountFormState current) {
@@ -203,6 +233,7 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
               existing.languageZh != null ||
               existing.languageZhCn != null,
           name: existing.labelFor(code),
+          canDelete: _canDelete(existing),
         ),
       );
       return;

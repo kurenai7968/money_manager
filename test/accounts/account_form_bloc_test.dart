@@ -157,6 +157,88 @@ void main() {
   );
 
   blocTest<AccountFormBloc, AccountFormState>(
+    'keeps the last account',
+    build: buildBloc,
+    act: (bloc) async {
+      bloc.add(
+        const AccountFormInitialized(
+          accountId: 1,
+          languageCode: 'en',
+          locale: Locale('en'),
+        ),
+      );
+      if (!bloc.state.prepared) {
+        await bloc.stream.firstWhere((state) => state.prepared);
+      }
+      bloc.add(const AccountFormArchivePressed());
+      if (bloc.state.error != AccountFormError.lastRemaining) {
+        await bloc.stream.firstWhere(
+          (state) => state.error == AccountFormError.lastRemaining,
+        );
+      }
+    },
+    expect: () => [
+      isA<AccountFormState>().having(
+        (state) => state.status,
+        'status',
+        AccountFormStatus.loading,
+      ),
+      isA<AccountFormState>()
+          .having((state) => state.editing, 'editing', isTrue)
+          .having((state) => state.canDelete, 'delete', isFalse),
+      isA<AccountFormState>().having(
+        (state) => state.error,
+        'error',
+        AccountFormError.lastRemaining,
+      ),
+    ],
+    verify: (_) {
+      expect(accountRepo.accounts.single.isActive, isTrue);
+    },
+  );
+
+  blocTest<AccountFormBloc, AccountFormState>(
+    'archives an account when another remains',
+    build: buildBloc,
+    act: (bloc) async {
+      accountRepo.accounts.add(
+        const AccountModel(
+          id: 2,
+          name: 'Bank',
+          type: AccountType.bank,
+          icon: 'other',
+          sortOrder: 1,
+        ),
+      );
+      bloc.add(
+        const AccountFormInitialized(
+          accountId: 1,
+          languageCode: 'en',
+          locale: Locale('en'),
+        ),
+      );
+      if (!bloc.state.prepared) {
+        await bloc.stream.firstWhere((state) => state.prepared);
+      }
+      bloc.add(const AccountFormArchivePressed());
+      if (!bloc.state.saved) {
+        await bloc.stream.firstWhere((state) => state.saved);
+      }
+    },
+    verify: (bloc) {
+      expect(bloc.state.canDelete, isTrue);
+      expect(
+        accountRepo.accounts.singleWhere((account) => account.id == 1).isActive,
+        isFalse,
+      );
+      expect(
+        accountRepo.accounts.singleWhere((account) => account.id == 2).isActive,
+        isTrue,
+      );
+    },
+  );
+
+  blocTest<AccountFormBloc, AccountFormState>(
     'emits failure when the account cannot be saved',
     build: buildBloc,
     act: (bloc) async {

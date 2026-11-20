@@ -273,6 +273,12 @@ abstract class AppLocalizations {
   /// **'Transfer the balance out before archiving'**
   String get archiveBlocked;
 
+  /// No description provided for @keepOne.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one must remain'**
+  String get keepOne;
+
   /// No description provided for @nameRequired.
   ///
   /// In en, this message translates to:

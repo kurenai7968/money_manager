@@ -85,6 +85,9 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
         } else if (state.error == CategoriesError.nameRequired) {
           setState(() => _error = context.l10n.nameRequired);
           _waiting = false;
+        } else if (state.error == CategoriesError.lastRemaining) {
+          setState(() => _error = context.l10n.keepOne);
+          _waiting = false;
         }
       },
       buildWhen: (previous, current) =>
@@ -115,7 +118,7 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
               onIcon: (icon) => setState(() => _icon = icon),
             ),
             CategoryFormActions(
-              editing: editing,
+              canDelete: editing && state.active.length > 1,
               onSave: _save,
               onDelete: _delete,
             ),

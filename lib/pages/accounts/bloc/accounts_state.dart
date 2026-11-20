@@ -2,7 +2,13 @@ part of 'accounts_bloc.dart';
 
 enum AccountsStatus { initial, loading, success, failure }
 
-enum AccountsError { none, saveFailed, archiveBlocked, nameRequired }
+enum AccountsError {
+  none,
+  saveFailed,
+  archiveBlocked,
+  nameRequired,
+  lastRemaining,
+}
 
 class AccountsState extends Equatable {
   final AccountsStatus status;

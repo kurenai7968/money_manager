@@ -2,7 +2,7 @@ part of 'categories_bloc.dart';
 
 enum CategoriesStatus { initial, loading, success, failure }
 
-enum CategoriesError { none, saveFailed, nameRequired }
+enum CategoriesError { none, saveFailed, nameRequired, lastRemaining }
 
 class CategoriesState extends Equatable {
   final CategoriesStatus status;

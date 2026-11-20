@@ -65,7 +65,7 @@ lib/
 
 `AppProviders` constructs `AccountRepositoryImpl`, `CategoryRepositoryImpl`, `TransactionRepositoryImpl`, `AppSettingRepositoryImpl`, and `AccountBookServiceImpl`. It provides those repositories, the service, and `AppSettingBloc`. It does not take repository arguments. Repository implementations take named constructor arguments (`database` for SQLite, `store` for settings).
 
-`AccountBookServiceImpl` takes the account, category, and transaction repositories as named arguments. A page bloc calls it to load accounts with balances, load categories with defaults, and save or delete a transaction. A single-table write goes to that table's repository.
+`AccountBookServiceImpl` takes the account, category, and transaction repositories as named arguments. A page bloc calls it to load accounts with balances, load categories, and save or delete a transaction. A single-table write goes to that table's repository. `seedAccountBook` runs once at startup. Reads do not check for an empty table.
 
 `AppSettingBloc` is the only bloc provided above the router. A page creates its own bloc and dispatches that bloc's start event. Widgets on the page read and dispatch only that bloc. They may also read `AppSettingBloc` for language, theme, the first weekday, or the income and expense color pair. `SettingsPage` does not create `AppSettingBloc`.
 
@@ -82,8 +82,8 @@ When the user returns from the record route, the page that opened it dispatches 
 - The home summary and calendar share one month. That month has one balance: income minus expense. Transfers are excluded.
 - `amount` is a decimal greater than zero, in major currency units. The keypad expression is not stored.
 - Inserts omit `id`. SQLite assigns the integer primary key. Updates and deletes use that id.
-- An account with transactions is not deleted. It can be marked inactive only when its balance is zero. An inactive account is omitted from the record picker.
-- A category that has transactions is marked inactive, not deleted. A category with no transactions can be deleted.
+- An account with transactions is not deleted. It can be marked inactive only when its balance is zero and another active account remains. The last active account cannot be archived. An inactive account is omitted from the record picker.
+- A category that has transactions is marked inactive, not deleted. A category with no transactions can be deleted when another category remains. The last active category cannot be deleted or marked inactive.
 
 ## BLoC
 

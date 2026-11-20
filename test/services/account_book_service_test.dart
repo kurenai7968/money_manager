@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/category_defaults.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/services/account_book_service.dart';
 
@@ -61,6 +62,23 @@ void main() {
 
     expect(accounts.accounts.single, cash);
     expect(repository.transactions.single.amount, 20);
+  });
+
+  test('seeds defaults once', () async {
+    final seededAccounts = MemoryAccountRepository();
+    final seededCategories = MemoryCategoryRepository();
+    await seedAccountBook(
+      accounts: seededAccounts,
+      categories: seededCategories,
+    );
+    expect(seededAccounts.accounts.single.languageEn, 'Cash');
+    expect(seededCategories.categories, hasLength(defaultCategories().length));
+    await seedAccountBook(
+      accounts: seededAccounts,
+      categories: seededCategories,
+    );
+    expect(seededAccounts.accounts, hasLength(1));
+    expect(seededCategories.categories, hasLength(defaultCategories().length));
   });
 
   test('deletes a transaction', () async {

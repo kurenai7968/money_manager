@@ -1,3 +1,4 @@
+import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/models/account_balances.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/account_book_kinds.dart';
@@ -11,11 +12,14 @@ class MemoryAccountRepository implements AccountRepository {
   @override
   Future<void> archive(int id) async {
     final index = accounts.indexWhere((account) => account.id == id);
+    if (accounts[index].isActive) {
+      final active = accounts.where((account) => account.isActive).length;
+      if (active <= 1) {
+        throw const LastItemException();
+      }
+    }
     accounts[index] = accounts[index].copyWith(isActive: false);
   }
-
-  @override
-  Future<bool> isEmpty() async => accounts.isEmpty;
 
   @override
   Future<List<AccountModel>> getAll() async {

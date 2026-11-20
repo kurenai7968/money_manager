@@ -7,7 +7,6 @@ import 'package:money_manager/models/category_model.dart';
 
 abstract interface class CategoryRepository {
   Future<List<CategoryModel>> getAll();
-  Future<bool> isEmpty();
   Future<int> save(CategoryModel category);
   Future<void> delete(int id);
   Future<void> reorder(List<int> ids);
@@ -33,18 +32,22 @@ class CategoryRepositoryImpl implements CategoryRepository {
   }
 
   @override
-  Future<bool> isEmpty() {
-    return guard('Categories could not be read.', () async {
-      final count = await _database.count(
-        'SELECT COUNT(*) FROM ${CategoryTable.tableName}',
-      );
-      return count == 0;
-    });
-  }
-
-  @override
   Future<int> save(CategoryModel category) {
-    return guard('Category could not be saved.', () {
+    return guard('Category could not be saved.', () async {
+      final id = category.id;
+      if (id != null && !category.isActive) {
+        final rows = await _database.query(
+          CategoryTable.tableName,
+          columns: [CategoryTable.isActive],
+          where: '${CategoryTable.id} = ?',
+          whereArgs: [id],
+        );
+        final wasActive =
+            rows.isNotEmpty && rows.single[CategoryTable.isActive] == 1;
+        if (wasActive && await _activeCount() <= 1) {
+          throw const LastItemException();
+        }
+      }
       return _database.insert(
         CategoryTable.tableName,
         category.toEntity().toJson(),
@@ -55,12 +58,35 @@ class CategoryRepositoryImpl implements CategoryRepository {
   @override
   Future<void> delete(int id) {
     return guard('Category could not be deleted.', () async {
+      final rows = await _database.query(
+        CategoryTable.tableName,
+        columns: [CategoryTable.isActive],
+        where: '${CategoryTable.id} = ?',
+        whereArgs: [id],
+      );
+      if (rows.isEmpty) {
+        return;
+      }
+      final total = await _database.count(
+        'SELECT COUNT(*) FROM ${CategoryTable.tableName}',
+      );
+      final isActive = rows.single[CategoryTable.isActive] == 1;
+      if (total <= 1 || (isActive && await _activeCount() <= 1)) {
+        throw const LastItemException();
+      }
       await _database.delete(
         CategoryTable.tableName,
         where: '${CategoryTable.id} = ?',
         whereArgs: [id],
       );
     });
+  }
+
+  Future<int> _activeCount() {
+    return _database.count(
+      'SELECT COUNT(*) FROM ${CategoryTable.tableName} '
+      'WHERE ${CategoryTable.isActive} = 1',
+    );
   }
 
   @override
