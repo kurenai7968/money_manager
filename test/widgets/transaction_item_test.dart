@@ -4,16 +4,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/l10n/app_localizations.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/day_account_book.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/themes/account_book_palette.dart';
 import 'package:money_manager/widgets/app_tab_bar.dart';
-import 'package:money_manager/widgets/transaction_item.dart';
-import 'package:money_manager/widgets/transaction_list.dart';
+import 'package:money_manager/widgets/transaction/transaction_item.dart';
+import 'package:money_manager/widgets/transaction/transaction_list.dart';
 
 import '../support/pump_app.dart';
+
+import 'package:money_manager/models/account_book_kinds/account_type.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
+import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 
 const _delegates = [
   AppLocalizations.delegate,

@@ -2,7 +2,6 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/account_balances.dart';
 import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/pages/accounts/bloc/account_detail_bloc.dart';
 import 'package:money_manager/repositories/account_repository.dart';
@@ -11,6 +10,9 @@ import 'package:money_manager/services/account_book_service.dart';
 import '../support/memory_account_repository.dart';
 import '../support/memory_category_repository.dart';
 import '../support/memory_transaction_repository.dart';
+
+import 'package:money_manager/models/account_book_kinds/account_type.dart';
+import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 
 void main() {
   const cash = AccountModel(

@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/l10n/app_localizations.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/pages/categories/categories_page.dart';
 import 'package:money_manager/pages/categories/category_form_page.dart';
 import 'package:money_manager/repositories/category_repository.dart';
@@ -15,6 +14,8 @@ import 'package:money_manager/themes/account_book_palette.dart';
 
 import '../support/memory_category_repository.dart';
 import '../support/memory_transaction_repository.dart';
+
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 
 const _food = CategoryModel(
   id: 1,

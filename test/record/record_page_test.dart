@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
-import 'package:money_manager/pages/record/widgets/record_category_grid.dart';
+import 'package:money_manager/pages/record/widgets/record_category/record_category_grid.dart';
 import 'package:money_manager/widgets/app_tab_bar.dart';
 import 'package:table_calendar/table_calendar.dart';
 

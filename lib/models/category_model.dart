@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 
 class CategoryModel extends Equatable {
   final int? id;

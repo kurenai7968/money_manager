@@ -1,13 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/database/sqlite/app_database.dart';
 import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/repositories/account_repository.dart';
 import 'package:money_manager/repositories/transaction_repository.dart';
 
 import '../support/test_stores.dart';
+
+import 'package:money_manager/models/account_book_kinds/account_type.dart';
+import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
+import 'package:money_manager/core/errors/last_item_exception.dart';
 
 void main() {
   test('saves and reads an account', () async {

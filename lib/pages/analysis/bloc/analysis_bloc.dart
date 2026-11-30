@@ -1,12 +1,13 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/account_book_model.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/transaction_model.dart';
-import 'package:money_manager/pages/analysis/models/analysis_rollup.dart';
+import 'package:money_manager/pages/analysis/models/analysis_rollup/analysis_rollup.dart';
 import 'package:money_manager/services/account_book_service.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
+import 'package:money_manager/pages/analysis/models/analysis_rollup/build_analysis_rollup.dart';
 
 part 'analysis_event.dart';
 part 'analysis_state.dart';

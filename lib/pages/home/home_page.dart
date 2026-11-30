@@ -7,7 +7,7 @@ import 'package:money_manager/pages/home/bloc/home_bloc.dart';
 import 'package:money_manager/pages/home/widgets/home_app_bar.dart';
 import 'package:money_manager/pages/home/widgets/home_calendar_view.dart';
 import 'package:money_manager/pages/home/widgets/home_record_button.dart';
-import 'package:money_manager/pages/home/widgets/home_summary_view.dart';
+import 'package:money_manager/pages/home/widgets/home_summary/home_summary_view.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

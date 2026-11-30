@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_manager/core/errors/app_exception.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/repositories/category_repository.dart';
 import 'package:money_manager/repositories/transaction_repository.dart';
+import 'package:money_manager/core/errors/last_item_exception.dart';
 
 part 'categories_event.dart';
 part 'categories_state.dart';

@@ -3,7 +3,6 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/app_config.dart';
-import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/database/shared_preferences/shared_preference_store.dart';
 import 'package:money_manager/models/app_setting_model.dart';
 import 'package:money_manager/models/enums/app_theme_mode.dart';
@@ -11,6 +10,7 @@ import 'package:money_manager/models/enums/first_day_of_week.dart';
 import 'package:money_manager/models/enums/account_book_color.dart';
 import 'package:money_manager/repositories/app_setting_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:money_manager/core/errors/cache_exception.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

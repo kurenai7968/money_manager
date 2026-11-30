@@ -1,6 +1,6 @@
-import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/repositories/category_repository.dart';
+import 'package:money_manager/core/errors/last_item_exception.dart';
 
 class MemoryCategoryRepository implements CategoryRepository {
   final List<CategoryModel> categories = [];

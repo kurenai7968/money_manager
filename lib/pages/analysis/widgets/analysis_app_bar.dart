@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/widgets/base_app_bar.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 
 class AnalysisAppBar extends StatelessWidget implements PreferredSizeWidget {
   final CategoryKind kind;

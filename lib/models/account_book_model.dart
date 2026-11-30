@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/transaction_model.dart';
+import 'package:money_manager/models/account_book_kinds/account_type.dart';
 
 class AccountBookModel extends Equatable {
   final AccountModel account;

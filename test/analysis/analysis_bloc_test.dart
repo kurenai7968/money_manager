@@ -2,7 +2,6 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/pages/analysis/bloc/analysis_bloc.dart';
 import 'package:money_manager/services/account_book_service.dart';
@@ -11,6 +10,10 @@ import 'package:money_manager/repositories/transaction_repository.dart';
 import '../support/memory_account_repository.dart';
 import '../support/memory_category_repository.dart';
 import '../support/memory_transaction_repository.dart';
+
+import 'package:money_manager/models/account_book_kinds/account_type.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
+import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 
 void main() {
   late MemoryTransactionRepository transactionsRepo;

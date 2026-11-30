@@ -4,8 +4,8 @@ import 'package:money_manager/blocs/app_setting_bloc/app_setting_bloc.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/app_setting_model.dart';
 import 'package:money_manager/pages/accounts/bloc/account_detail_bloc.dart';
-import 'package:money_manager/pages/accounts/widgets/account_detail_app_bar.dart';
-import 'package:money_manager/pages/accounts/widgets/account_detail_body.dart';
+import 'package:money_manager/pages/accounts/widgets/account_detail/account_detail_app_bar.dart';
+import 'package:money_manager/pages/accounts/widgets/account_detail/account_detail_body.dart';
 
 class AccountDetailPage extends StatelessWidget {
   final int accountId;

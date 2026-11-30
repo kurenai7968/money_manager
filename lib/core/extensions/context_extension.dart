@@ -1,20 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_manager/blocs/app_setting_bloc/app_setting_bloc.dart';
+import 'package:money_manager/core/extensions/category_language_code.dart';
 import 'package:money_manager/l10n/app_localizations.dart';
 import 'package:money_manager/models/app_setting_model.dart';
 import 'package:money_manager/themes/account_book_palette.dart';
-
-String categoryLanguageCodeFor(Locale locale) {
-  if (locale.languageCode != 'zh') {
-    return 'en';
-  }
-  final simplified =
-      locale.scriptCode == 'Hans' ||
-      locale.countryCode == 'CN' ||
-      locale.countryCode == 'SG';
-  return simplified ? 'zh_CN' : 'zh';
-}
 
 Locale? _storedLocale(BuildContext context) {
   try {

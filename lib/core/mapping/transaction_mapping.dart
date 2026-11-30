@@ -1,6 +1,6 @@
 import 'package:money_manager/entities/transaction_entity.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/models/transaction_model.dart';
+import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 
 extension TransactionEntityMapping on TransactionEntity {
   TransactionModel toModel() {

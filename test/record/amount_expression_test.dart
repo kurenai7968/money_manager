@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_manager/pages/record/models/amount_expression.dart';
+import 'package:money_manager/pages/record/models/amount_expression/amount_expression.dart';
+import 'package:money_manager/pages/record/models/amount_expression/amount_operator.dart';
 
 void main() {
   test('adds left to right and shows only the current number', () {

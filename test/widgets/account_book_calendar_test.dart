@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/l10n/app_localizations.dart';
 import 'package:money_manager/models/enums/first_day_of_week.dart';
 import 'package:money_manager/themes/app_themes.dart';
-import 'package:money_manager/widgets/account_book_calendar.dart';
+import 'package:money_manager/widgets/account_book_calendar/account_book_calendar.dart';
 
 const _delegates = [
   AppLocalizations.delegate,

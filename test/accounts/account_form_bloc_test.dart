@@ -3,13 +3,14 @@ import 'dart:ui';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/pages/accounts/bloc/account_form_bloc.dart';
 import 'package:money_manager/services/account_book_service.dart';
 
 import '../support/memory_account_repository.dart';
 import '../support/memory_category_repository.dart';
 import '../support/memory_transaction_repository.dart';
+
+import 'package:money_manager/models/account_book_kinds/account_type.dart';
 
 void main() {
   late MemoryAccountRepository accountRepo;

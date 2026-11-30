@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 
 class TransactionModel extends Equatable {
   final int? id;

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:money_manager/core/errors/cache_exception.dart';
 
 class SharedPreferenceManager {
   static final SharedPreferenceManager instance = SharedPreferenceManager._();

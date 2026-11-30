@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/category_defaults.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
+import 'package:money_manager/core/extensions/category_language_code.dart';
 
 void main() {
   test('initial categories store every language and no name', () {

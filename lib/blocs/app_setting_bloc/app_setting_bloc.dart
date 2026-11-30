@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/models/app_setting_model.dart';
 import 'package:money_manager/models/enums/account_book_color.dart';
 import 'package:money_manager/models/enums/app_theme_mode.dart';
 import 'package:money_manager/models/enums/first_day_of_week.dart';
 import 'package:money_manager/repositories/app_setting_repository.dart';
+import 'package:money_manager/core/errors/app_exception.dart';
 
 part 'app_setting_event.dart';
 part 'app_setting_state.dart';

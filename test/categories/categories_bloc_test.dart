@@ -1,11 +1,12 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
 import 'package:money_manager/pages/categories/bloc/categories_bloc.dart';
 
 import '../support/memory_category_repository.dart';
 import '../support/memory_transaction_repository.dart';
+
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 
 void main() {
   late MemoryCategoryRepository repository;

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/pages/analysis/models/analysis_rollup.dart';
-import 'package:money_manager/pages/analysis/widgets/analysis_breakdown.dart';
-import 'package:money_manager/pages/analysis/widgets/analysis_overview.dart';
+import 'package:money_manager/pages/analysis/models/analysis_rollup/analysis_rollup.dart';
+import 'package:money_manager/pages/analysis/widgets/analysis_breakdown/analysis_breakdown.dart';
+import 'package:money_manager/pages/analysis/widgets/analysis_overview/analysis_overview.dart';
 import 'package:money_manager/themes/app_themes.dart';
 
 class AnalysisBody extends StatelessWidget {

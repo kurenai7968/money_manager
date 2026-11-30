@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:money_manager/l10n/app_localizations.dart';
 import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/models/account_book_kinds.dart';
+import 'package:money_manager/models/account_book_kinds/account_type.dart';
 
 AccountModel defaultAccount() {
   final en = lookupAppLocalizations(const Locale('en'));

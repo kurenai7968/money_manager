@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/pages/categories/bloc/categories_bloc.dart';
-import 'package:money_manager/pages/categories/widgets/categories_app_bar.dart';
-import 'package:money_manager/pages/categories/widgets/categories_body.dart';
-import 'package:money_manager/pages/categories/widgets/categories_frame.dart';
+import 'package:money_manager/pages/categories/widgets/category_list/categories_app_bar.dart';
+import 'package:money_manager/pages/categories/widgets/category_list/categories_body.dart';
+import 'package:money_manager/pages/categories/widgets/category_list/categories_frame.dart';
 
 class CategoriesPage extends StatelessWidget {
   const CategoriesPage({super.key});

@@ -1,9 +1,10 @@
-import 'package:money_manager/core/errors/app_exception.dart';
 import 'package:money_manager/core/mapping/category_mapping.dart';
 import 'package:money_manager/database/sqlite/app_database.dart';
 import 'package:money_manager/database/sqlite/tables/category_table.dart';
 import 'package:money_manager/entities/category_entity.dart';
 import 'package:money_manager/models/category_model.dart';
+import 'package:money_manager/core/errors/last_item_exception.dart';
+import 'package:money_manager/core/errors/guard.dart';
 
 abstract interface class CategoryRepository {
   Future<List<CategoryModel>> getAll();
