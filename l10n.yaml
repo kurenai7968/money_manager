@@ -3,3 +3,5 @@ template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 nullable-getter: false
+# Flutter 3.50 gen-l10n still emits the deprecated framework localization delegates.
+header: '// ignore_for_file: deprecated_member_use'

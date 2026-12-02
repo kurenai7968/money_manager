@@ -80,7 +80,8 @@ class _TabItem extends StatelessWidget {
     final color = selected ? scheme.primary : scheme.onSurfaceVariant;
 
     return Expanded(
-      child: InkWell(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

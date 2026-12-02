@@ -16,7 +16,7 @@ Personal account book for one person. Phone first. Utility register.
 
 ## Navigation
 
-The bottom bar is 主頁, 分析, 帳戶, 設定, with the record button in the center. Every tab uses this bar. The center button opens the record page, and that page hides the bar. App bar titles are centered. Every screen has an app bar.
+The bottom bar is 主頁, 分析, 帳戶, 設定, with the record button in the center. Every tab uses this bar. The center button opens the record page, and that page hides the bar. Tapping a tab changes the selection with no splash, ripple, or press overlay. App bar titles are centered. Every screen has an app bar.
 
 ## Home
 

@@ -26,8 +26,8 @@ class App extends StatelessWidget {
             darkTheme: AppThemes.dark,
             themeMode: state.appSetting.appThemeMode.themeMode,
             locale: state.appSetting.locale,
-            localizationsDelegates: [
-              ...AppLocalizations.localizationsDelegates,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
               ...GlobalMaterialLocalizations.delegates,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
