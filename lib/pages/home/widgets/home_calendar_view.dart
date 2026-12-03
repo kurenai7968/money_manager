@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/day_account_book.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/core/utils/money_format.dart';
@@ -39,12 +40,9 @@ class HomeCalendarView extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = selectedDay;
     final selectedAccountBook = _accountBookOn(days, selected);
-    final focused =
-        selected != null &&
-            selected.year == month.year &&
-            selected.month == month.month
+    final focused = selected != null && selected.isSameMonth(month)
         ? selected
-        : DateTime(month.year, month.month);
+        : month.monthStart;
     return Column(
       children: [
         Padding(
@@ -57,8 +55,7 @@ class HomeCalendarView extends StatelessWidget {
               firstDayOfWeek: firstDayOfWeek,
               locale: locale,
               enableSwipe: false,
-              onDaySelected: (day, _) =>
-                  onSelect(DateTime(day.year, day.month, day.day)),
+              onDaySelected: (day, _) => onSelect(day.dateOnly),
               dayDetail: (context, day) {
                 final net = netOn(days, day);
                 if (net == 0) {
@@ -97,9 +94,8 @@ DayAccountBook? _accountBookOn(List<DayAccountBook> days, DateTime? day) {
   if (day == null) {
     return null;
   }
-  final key = DateTime(day.year, day.month, day.day);
   for (final item in days) {
-    if (item.day == key) {
+    if (item.day.isSameDate(day)) {
       return item;
     }
   }

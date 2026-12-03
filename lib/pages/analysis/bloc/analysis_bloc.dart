@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/account_book_model.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
@@ -28,8 +29,7 @@ class AnalysisBloc extends Bloc<AnalysisEvent, AnalysisState> {
   }
 
   static AnalysisState _initial(DateTime Function() now) {
-    final today = now();
-    final month = DateTime(today.year, today.month);
+    final month = now().monthStart;
     return AnalysisState(
       month: month,
       rollup: analysisRollup(const [], month, CategoryKind.expense),
@@ -65,8 +65,7 @@ class AnalysisBloc extends Bloc<AnalysisEvent, AnalysisState> {
   }
 
   void _publish(Emitter<AnalysisState> emit, AnalysisState base) {
-    final today = _now();
-    final month = DateTime(today.year, today.month);
+    final month = _now().monthStart;
     emit(
       base.copyWith(
         status: _failed ? AnalysisStatus.failure : AnalysisStatus.success,

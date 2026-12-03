@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/account_book_model.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
@@ -49,24 +50,18 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   void _onMonthShifted(HomeMonthShifted event, Emitter<HomeState> emit) {
-    _showMonth(
-      emit,
-      DateTime(state.month.year, state.month.month + event.delta),
-    );
+    _showMonth(emit, state.month.monthShifted(event.delta));
   }
 
   void _onMonthSelected(HomeMonthSelected event, Emitter<HomeState> emit) {
-    _showMonth(emit, DateTime(event.month.year, event.month.month));
+    _showMonth(emit, event.month.monthStart);
   }
 
   void _showMonth(Emitter<HomeState> emit, DateTime month) {
-    final current = DateTime(state.month.year, state.month.month);
-    if (month == current) {
+    if (month.isSameMonth(state.month)) {
       return;
     }
-    final selected = month.isAfter(current)
-        ? DateTime(month.year, month.month, 1)
-        : DateTime(month.year, month.month + 1, 0);
+    final selected = month.withDay(state.selectedDay?.day ?? 1);
     _publish(emit, state.copyWith(month: month, selectedDay: selected));
   }
 
@@ -81,8 +76,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   void _onDaySelected(HomeDaySelected event, Emitter<HomeState> emit) {
-    final day = DateTime(event.day.year, event.day.month, event.day.day);
-    _publish(emit, state.copyWith(selectedDay: day));
+    _publish(emit, state.copyWith(selectedDay: event.day.dateOnly));
   }
 
   void _onAccountSelected(HomeAccountSelected event, Emitter<HomeState> emit) {
@@ -99,8 +93,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final month = base.month;
     final inMonth = [
       for (final item in _transactionRows)
-        if (item.date.year == month.year && item.date.month == month.month)
-          item,
+        if (item.date.isSameMonth(month)) item,
     ];
     final accountId = _activeAccountId(base.selectedAccountId);
     final transactions = _forAccount(inMonth, accountId);

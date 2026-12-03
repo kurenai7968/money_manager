@@ -36,8 +36,8 @@ class HomeState extends Equatable {
     final today = DateTime.now();
 
     return HomeState(
-      month: DateTime(today.year, today.month),
-      selectedDay: DateTime(today.year, today.month, today.day),
+      month: today.monthStart,
+      selectedDay: today.dateOnly,
       status: HomeStatus.initial,
       view: HomeView.summary,
       transactions: const [],

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/transaction_model.dart';
@@ -52,7 +53,7 @@ void main() {
           id: 4,
           type: TransactionType.expense,
           amount: 41,
-          date: DateTime(now.year, now.month, now.day),
+          date: now.dateOnly,
           accountId: 2,
           categoryId: 1,
         ),
@@ -60,7 +61,7 @@ void main() {
           id: 5,
           type: TransactionType.income,
           amount: 17,
-          date: DateTime(now.year, now.month, now.day),
+          date: now.dateOnly,
           accountId: 2,
           categoryId: 3,
         ),

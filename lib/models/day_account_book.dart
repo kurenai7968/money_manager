@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 
@@ -24,11 +25,7 @@ List<DayAccountBook> daysOf(Iterable<TransactionModel> transactions) {
   final nets = <DateTime, double>{};
   final expenses = <DateTime, double>{};
   for (final transaction in transactions) {
-    final day = DateTime(
-      transaction.date.year,
-      transaction.date.month,
-      transaction.date.day,
-    );
+    final day = transaction.date.dateOnly;
     (items[day] ??= []).add(transaction);
     if (transaction.type == TransactionType.expense) {
       expenses[day] = (expenses[day] ?? 0) + transaction.amount;
@@ -55,9 +52,8 @@ List<DayAccountBook> daysOf(Iterable<TransactionModel> transactions) {
 }
 
 double netOn(List<DayAccountBook> days, DateTime day) {
-  final key = DateTime(day.year, day.month, day.day);
   for (final item in days) {
-    if (item.day == key) {
+    if (item.day.isSameDate(day)) {
       return item.net;
     }
   }

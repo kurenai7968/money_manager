@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/enums/first_day_of_week.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/account_book_calendar/account_book_day_cell.dart';
@@ -77,8 +78,7 @@ class AccountBookCalendar extends StatelessWidget {
           : AvailableGestures.none,
       rangeSelectionMode: RangeSelectionMode.disabled,
       startingDayOfWeek: firstDayOfWeek.toStartingDayOfWeek(),
-      selectedDayPredicate: (day) =>
-          selectedDay != null && isSameDay(selectedDay, day),
+      selectedDayPredicate: (day) => selectedDay?.isSameDate(day) ?? false,
       onDaySelected: onDaySelected,
       onPageChanged: onPageChanged,
       rowHeight: metrics.row,
@@ -114,13 +114,12 @@ class AccountBookCalendar extends StatelessWidget {
       ),
       calendarBuilders: CalendarBuilders(
         prioritizedBuilder: (context, day, visibleMonth) {
-          if (day.month != visibleMonth.month ||
-              day.year != visibleMonth.year) {
+          if (!day.isSameMonth(visibleMonth)) {
             return const SizedBox.shrink();
           }
           return AccountBookDayCell(
             day: day,
-            selected: selectedDay != null && isSameDay(selectedDay, day),
+            selected: selectedDay?.isSameDate(day) ?? false,
             detail: dayDetail?.call(context, day),
             reserveDetail: dayDetail != null,
           );

@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/pages/home/bloc/home_bloc.dart';
@@ -15,8 +16,8 @@ import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 
 void main() {
   final today = DateTime.now();
-  final day = DateTime(today.year, today.month, today.day);
-  final nextMonth = DateTime(today.year, today.month + 1);
+  final day = today.dateOnly;
+  final nextMonth = today.monthShifted(1);
 
   late MemoryTransactionRepository transactionsRepo;
   late MemoryAccountRepository accountRepo;
@@ -87,7 +88,7 @@ void main() {
   );
 
   blocTest<HomeBloc, HomeState>(
-    'selects the first day of the next month and the last day of the previous month',
+    'keeps the day when stepping between months',
     build: buildBloc,
     act: (bloc) async {
       bloc.add(const HomeInitialized());
@@ -100,73 +101,137 @@ void main() {
         ..add(const HomeMonthShifted(-1))
         ..add(const HomeMonthShifted(-1));
     },
-    expect: () => [
-      isA<HomeState>().having(
-        (state) => state.status,
-        'status',
-        HomeStatus.loading,
-      ),
-      isA<HomeState>().having((state) => state.selectedDay, 'today', day),
-      isA<HomeState>()
-          .having((state) => state.month, 'month', nextMonth)
-          .having(
-            (state) => state.selectedDay,
-            'day',
-            DateTime(nextMonth.year, nextMonth.month, 1),
-          )
-          .having((state) => state.transactions, 'rows', isEmpty),
-      isA<HomeState>()
-          .having(
-            (state) => state.month,
-            'month',
-            DateTime(today.year, today.month),
-          )
-          .having(
-            (state) => state.selectedDay,
-            'day',
-            DateTime(today.year, today.month + 1, 0),
-          ),
-      isA<HomeState>()
-          .having(
-            (state) => state.month,
-            'month',
-            DateTime(today.year, today.month - 1),
-          )
-          .having(
-            (state) => state.selectedDay,
-            'day',
-            DateTime(today.year, today.month, 0),
-          ),
-    ],
+    expect: () {
+      final nextDay = nextMonth.withDay(today.day);
+      final currentMonth = today.monthStart;
+      final backDay = currentMonth.withDay(nextDay.day);
+      final previousMonth = today.monthShifted(-1);
+      return [
+        isA<HomeState>().having(
+          (state) => state.status,
+          'status',
+          HomeStatus.loading,
+        ),
+        isA<HomeState>().having((state) => state.selectedDay, 'today', day),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', nextMonth)
+            .having((state) => state.selectedDay, 'day', nextDay)
+            .having((state) => state.transactions, 'rows', isEmpty),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', currentMonth)
+            .having((state) => state.selectedDay, 'day', backDay),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', previousMonth)
+            .having(
+              (state) => state.selectedDay,
+              'day',
+              previousMonth.withDay(backDay.day),
+            ),
+      ];
+    },
   );
 
   blocTest<HomeBloc, HomeState>(
-    'jumps to a later month on its first day and an earlier month on its last day',
+    'keeps the day of the month and clamps when that day is missing',
     build: buildBloc,
     act: (bloc) async {
       bloc.add(const HomeInitialized());
       await bloc.stream.firstWhere(
         (state) => state.status == HomeStatus.success,
       );
+      final year = today.month > 3 ? today.year + 1 : today.year;
+      final march = DateTime(year, 3);
+      if (!march.isSameMonth(today)) {
+        bloc.add(HomeMonthSelected(march));
+        await bloc.stream.firstWhere((state) => state.month == march);
+      }
+      bloc.add(HomeDaySelected(DateTime(year, 3, 15)));
+      await bloc.stream.firstWhere(
+        (state) => state.selectedDay == DateTime(year, 3, 15),
+      );
+      bloc.add(const HomeMonthShifted(-1));
+      await bloc.stream.firstWhere((state) => state.month == DateTime(year, 2));
       bloc
-        ..add(HomeMonthSelected(DateTime(today.year, today.month, 20)))
-        ..add(HomeMonthSelected(DateTime(2031, 8, 15)))
-        ..add(HomeMonthSelected(DateTime(2020, 2, 15)));
+        ..add(const HomeMonthShifted(1))
+        ..add(HomeDaySelected(DateTime(year, 3, 30)))
+        ..add(const HomeMonthShifted(-1))
+        ..add(const HomeMonthShifted(1))
+        ..add(HomeDaySelected(DateTime(year, 3, 31)))
+        ..add(const HomeMonthShifted(1))
+        ..add(HomeMonthSelected(DateTime(year, 8)))
+        ..add(HomeMonthSelected(DateTime(year, 2)));
     },
-    expect: () => [
-      isA<HomeState>().having(
-        (state) => state.status,
-        'status',
-        HomeStatus.loading,
-      ),
-      isA<HomeState>().having((state) => state.selectedDay, 'today', day),
-      isA<HomeState>()
-          .having((state) => state.month, 'month', DateTime(2031, 8))
-          .having((state) => state.selectedDay, 'day', DateTime(2031, 8, 1)),
-      isA<HomeState>()
-          .having((state) => state.month, 'month', DateTime(2020, 2))
-          .having((state) => state.selectedDay, 'day', DateTime(2020, 2, 29)),
-    ],
+    expect: () {
+      final year = today.month > 3 ? today.year + 1 : today.year;
+      final march = DateTime(year, 3);
+      final february = DateTime(year, 2);
+      final februaryLast = february.withDay(31);
+      final sameMonth = march.isSameMonth(today);
+      return [
+        isA<HomeState>().having(
+          (state) => state.status,
+          'status',
+          HomeStatus.loading,
+        ),
+        isA<HomeState>().having((state) => state.selectedDay, 'today', day),
+        if (!sameMonth)
+          isA<HomeState>()
+              .having((state) => state.month, 'month', march)
+              .having(
+                (state) => state.selectedDay,
+                'day',
+                march.withDay(today.day),
+              ),
+        isA<HomeState>().having(
+          (state) => state.selectedDay,
+          'day',
+          DateTime(year, 3, 15),
+        ),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', february)
+            .having((state) => state.selectedDay, 'day', february.withDay(15)),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', march)
+            .having((state) => state.selectedDay, 'day', DateTime(year, 3, 15)),
+        isA<HomeState>().having(
+          (state) => state.selectedDay,
+          'day',
+          DateTime(year, 3, 30),
+        ),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', february)
+            .having((state) => state.selectedDay, 'day', februaryLast),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', march)
+            .having(
+              (state) => state.selectedDay,
+              'day',
+              march.withDay(februaryLast.day),
+            ),
+        isA<HomeState>().having(
+          (state) => state.selectedDay,
+          'day',
+          DateTime(year, 3, 31),
+        ),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', DateTime(year, 4))
+            .having(
+              (state) => state.selectedDay,
+              'day',
+              DateTime(year, 4).withDay(31),
+            ),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', DateTime(year, 8))
+            .having(
+              (state) => state.selectedDay,
+              'day',
+              DateTime(year, 8).withDay(30),
+            ),
+        isA<HomeState>()
+            .having((state) => state.month, 'month', february)
+            .having((state) => state.selectedDay, 'day', februaryLast),
+      ];
+    },
   );
 
   blocTest<HomeBloc, HomeState>(

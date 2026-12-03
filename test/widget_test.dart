@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/widgets/app_tab_bar.dart';
 
 import 'support/pump_app.dart';
@@ -16,15 +17,14 @@ void main() {
     await tester.pumpAndSettle();
 
     final now = DateTime.now();
-    final month = DateFormat('yyyy-MM').format(DateTime(now.year, now.month));
+    final month = DateFormat('yyyy-MM').format(now.monthStart);
     expect(find.text(month), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.byTooltip('Calendar'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Next month'));
     await tester.pump();
-    final nextMonth = DateFormat('yyyy-MM')
-        .format(DateTime(now.year, now.month + 1));
+    final nextMonth = DateFormat('yyyy-MM').format(now.monthShifted(1));
     expect(find.text(nextMonth), findsOneWidget);
 
     await tester.tap(find.byTooltip('Calendar'));
@@ -78,8 +78,7 @@ void main() {
     final now = DateTime.now();
     await tester.tap(find.byTooltip('Next month'));
     await tester.pump();
-    final nextMonth = DateFormat('yyyy-MM')
-        .format(DateTime(now.year, now.month + 1));
+    final nextMonth = DateFormat('yyyy-MM').format(now.monthShifted(1));
     expect(find.text(nextMonth), findsOneWidget);
 
     final button = find.byType(FloatingActionButton);

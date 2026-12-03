@@ -1,3 +1,4 @@
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/entities/transaction_entity.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
@@ -20,13 +21,11 @@ extension TransactionEntityMapping on TransactionEntity {
 
 extension TransactionModelMapping on TransactionModel {
   TransactionEntity toEntity() {
-    final month = date.month.toString().padLeft(2, '0');
-    final day = date.day.toString().padLeft(2, '0');
     return TransactionEntity(
       id: id,
       type: type.name,
       amount: amount,
-      date: '${date.year}-$month-$day',
+      date: date.isoDate,
       note: note.isEmpty ? null : note,
       accountId: accountId,
       categoryId: categoryId,

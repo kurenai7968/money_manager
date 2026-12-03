@@ -1,3 +1,4 @@
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 import 'package:money_manager/models/transaction_model.dart';
@@ -10,22 +11,20 @@ AnalysisRollup analysisRollup(
   CategoryKind kind,
 ) {
   final months = [
-    for (var offset = 5; offset >= 0; offset--)
-      DateTime(month.year, month.month - offset),
+    for (var offset = 5; offset >= 0; offset--) month.monthShifted(-offset),
   ];
   final income = List<double>.filled(months.length, 0);
   final expense = List<double>.filled(months.length, 0);
   final indexByMonth = <int, int>{
     for (var index = 0; index < months.length; index++)
-      months[index].year * 12 + months[index].month: index,
+      months[index].monthIndex: index,
   };
-  final currentKey = month.year * 12 + month.month;
+  final currentKey = month.monthIndex;
   final byCategory = <int?, double>{};
   final byAccount = <int?, double>{};
   final wantExpense = kind == CategoryKind.expense;
   for (final transaction in transactions) {
-    final index =
-        indexByMonth[transaction.date.year * 12 + transaction.date.month];
+    final index = indexByMonth[transaction.date.monthIndex];
     if (index == null) {
       continue;
     }
@@ -39,8 +38,7 @@ AnalysisRollup analysisRollup(
     final matches = wantExpense
         ? transaction.type == TransactionType.expense
         : transaction.type == TransactionType.income;
-    if (!matches ||
-        transaction.date.year * 12 + transaction.date.month != currentKey) {
+    if (!matches || transaction.date.monthIndex != currentKey) {
       continue;
     }
     final categoryId = transaction.categoryId;

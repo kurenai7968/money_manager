@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/pages/record/widgets/record_category/record_category_grid.dart';
 import 'package:money_manager/widgets/app_tab_bar.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -346,9 +347,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text(
-        DateFormat.MMMd('en').format(DateTime(now.year, now.month, other)),
-      ),
+      find.text(DateFormat.MMMd('en').format(now.withDay(other))),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
+import 'package:money_manager/core/extensions/date_time_extension.dart';
 import 'package:money_manager/core/utils/cached_date_format.dart';
 import 'package:money_manager/models/enums/first_day_of_week.dart';
 import 'package:money_manager/themes/app_themes.dart';
@@ -22,15 +23,11 @@ class RecordDateDialog extends StatefulWidget {
 }
 
 class _RecordDateDialogState extends State<RecordDateDialog> {
-  late DateTime _day = DateTime(
-    widget.initial.year,
-    widget.initial.month,
-    widget.initial.day,
-  );
+  late DateTime _day = widget.initial.dateOnly;
   late DateTime _focused = _day;
 
   void _shiftMonth(int delta) {
-    final next = DateTime(_focused.year, _focused.month + delta);
+    final next = _focused.monthShifted(delta);
     if (next.isBefore(AccountBookCalendar.firstDay) ||
         next.isAfter(AccountBookCalendar.lastDay)) {
       return;
@@ -94,17 +91,12 @@ class _RecordDateDialogState extends State<RecordDateDialog> {
                   locale: locale,
                   onDaySelected: (selected, focused) {
                     setState(() {
-                      _day = DateTime(
-                        selected.year,
-                        selected.month,
-                        selected.day,
-                      );
+                      _day = selected.dateOnly;
                       _focused = focused;
                     });
                   },
                   onPageChanged: (focused) {
-                    if (focused.year == _focused.year &&
-                        focused.month == _focused.month) {
+                    if (focused.isSameMonth(_focused)) {
                       return;
                     }
                     setState(() => _focused = focused);
