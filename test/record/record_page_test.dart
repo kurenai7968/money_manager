@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:money_manager/core/extensions/date_time_extension.dart';
+import 'package:money_manager/pages/record/widgets/record_amount/record_amount.dart';
+import 'package:money_manager/pages/record/widgets/record_category/record_category_cell.dart';
 import 'package:money_manager/pages/record/widgets/record_category/record_category_grid.dart';
 import 'package:money_manager/widgets/app_tab_bar.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -18,19 +20,17 @@ void main() {
 
     await openRecord(tester);
     expect(selectedCategory('Food'), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
     expect(find.text('Cash'), findsOneWidget);
+    expectAccountBeforeNoteAndAmount(tester, 'Cash', 'Note', '0');
 
     await tester.tap(find.text('Food'));
     await tester.pump();
     expect(selectedCategory('Food'), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
 
     await tester.tap(find.text('Transit'));
     await tester.pump();
     expect(selectedCategory('Food'), findsNothing);
     expect(selectedCategory('Transit'), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
 
     await tester.tap(find.text('Food'));
     await tester.pump();
@@ -185,6 +185,7 @@ void main() {
     await openRecord(tester);
 
     await commit(tester);
+    expect(find.byType(SnackBar), findsOneWidget);
     expect(find.text('Enter an amount greater than zero'), findsOneWidget);
 
     await tapKey(tester, '9');
@@ -217,7 +218,6 @@ void main() {
     await tester.tap(find.text('飲食'));
     await tester.pump();
     expect(selectedCategory('飲食'), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
 
     await tester.tap(find.widgetWithText(TextButton, '8'));
     await tester.pump();
@@ -258,6 +258,7 @@ void main() {
     await tapKey(tester, '0');
     await tester.tap(find.byTooltip('Equals'));
     await tester.pump();
+    expect(find.byType(SnackBar), findsOneWidget);
     expect(find.text('Enter an amount greater than zero'), findsOneWidget);
     expect(find.byTooltip('Save'), findsNothing);
   });
@@ -282,7 +283,10 @@ void main() {
     final gaps = [transit - food, housing - transit, shopping - housing];
     expect(gaps[0], closeTo(gaps[1], 0.5));
     expect(gaps[1], closeTo(gaps[2], 0.5));
-    expect(gaps[0], lessThan(84));
+    final first = tester.getRect(find.byType(RecordCategoryCell).first);
+    final fourth = tester.getRect(find.byType(RecordCategoryCell).at(3));
+    expect(first.left, 8);
+    expect(fourth.right, 382);
     expect(tester.takeException(), isNull);
   });
 
@@ -375,6 +379,27 @@ void main() {
     expect(find.text('-9'), findsWidgets);
     expect(find.text('-6'), findsNothing);
   });
+}
+
+void expectAccountBeforeNoteAndAmount(
+  WidgetTester tester,
+  String account,
+  String note,
+  String amount,
+) {
+  final accountRect = tester.getRect(
+    find.widgetWithText(OutlinedButton, account),
+  );
+  final labelRect = tester.getRect(find.text(account));
+  final noteRect = tester.getRect(find.text(note));
+  final amountRect = tester.getRect(
+    find.descendant(of: find.byType(RecordAmount), matching: find.text(amount)),
+  );
+  expect(accountRect.width - labelRect.width, lessThan(40));
+  expect(noteRect.left - accountRect.right, inInclusiveRange(8, 20));
+  expect((accountRect.center.dy - noteRect.center.dy).abs(), lessThan(8));
+  expect(amountRect.top, greaterThan(accountRect.bottom - 1));
+  expect(amountRect.right, greaterThan(noteRect.right));
 }
 
 Finder selectedCategory(String label) {

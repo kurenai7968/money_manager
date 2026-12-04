@@ -25,22 +25,36 @@ class RecordMeta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final showAccount = type != TransactionType.transfer;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s),
-      child: Row(
-        children: [
-          Expanded(
-            child: RecordNoteButton(note: note, onNote: onNote),
-          ),
-          if (type != TransactionType.transfer)
-            Expanded(
-              child: RecordAccountButton(
-                accounts: accounts,
-                accountId: accountId,
-                onAccount: onAccount,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.l,
+        AppSpacing.m,
+        AppSpacing.l,
+        0,
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Row(
+            children: [
+              if (showAccount)
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: (constraints.maxWidth - AppSpacing.m) / 2,
+                  ),
+                  child: RecordAccountButton(
+                    accounts: accounts,
+                    accountId: accountId,
+                    onAccount: onAccount,
+                  ),
+                ),
+              if (showAccount) const SizedBox(width: AppSpacing.m),
+              Expanded(
+                child: RecordNoteButton(note: note, onNote: onNote),
               ),
-            ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }

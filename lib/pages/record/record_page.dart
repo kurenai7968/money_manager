@@ -6,6 +6,7 @@ import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/account_book_kinds/transaction_type.dart';
 import 'package:money_manager/models/app_setting_model.dart';
 import 'package:money_manager/pages/record/bloc/record_bloc.dart';
+import 'package:money_manager/pages/record/widgets/record_amount/record_error_message.dart';
 import 'package:money_manager/pages/record/widgets/record_app_bar/record_bar.dart';
 import 'package:money_manager/pages/record/widgets/record_column.dart';
 
@@ -40,12 +41,33 @@ class RecordPage extends StatelessWidget {
             listenWhen: (previous, current) =>
                 current.closePage && !previous.closePage,
             listener: (context, state) => context.pop(),
-            child: Scaffold(
-              appBar: RecordBar(
-                locale: locale,
-                firstDayOfWeek: appSetting.firstDayOfWeek,
+            child: ScaffoldMessenger(
+              child: Scaffold(
+                appBar: RecordBar(
+                  locale: locale,
+                  firstDayOfWeek: appSetting.firstDayOfWeek,
+                ),
+                body: BlocListener<RecordBloc, RecordState>(
+                  listenWhen: (previous, current) =>
+                      previous.error != current.error ||
+                      previous.failureCount != current.failureCount,
+                  listener: (context, state) {
+                    final messenger = ScaffoldMessenger.of(context);
+                    final message = recordErrorMessage(
+                      context.l10n,
+                      state.error,
+                    );
+                    if (message == null) {
+                      messenger.hideCurrentSnackBar();
+                      return;
+                    }
+                    messenger
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(SnackBar(content: Text(message)));
+                  },
+                  child: const SafeArea(top: false, child: RecordColumn()),
+                ),
               ),
-              body: const SafeArea(top: false, child: RecordColumn()),
             ),
           );
         },

@@ -18,7 +18,7 @@ class RecordAmount extends StatelessWidget {
           alignment: AlignmentDirectional.centerEnd,
           child: Text(
             expression.display,
-            style: Theme.of(context).textTheme.titleLarge,
+            style: Theme.of(context).textTheme.headlineMedium,
           ),
         ),
       ),

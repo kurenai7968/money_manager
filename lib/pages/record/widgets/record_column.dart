@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/pages/record/bloc/record_bloc.dart';
 import 'package:money_manager/pages/record/models/amount_expression/amount_expression.dart';
 import 'package:money_manager/pages/record/widgets/record_amount/record_amount.dart';
-import 'package:money_manager/pages/record/widgets/record_amount/record_error_text.dart';
 import 'package:money_manager/pages/record/widgets/record_keypad/record_keypad.dart';
 import 'package:money_manager/pages/record/widgets/record_meta/record_meta.dart';
 import 'package:money_manager/pages/record/widgets/record_picker.dart';
@@ -44,15 +43,7 @@ class RecordColumn extends StatelessWidget {
             },
           ),
         ),
-        BlocSelector<RecordBloc, RecordState, RecordError>(
-          selector: (state) => state.error,
-          builder: (context, error) => RecordErrorText(error: error),
-        ),
-        BlocSelector<RecordBloc, RecordState, AmountExpression>(
-          selector: (state) => state.expression,
-          builder: (context, expression) =>
-              RecordAmount(expression: expression),
-        ),
+        const Divider(height: 1, thickness: 1),
         BlocBuilder<RecordBloc, RecordState>(
           buildWhen: (previous, current) =>
               previous.note != current.note ||
@@ -71,6 +62,11 @@ class RecordColumn extends StatelessWidget {
                   context.read<RecordBloc>().add(RecordAccountSelected(id)),
             );
           },
+        ),
+        BlocSelector<RecordBloc, RecordState, AmountExpression>(
+          selector: (state) => state.expression,
+          builder: (context, expression) =>
+              RecordAmount(expression: expression),
         ),
         BlocSelector<RecordBloc, RecordState, AmountExpression>(
           selector: (state) => state.expression,

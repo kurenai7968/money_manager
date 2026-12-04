@@ -14,6 +14,7 @@ enum RecordError {
 class RecordState extends Equatable {
   final RecordStatus status;
   final RecordError error;
+  final int failureCount;
   final bool closePage;
   final TransactionType type;
   final DateTime date;
@@ -30,6 +31,7 @@ class RecordState extends Equatable {
   const RecordState({
     this.status = RecordStatus.initial,
     this.error = RecordError.none,
+    this.failureCount = 0,
     this.closePage = false,
     this.type = TransactionType.expense,
     required this.date,
@@ -55,6 +57,7 @@ class RecordState extends Equatable {
   RecordState copyWith({
     RecordStatus? status,
     RecordError? error,
+    int? failureCount,
     bool? closePage,
     TransactionType? type,
     DateTime? date,
@@ -76,6 +79,7 @@ class RecordState extends Equatable {
     return RecordState(
       status: status ?? this.status,
       error: error ?? this.error,
+      failureCount: failureCount ?? this.failureCount,
       closePage: closePage ?? this.closePage,
       type: type ?? this.type,
       date: date ?? this.date,
@@ -97,6 +101,7 @@ class RecordState extends Equatable {
   List<Object?> get props => [
     status,
     error,
+    failureCount,
     closePage,
     type,
     date,

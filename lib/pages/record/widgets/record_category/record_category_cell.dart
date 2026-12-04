@@ -29,41 +29,37 @@ class RecordCategoryCell extends StatelessWidget {
       selected: selected,
       label: label,
       excludeSemantics: true,
-      child: Material(
-        color: selected ? color.withValues(alpha: 0.14) : Colors.transparent,
-        borderRadius: BorderRadius.circular(AppRadius.m),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.m),
-          onTap: () {
-            final id = category.id;
-            if (id != null) {
-              onSelected(id);
-            }
-            Scrollable.ensureVisible(context);
-          },
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              RecordCategoryMark(
-                icon: category.icon,
-                color: color,
-                selected: selected,
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: selected ? color : scheme.onSurface,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  ),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          final id = category.id;
+          if (id != null) {
+            onSelected(id);
+          }
+          Scrollable.ensureVisible(context);
+        },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            RecordCategoryMark(
+              icon: category.icon,
+              color: color,
+              selected: selected,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: selected ? color : scheme.onSurface,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

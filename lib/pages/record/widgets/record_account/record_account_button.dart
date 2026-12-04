@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/pages/record/widgets/record_account/record_account_sheet.dart';
+import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/account_book_sheet.dart';
 
 class RecordAccountButton extends StatelessWidget {
@@ -18,15 +19,26 @@ class RecordAccountButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: AlignmentDirectional.centerEnd,
-      child: TextButton(
-        onPressed: accounts.isEmpty ? null : () => _pick(context),
-        child: Text(
-          _label(context),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+    final scheme = Theme.of(context).colorScheme;
+    return OutlinedButton(
+      onPressed: accounts.isEmpty ? null : () => _pick(context),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: scheme.onSurface,
+        minimumSize: const Size(0, 36),
+        maximumSize: const Size(double.infinity, 36),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+        side: BorderSide(color: scheme.outline),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.m),
         ),
+        textStyle: Theme.of(context).textTheme.bodyLarge
+            ?.copyWith(fontWeight: FontWeight.w500),
+      ),
+      child: Text(
+        _label(context),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }

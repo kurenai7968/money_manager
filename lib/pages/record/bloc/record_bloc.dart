@@ -174,12 +174,7 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
   void _onEquals(RecordEqualsPressed event, Emitter<RecordState> emit) {
     final next = state.expression.evaluate();
     if (next == null) {
-      emit(
-        state.copyWith(
-          status: RecordStatus.failure,
-          error: RecordError.invalid,
-        ),
-      );
+      _fail(emit, RecordError.invalid);
       return;
     }
     _edit(emit, next);
@@ -193,6 +188,16 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
     emit(next.copyWith(error: RecordError.none, status: RecordStatus.success));
   }
 
+  void _fail(Emitter<RecordState> emit, RecordError error) {
+    emit(
+      state.copyWith(
+        status: RecordStatus.failure,
+        error: error,
+        failureCount: state.failureCount + 1,
+      ),
+    );
+  }
+
   Future<void> _onSave(
     RecordSavePressed event,
     Emitter<RecordState> emit,
@@ -200,7 +205,7 @@ class RecordBloc extends Bloc<RecordEvent, RecordState> {
     final accounts = state.accounts;
     final error = _validationError(state.result, accounts);
     if (error != null) {
-      emit(state.copyWith(status: RecordStatus.failure, error: error));
+      _fail(emit, error);
       return;
     }
     final type = state.type;

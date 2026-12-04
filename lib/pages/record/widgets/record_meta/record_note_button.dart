@@ -10,14 +10,24 @@ class RecordNoteButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final color = note.isEmpty ? scheme.onSurfaceVariant : scheme.onSurface;
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: TextButton(
         onPressed: () => _edit(context),
+        style: TextButton.styleFrom(
+          foregroundColor: color,
+          minimumSize: const Size(0, 36),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          padding: EdgeInsets.zero,
+          alignment: AlignmentDirectional.centerStart,
+        ),
         child: Text(
           note.isEmpty ? context.l10n.remark : note,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: color),
         ),
       ),
     );

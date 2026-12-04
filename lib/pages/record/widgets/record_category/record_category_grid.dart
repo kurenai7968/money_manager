@@ -22,37 +22,26 @@ class RecordCategoryGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     debugBuildCount++;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return Align(
-          alignment: AlignmentDirectional.topCenter,
-          child: SizedBox(
-            width: recordCategoryGridWidth(constraints.maxWidth),
-            height: constraints.maxHeight,
-            child: GridView.builder(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.l,
-                AppSpacing.m,
-                AppSpacing.l,
-                AppSpacing.m,
-              ),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: recordCategoryColumns,
-                mainAxisSpacing: recordCategoryGap,
-                crossAxisSpacing: recordCategoryGap,
-                mainAxisExtent: recordCategoryCellHeight,
-              ),
-              itemCount: categories.length,
-              itemBuilder: (context, index) {
-                final category = categories[index];
-                return RecordCategoryCell(
-                  category: category,
-                  selected: category.id == selectedId,
-                  onSelected: onSelected,
-                );
-              },
-            ),
-          ),
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.s,
+        AppSpacing.m,
+        AppSpacing.s,
+        AppSpacing.m,
+      ),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: recordCategoryColumns,
+        mainAxisSpacing: recordCategoryGap,
+        crossAxisSpacing: recordCategoryGap,
+        mainAxisExtent: recordCategoryCellHeight,
+      ),
+      itemCount: categories.length,
+      itemBuilder: (context, index) {
+        final category = categories[index];
+        return RecordCategoryCell(
+          category: category,
+          selected: category.id == selectedId,
+          onSelected: onSelected,
         );
       },
     );
