@@ -20,7 +20,7 @@ class HomeCalendarView extends StatelessWidget {
   final Locale locale;
   final ValueChanged<DateTime> onSelect;
   final EdgeInsets listPadding;
-  final VoidCallback onRecordReturned;
+  final VoidCallback onTransactionReturned;
 
   const HomeCalendarView({
     required this.month,
@@ -32,7 +32,7 @@ class HomeCalendarView extends StatelessWidget {
     required this.locale,
     required this.onSelect,
     required this.listPadding,
-    required this.onRecordReturned,
+    required this.onTransactionReturned,
     super.key,
   });
 
@@ -82,7 +82,7 @@ class HomeCalendarView extends StatelessWidget {
                   accounts: accounts,
                   locale: locale,
                   padding: listPadding,
-                  onReturned: onRecordReturned,
+                  onReturned: onTransactionReturned,
                 ),
         ),
       ],

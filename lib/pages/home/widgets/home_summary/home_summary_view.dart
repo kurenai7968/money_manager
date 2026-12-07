@@ -18,7 +18,7 @@ class HomeSummaryView extends StatelessWidget {
   final List<AccountModel> accounts;
   final Locale locale;
   final EdgeInsets listPadding;
-  final VoidCallback onRecordReturned;
+  final VoidCallback onTransactionReturned;
 
   const HomeSummaryView({
     required this.income,
@@ -29,7 +29,7 @@ class HomeSummaryView extends StatelessWidget {
     required this.accounts,
     required this.locale,
     required this.listPadding,
-    required this.onRecordReturned,
+    required this.onTransactionReturned,
     super.key,
   });
 
@@ -52,7 +52,7 @@ class HomeSummaryView extends StatelessWidget {
             accounts: accounts,
             locale: locale,
             listPadding: listPadding,
-            onRecordReturned: onRecordReturned,
+            onTransactionReturned: onTransactionReturned,
           ),
         ),
       ],

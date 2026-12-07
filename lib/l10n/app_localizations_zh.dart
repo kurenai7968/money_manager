@@ -24,7 +24,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings => '設定';
 
   @override
-  String get record => '記一筆';
+  String get transaction => '記一筆';
 
   @override
   String get transfer => '轉帳';
@@ -329,7 +329,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get settings => '设置';
 
   @override
-  String get record => '记一笔';
+  String get transaction => '记一笔';
 
   @override
   String get transfer => '转账';

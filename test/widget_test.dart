@@ -68,7 +68,7 @@ void main() {
     );
   });
 
-  testWidgets('Record hides the tab bar', (tester) async {
+  testWidgets('Transaction hides the tab bar', (tester) async {
     tester.platformDispatcher.localeTestValue = const Locale('en');
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
@@ -96,11 +96,11 @@ void main() {
     expect(fab.bottom, lessThanOrEqualTo(bar.top));
     expect(bar.right - fab.right, lessThan(32));
 
-    await tester.tap(find.byTooltip('Record'));
+    await tester.tap(find.byTooltip('Transaction'));
     await tester.pumpAndSettle();
 
     expect(find.text('Home'), findsNothing);
-    expect(find.byTooltip('Record'), findsNothing);
+    expect(find.byTooltip('Transaction'), findsNothing);
     expect(find.byType(BackButton), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));

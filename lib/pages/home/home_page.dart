@@ -6,8 +6,8 @@ import 'package:money_manager/models/app_setting_model.dart';
 import 'package:money_manager/pages/home/bloc/home_bloc.dart';
 import 'package:money_manager/pages/home/widgets/home_app_bar.dart';
 import 'package:money_manager/pages/home/widgets/home_calendar_view.dart';
-import 'package:money_manager/pages/home/widgets/home_record_button.dart';
 import 'package:money_manager/pages/home/widgets/home_summary/home_summary_view.dart';
+import 'package:money_manager/pages/home/widgets/home_transaction_button.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -50,11 +50,11 @@ class HomePage extends StatelessWidget {
                         accounts: state.accounts,
                         locale: locale,
                         listPadding: EdgeInsets.only(
-                          bottom: HomeRecordButton.listClearance,
+                          bottom: HomeTransactionButton.listClearance,
                         ),
-                        onRecordReturned: () => context.read<HomeBloc>().add(
-                          const HomeInitialized(),
-                        ),
+                        onTransactionReturned: () => context
+                            .read<HomeBloc>()
+                            .add(const HomeInitialized()),
                       )
                     : HomeCalendarView(
                         month: state.month,
@@ -67,13 +67,13 @@ class HomePage extends StatelessWidget {
                         onSelect: (day) =>
                             context.read<HomeBloc>().add(HomeDaySelected(day)),
                         listPadding: EdgeInsets.only(
-                          bottom: HomeRecordButton.listClearance,
+                          bottom: HomeTransactionButton.listClearance,
                         ),
-                        onRecordReturned: () => context.read<HomeBloc>().add(
-                          const HomeInitialized(),
-                        ),
+                        onTransactionReturned: () => context
+                            .read<HomeBloc>()
+                            .add(const HomeInitialized()),
                       ),
-                floatingActionButton: HomeRecordButton(
+                floatingActionButton: HomeTransactionButton(
                   onReturned: () =>
                       context.read<HomeBloc>().add(const HomeInitialized()),
                 ),

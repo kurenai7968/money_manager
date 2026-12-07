@@ -90,7 +90,7 @@ class TransactionItem extends StatelessWidget {
   }
 
   Future<void> _open(BuildContext context) async {
-    await context.push(AppRoutes.recordLocation(id: transaction.id));
+    await context.push(AppRoutes.transactionLocation(id: transaction.id));
     if (!context.mounted) {
       return;
     }

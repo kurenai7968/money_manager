@@ -20,7 +20,7 @@ After changing `lib/` or `test/`, run `flutter test` and finish only after it pa
 ## Stack
 
 - UI: `package:material_ui/material_ui.dart`.
-- Calendar: `table_calendar`. The home month grid and the record date picker both use `TableCalendar`. Do not build a day grid. Do not call `showDatePicker`.
+- Calendar: `table_calendar`. The home month grid and the transaction date picker both use `TableCalendar`. Do not build a day grid. Do not call `showDatePicker`.
 - State: `flutter_bloc` and `equatable`.
 - Navigation: `go_router`. Paths come from the `AppRoutes` enum. Do not hardcode path strings.
 - Localization: ARB files generate `AppLocalizations`. User-facing strings go through `context.l10n`.
@@ -69,7 +69,7 @@ lib/
 
 `AppSettingBloc` is the only bloc provided above the router. A page creates its own bloc and dispatches that bloc's start event. Widgets on the page read and dispatch only that bloc. They may also read `AppSettingBloc` for language, theme, the first weekday, or the income and expense color pair. `SettingsPage` does not create `AppSettingBloc`.
 
-When the user returns from the record route, the page that opened it dispatches its start event again. Home and account detail do this. When the user returns from the new-account route, the accounts page dispatches its start event again.
+When the user returns from the transaction route, the page that opened it dispatches its start event again. Home and account detail do this. When the user returns from the new-account route, the accounts page dispatches its start event again.
 
 ## AccountBook
 
@@ -82,7 +82,7 @@ When the user returns from the record route, the page that opened it dispatches 
 - The home summary and calendar share one month. That month has one balance: income minus expense. Transfers are excluded.
 - `amount` is a decimal greater than zero, in major currency units. The keypad expression is not stored.
 - Inserts omit `id`. SQLite assigns the integer primary key. Updates and deletes use that id.
-- An account with transactions is not deleted. It can be marked inactive only when its balance is zero and another active account remains. The last active account cannot be archived. An inactive account is omitted from the record picker.
+- An account with transactions is not deleted. It can be marked inactive only when its balance is zero and another active account remains. The last active account cannot be archived. An inactive account is omitted from the transaction picker.
 - A category that has transactions is marked inactive, not deleted. A category with no transactions can be deleted when another category remains. The last active category cannot be deleted or marked inactive.
 
 ## BLoC

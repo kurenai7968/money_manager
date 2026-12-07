@@ -108,7 +108,7 @@ void main() {
     );
   });
 
-  testWidgets('opening balance opens the record page as income', (
+  testWidgets('opening balance opens the transaction page as income', (
     tester,
   ) async {
     await _pumpItem(

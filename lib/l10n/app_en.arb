@@ -4,10 +4,10 @@
   "analysis": "Analysis",
   "accounts": "Accounts",
   "settings": "Settings",
-  "record": "Record",
+  "transaction": "Transaction",
   "transfer": "Transfer",
-  "@record": {
-    "description": "Label for the button that opens the record page."
+  "@transaction": {
+    "description": "Label for the button that opens the transaction page."
   },
   "showCalendar": "Calendar",
   "showSummary": "Summary",
@@ -82,7 +82,7 @@
   "deleteCategoryMessage": "Delete this category?",
   "done": "Done",
   "@done": {
-    "description": "Confirms the date chosen in the record date picker."
+    "description": "Confirms the date chosen in the transaction date picker."
   },
   "balance": "Balance",
   "monthBalance": "Balance",

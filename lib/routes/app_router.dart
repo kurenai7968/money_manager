@@ -63,7 +63,7 @@ class AppRouter {
           ],
         ),
         GoRoute(
-          path: AppRoutes.record.path,
+          path: AppRoutes.transaction.path,
           parentNavigatorKey: _rootKey,
           builder: (context, state) {
             final typeName = state.uri.queryParameters['type'];
@@ -73,7 +73,7 @@ class AppRouter {
                 type = item;
               }
             }
-            return RecordPage(
+            return TransactionPage(
               transactionId: _readId(state.uri.queryParameters['id']),
               initialType: type,
               initialAccountId: _readId(state.uri.queryParameters['from']),

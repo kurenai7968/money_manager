@@ -31,7 +31,7 @@ class AccountTransferButton extends StatelessWidget {
 
   Future<void> _open(BuildContext context) async {
     await context.push(
-      AppRoutes.recordLocation(
+      AppRoutes.transactionLocation(
         type: TransactionType.transfer.name,
         from: accountId,
       ),

@@ -12,7 +12,7 @@ class HomeRecentList extends StatelessWidget {
   final List<AccountModel> accounts;
   final Locale locale;
   final EdgeInsets listPadding;
-  final VoidCallback onRecordReturned;
+  final VoidCallback onTransactionReturned;
 
   const HomeRecentList({
     required this.days,
@@ -20,7 +20,7 @@ class HomeRecentList extends StatelessWidget {
     required this.accounts,
     required this.locale,
     required this.listPadding,
-    required this.onRecordReturned,
+    required this.onTransactionReturned,
     super.key,
   });
 
@@ -52,7 +52,7 @@ class HomeRecentList extends StatelessWidget {
                   accounts: accounts,
                   locale: locale,
                   padding: listPadding,
-                  onReturned: onRecordReturned,
+                  onReturned: onTransactionReturned,
                 ),
         ),
       ],

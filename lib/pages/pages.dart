@@ -5,5 +5,5 @@ export 'analysis/analysis_page.dart';
 export 'categories/categories_page.dart';
 export 'categories/category_form_page.dart';
 export 'home/home_page.dart';
-export 'record/record_page.dart';
+export 'transaction/transaction_page.dart';
 export 'settings/settings_page.dart';

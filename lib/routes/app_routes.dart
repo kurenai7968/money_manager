@@ -3,7 +3,7 @@ enum AppRoutes {
   analysis('/analysis'),
   accounts('/accounts'),
   settings('/settings'),
-  record('/record'),
+  transaction('/transaction'),
   accountNew('/account/new'),
   accountDetail('/account/:id'),
   accountEdit('/account/:id/edit'),
@@ -24,15 +24,18 @@ enum AppRoutes {
   static String editCategory(int id) =>
       AppRoutes.categoryEdit.path.replaceFirst(':id', '$id');
 
-  static String recordLocation({int? id, String? type, int? from}) {
+  static String transactionLocation({int? id, String? type, int? from}) {
     final query = <String, String>{
       if (id != null) 'id': '$id',
       if (type != null) 'type': type,
       if (from != null) 'from': '$from',
     };
     if (query.isEmpty) {
-      return AppRoutes.record.path;
+      return AppRoutes.transaction.path;
     }
-    return Uri(path: AppRoutes.record.path, queryParameters: query).toString();
+    return Uri(
+      path: AppRoutes.transaction.path,
+      queryParameters: query,
+    ).toString();
   }
 }

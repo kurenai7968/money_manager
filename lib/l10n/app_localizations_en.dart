@@ -24,7 +24,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings => 'Settings';
 
   @override
-  String get record => 'Record';
+  String get transaction => 'Transaction';
 
   @override
   String get transfer => 'Transfer';

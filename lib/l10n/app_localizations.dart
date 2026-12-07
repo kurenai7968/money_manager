@@ -124,11 +124,11 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
-  /// Label for the button that opens the record page.
+  /// Label for the button that opens the transaction page.
   ///
   /// In en, this message translates to:
-  /// **'Record'**
-  String get record;
+  /// **'Transaction'**
+  String get transaction;
 
   /// No description provided for @transfer.
   ///
@@ -544,7 +544,7 @@ abstract class AppLocalizations {
   /// **'Delete this category?'**
   String get deleteCategoryMessage;
 
-  /// Confirms the date chosen in the record date picker.
+  /// Confirms the date chosen in the transaction date picker.
   ///
   /// In en, this message translates to:
   /// **'Done'**
