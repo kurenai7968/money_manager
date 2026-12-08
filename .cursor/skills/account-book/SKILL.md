@@ -75,15 +75,15 @@ When the user returns from the transaction route, the page that opened it dispat
 
 - Cash, bank, and savings are assets. Credit is a liability, and its balance is the amount owed.
 - Balance is income and transfers in, minus expenses and transfers out. Spending on a credit account increases the amount owed. A transfer into a credit account decreases it.
-- Net worth is the sum of those balances, with credit subtracted and inactive accounts omitted.
+- Net worth is the sum of those balances, with credit subtracted and accounts with `is_delete` omitted.
 - A transfer is listed on both of its accounts. A screen that shows every transaction uses each transaction once.
 - A transfer has no category. Its two accounts must be different. Paying a credit card is a transfer from the funding account to the card.
 - There is no opening-balance transaction.
 - The home summary and calendar share one month. That month has one balance: income minus expense. Transfers are excluded.
 - `amount` is a decimal greater than zero, in major currency units. The keypad expression is not stored.
 - Inserts omit `id`. SQLite assigns the integer primary key. Updates and deletes use that id.
-- An account with transactions is not deleted. It can be marked inactive only when its balance is zero and another active account remains. The last active account cannot be archived. An inactive account is omitted from the transaction picker.
-- A category that has transactions is marked inactive, not deleted. A category with no transactions can be deleted when another category remains. The last active category cannot be deleted or marked inactive.
+- An account with transactions is not removed. It can be marked `is_delete` only when its balance is zero and another account with `is_delete` false remains. The last such account cannot be archived. An account with `is_delete` is omitted from the transaction picker.
+- A category that has transactions is marked `is_delete`, not removed. A category with no transactions can be removed when another category remains. The last category with `is_delete` false cannot be removed or marked `is_delete`.
 
 ## BLoC
 

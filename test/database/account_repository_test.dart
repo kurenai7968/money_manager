@@ -74,7 +74,7 @@ void main() {
       type: AccountType.bank,
       icon: 'other',
       sortOrder: 2,
-      isActive: false,
+      isDelete: true,
     );
     await accounts.save(cash);
     await accounts.save(card);
@@ -222,7 +222,7 @@ void main() {
 
     await expectLater(repository.archive(1), throwsA(isA<LastItemException>()));
 
-    expect((await repository.getAll()).single.isActive, isTrue);
+    expect((await repository.getAll()).single.isDelete, isFalse);
   });
 
   test('archives an account when another remains', () async {
@@ -250,7 +250,7 @@ void main() {
     await repository.archive(1);
 
     final loaded = await repository.getAll();
-    expect(loaded.singleWhere((account) => account.id == 1).isActive, isFalse);
-    expect(loaded.singleWhere((account) => account.id == 2).isActive, isTrue);
+    expect(loaded.singleWhere((account) => account.id == 1).isDelete, isTrue);
+    expect(loaded.singleWhere((account) => account.id == 2).isDelete, isFalse);
   });
 }

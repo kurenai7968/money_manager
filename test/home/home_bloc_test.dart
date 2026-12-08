@@ -323,7 +323,7 @@ void main() {
         ..add(const HomeAccountSelected(1));
       await bloc.stream.firstWhere((state) => state.selectedAccountId == 1);
       accountRepo.accounts[0] = accountRepo.accounts[0].copyWith(
-        isActive: false,
+        isDelete: true,
       );
       bloc.add(const HomeInitialized());
     },
@@ -347,7 +347,7 @@ void main() {
       isA<HomeState>()
           .having((state) => state.selectedAccountId, 'account', isNull)
           .having((state) => state.transactions, 'rows', hasLength(2))
-          .having((state) => state.accounts.single.isActive, 'active', isFalse),
+          .having((state) => state.accounts.single.isDelete, 'deleted', isTrue),
     ],
   );
 }

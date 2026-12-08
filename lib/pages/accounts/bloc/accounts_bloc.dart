@@ -86,7 +86,7 @@ class AccountsBloc extends Bloc<AccountsEvent, AccountsState> {
       var active = 0;
       var targetActive = false;
       for (final account in accounts) {
-        if (!account.isActive) {
+        if (account.isDelete) {
           continue;
         }
         active++;

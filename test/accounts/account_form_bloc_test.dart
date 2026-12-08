@@ -97,7 +97,7 @@ void main() {
       );
       expect(saved.type, AccountType.cash);
       expect(saved.icon, 'other');
-      expect(saved.isActive, isTrue);
+      expect(saved.isDelete, isFalse);
       expect(transactionRepo.transactions, isEmpty);
       expect(bloc.state.saved, isTrue);
     },
@@ -194,7 +194,7 @@ void main() {
       ),
     ],
     verify: (_) {
-      expect(accountRepo.accounts.single.isActive, isTrue);
+      expect(accountRepo.accounts.single.isDelete, isFalse);
     },
   );
 
@@ -229,12 +229,12 @@ void main() {
     verify: (bloc) {
       expect(bloc.state.canDelete, isTrue);
       expect(
-        accountRepo.accounts.singleWhere((account) => account.id == 1).isActive,
-        isFalse,
+        accountRepo.accounts.singleWhere((account) => account.id == 1).isDelete,
+        isTrue,
       );
       expect(
-        accountRepo.accounts.singleWhere((account) => account.id == 2).isActive,
-        isTrue,
+        accountRepo.accounts.singleWhere((account) => account.id == 2).isDelete,
+        isFalse,
       );
     },
   );

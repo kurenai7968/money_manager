@@ -129,7 +129,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       return null;
     }
     for (final account in _accountRows) {
-      if (account.id == accountId && account.isActive) {
+      if (account.id == accountId && !account.isDelete) {
         return accountId;
       }
     }

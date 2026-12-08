@@ -16,7 +16,7 @@ class CategoriesState extends Equatable {
   });
 
   List<CategoryModel> get active =>
-      categories.where((category) => category.isActive).toList();
+      categories.where((category) => !category.isDelete).toList();
 
   CategoriesState copyWith({
     CategoriesStatus? status,

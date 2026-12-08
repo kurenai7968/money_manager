@@ -10,7 +10,7 @@ class AccountModel extends Equatable {
   final AccountType type;
   final String icon;
   final int sortOrder;
-  final bool isActive;
+  final bool isDelete;
 
   const AccountModel({
     this.id,
@@ -21,7 +21,7 @@ class AccountModel extends Equatable {
     required this.type,
     required this.icon,
     required this.sortOrder,
-    this.isActive = true,
+    this.isDelete = false,
   });
 
   String labelFor(String languageCode) {
@@ -56,7 +56,7 @@ class AccountModel extends Equatable {
     AccountType? type,
     String? icon,
     int? sortOrder,
-    bool? isActive,
+    bool? isDelete,
   }) {
     return AccountModel(
       id: id ?? this.id,
@@ -67,7 +67,7 @@ class AccountModel extends Equatable {
       type: type ?? this.type,
       icon: icon ?? this.icon,
       sortOrder: sortOrder ?? this.sortOrder,
-      isActive: isActive ?? this.isActive,
+      isDelete: isDelete ?? this.isDelete,
     );
   }
 
@@ -81,6 +81,6 @@ class AccountModel extends Equatable {
     type,
     icon,
     sortOrder,
-    isActive,
+    isDelete,
   ];
 }

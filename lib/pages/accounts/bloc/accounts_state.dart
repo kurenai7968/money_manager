@@ -26,7 +26,7 @@ class AccountsState extends Equatable {
   });
 
   List<AccountModel> get active =>
-      accounts.where((account) => account.isActive).toList();
+      accounts.where((account) => !account.isDelete).toList();
 
   List<AccountLine> get assets => _lines(credit: false);
 

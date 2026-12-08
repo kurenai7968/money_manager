@@ -21,7 +21,7 @@ class AccountBookModel extends Equatable {
 double accountBookNetWorth(Iterable<AccountBookModel> books) {
   var total = 0.0;
   for (final book in books) {
-    if (!book.account.isActive) {
+    if (book.account.isDelete) {
       continue;
     }
     final balance = book.balance;

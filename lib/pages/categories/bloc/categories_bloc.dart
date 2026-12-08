@@ -106,9 +106,9 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
         return;
       }
       final activeCount = categories
-          .where((category) => category.isActive)
+          .where((category) => !category.isDelete)
           .length;
-      if (categories.length <= 1 || (existing.isActive && activeCount <= 1)) {
+      if (categories.length <= 1 || (!existing.isDelete && activeCount <= 1)) {
         emit(
           state.copyWith(
             status: CategoriesStatus.failure,
@@ -121,7 +121,7 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
       final source = transactions;
       final used = source == null ? 0 : await source.countForCategory(event.id);
       if (used > 0) {
-        await _repository.save(existing.copyWith(isActive: false));
+        await _repository.save(existing.copyWith(isDelete: true));
       } else {
         await _repository.delete(event.id);
       }

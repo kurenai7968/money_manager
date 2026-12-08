@@ -93,7 +93,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         return HomeAccountSheet(
           accounts: [
             for (final account in accounts)
-              if (account.isActive) account,
+              if (!account.isDelete) account,
           ],
           selectedId: selectedAccountId,
         );

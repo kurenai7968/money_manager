@@ -79,11 +79,11 @@ void main() {
 
     await expectLater(repository.delete(1), throwsA(isA<LastItemException>()));
     await expectLater(
-      repository.save(food.copyWith(isActive: false)),
+      repository.save(food.copyWith(isDelete: true)),
       throwsA(isA<LastItemException>()),
     );
 
-    expect((await repository.getAll()).single.isActive, isTrue);
+    expect((await repository.getAll()).single.isDelete, isFalse);
   });
 
   test('deletes a category when another remains', () async {
@@ -118,13 +118,13 @@ void main() {
     await repository.save(food);
     await repository.save(transit);
 
-    await repository.save(food.copyWith(isActive: false));
+    await repository.save(food.copyWith(isDelete: true));
 
     final loaded = await repository.getAll();
+    expect(loaded.singleWhere((category) => category.id == 1).isDelete, isTrue);
     expect(
-      loaded.singleWhere((category) => category.id == 1).isActive,
+      loaded.singleWhere((category) => category.id == 2).isDelete,
       isFalse,
     );
-    expect(loaded.singleWhere((category) => category.id == 2).isActive, isTrue);
   });
 }

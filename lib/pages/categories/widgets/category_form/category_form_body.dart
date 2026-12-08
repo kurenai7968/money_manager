@@ -29,7 +29,7 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
   String? _icon;
   late CategoryKind _type;
   var _sortOrder = 0;
-  var _isActive = true;
+  var _isDelete = false;
   var _ready = false;
   var _waiting = false;
   String? _error;
@@ -64,7 +64,7 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
       _icon = category.icon;
       _type = category.type;
       _sortOrder = category.sortOrder;
-      _isActive = category.isActive;
+      _isDelete = category.isDelete;
       return;
     }
     _sortOrder = _nextSortOrder(state.categories, _type);
@@ -148,7 +148,7 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
           icon: icon,
           type: _type,
           sortOrder: _sortOrder,
-          isActive: _isActive,
+          isDelete: _isDelete,
         ),
       ),
     );

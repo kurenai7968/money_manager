@@ -157,7 +157,7 @@ void main() {
       ),
     ],
     verify: (_) {
-      expect(repository.accounts.single.isActive, isTrue);
+      expect(repository.accounts.single.isDelete, isFalse);
     },
   );
 
@@ -179,12 +179,12 @@ void main() {
     act: (bloc) => bloc.add(const AccountArchivePressed(cash, balance: 0.0)),
     verify: (bloc) {
       expect(
-        bloc.state.accounts.singleWhere((account) => account.id == 1).isActive,
-        isFalse,
+        bloc.state.accounts.singleWhere((account) => account.id == 1).isDelete,
+        isTrue,
       );
       expect(
-        bloc.state.accounts.singleWhere((account) => account.id == 2).isActive,
-        isTrue,
+        bloc.state.accounts.singleWhere((account) => account.id == 2).isDelete,
+        isFalse,
       );
     },
   );
@@ -208,7 +208,7 @@ void main() {
           type: AccountType.bank,
           icon: 'other',
           sortOrder: 2,
-          isActive: false,
+          isDelete: true,
         ),
       ]);
       repository.balanceById[1] = 80.0;

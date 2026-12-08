@@ -12,13 +12,13 @@ class MemoryAccountRepository implements AccountRepository {
   @override
   Future<void> archive(int id) async {
     final index = accounts.indexWhere((account) => account.id == id);
-    if (accounts[index].isActive) {
-      final active = accounts.where((account) => account.isActive).length;
+    if (!accounts[index].isDelete) {
+      final active = accounts.where((account) => !account.isDelete).length;
       if (active <= 1) {
         throw const LastItemException();
       }
     }
-    accounts[index] = accounts[index].copyWith(isActive: false);
+    accounts[index] = accounts[index].copyWith(isDelete: true);
   }
 
   @override
@@ -37,7 +37,7 @@ class MemoryAccountRepository implements AccountRepository {
     };
     var netWorth = 0.0;
     for (final account in loaded) {
-      if (!account.isActive) {
+      if (account.isDelete) {
         continue;
       }
       final id = account.id;

@@ -6,7 +6,7 @@ class AccountTable {
   static const type = 'type';
   static const icon = 'icon';
   static const sortOrder = 'sort_order';
-  static const isActive = 'is_active';
+  static const isDelete = 'is_delete';
   static const languageEn = 'language_en';
   static const languageZh = 'language_zh';
   static const languageZhCn = 'language_zh_cn';
@@ -18,7 +18,7 @@ class AccountTable {
       '$type TEXT NOT NULL, '
       '$icon TEXT NOT NULL, '
       '$sortOrder INTEGER NOT NULL, '
-      '$isActive INTEGER NOT NULL, '
+      '$isDelete INTEGER NOT NULL, '
       '$languageEn TEXT, '
       '$languageZh TEXT, '
       '$languageZhCn TEXT)';

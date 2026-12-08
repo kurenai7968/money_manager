@@ -12,9 +12,9 @@ class MemoryCategoryRepository implements CategoryRepository {
     if (index == -1) {
       return;
     }
-    final active = categories.where((category) => category.isActive).length;
+    final active = categories.where((category) => !category.isDelete).length;
     final target = categories[index];
-    if (categories.length <= 1 || (target.isActive && active <= 1)) {
+    if (categories.length <= 1 || (!target.isDelete && active <= 1)) {
       throw const LastItemException();
     }
     categories.removeAt(index);
@@ -42,10 +42,10 @@ class MemoryCategoryRepository implements CategoryRepository {
   @override
   Future<int> save(CategoryModel category) async {
     final currentId = category.id;
-    if (currentId != null && !category.isActive) {
+    if (currentId != null && category.isDelete) {
       final index = categories.indexWhere((item) => item.id == currentId);
-      if (index != -1 && categories[index].isActive) {
-        final active = categories.where((item) => item.isActive).length;
+      if (index != -1 && !categories[index].isDelete) {
+        final active = categories.where((item) => !item.isDelete).length;
         if (active <= 1) {
           throw const LastItemException();
         }

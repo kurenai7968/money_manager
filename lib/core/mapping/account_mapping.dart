@@ -13,7 +13,7 @@ extension AccountEntityMapping on AccountEntity {
       type: AccountType.values.byName(type),
       icon: icon,
       sortOrder: sortOrder,
-      isActive: isActive,
+      isDelete: isDelete,
     );
   }
 }
@@ -29,7 +29,7 @@ extension AccountModelMapping on AccountModel {
       type: type.name,
       icon: icon,
       sortOrder: sortOrder,
-      isActive: isActive,
+      isDelete: isDelete,
     );
   }
 }

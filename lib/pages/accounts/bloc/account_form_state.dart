@@ -15,7 +15,7 @@ class AccountFormState extends Equatable {
   final AccountType type;
   final String icon;
   final int sortOrder;
-  final bool isActive;
+  final bool isDelete;
   final String name;
   final bool localized;
 
@@ -30,7 +30,7 @@ class AccountFormState extends Equatable {
     this.type = AccountType.cash,
     this.icon = 'other',
     this.sortOrder = 0,
-    this.isActive = true,
+    this.isDelete = false,
     this.name = '',
     this.localized = false,
   });
@@ -46,7 +46,7 @@ class AccountFormState extends Equatable {
     AccountType? type,
     String? icon,
     int? sortOrder,
-    bool? isActive,
+    bool? isDelete,
     String? name,
     bool? localized,
   }) {
@@ -61,7 +61,7 @@ class AccountFormState extends Equatable {
       type: type ?? this.type,
       icon: icon ?? this.icon,
       sortOrder: sortOrder ?? this.sortOrder,
-      isActive: isActive ?? this.isActive,
+      isDelete: isDelete ?? this.isDelete,
       name: name ?? this.name,
       localized: localized ?? this.localized,
     );
@@ -79,7 +79,7 @@ class AccountFormState extends Equatable {
     type,
     icon,
     sortOrder,
-    isActive,
+    isDelete,
     name,
     localized,
   ];

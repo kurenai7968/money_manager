@@ -10,7 +10,7 @@ class CategoryModel extends Equatable {
   final String icon;
   final CategoryKind type;
   final int sortOrder;
-  final bool isActive;
+  final bool isDelete;
 
   const CategoryModel({
     this.id,
@@ -21,7 +21,7 @@ class CategoryModel extends Equatable {
     required this.icon,
     required this.type,
     required this.sortOrder,
-    this.isActive = true,
+    this.isDelete = false,
   });
 
   String labelFor(String languageCode) {
@@ -56,7 +56,7 @@ class CategoryModel extends Equatable {
     String? icon,
     CategoryKind? type,
     int? sortOrder,
-    bool? isActive,
+    bool? isDelete,
   }) {
     return CategoryModel(
       id: id ?? this.id,
@@ -67,7 +67,7 @@ class CategoryModel extends Equatable {
       icon: icon ?? this.icon,
       type: type ?? this.type,
       sortOrder: sortOrder ?? this.sortOrder,
-      isActive: isActive ?? this.isActive,
+      isDelete: isDelete ?? this.isDelete,
     );
   }
 
@@ -81,6 +81,6 @@ class CategoryModel extends Equatable {
     icon,
     type,
     sortOrder,
-    isActive,
+    isDelete,
   ];
 }

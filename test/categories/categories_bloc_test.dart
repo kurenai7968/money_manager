@@ -144,7 +144,7 @@ void main() {
       ),
     ],
     verify: (_) {
-      expect(repository.categories.single.isActive, isTrue);
+      expect(repository.categories.single.isDelete, isFalse);
     },
   );
 
@@ -162,14 +162,14 @@ void main() {
       expect(
         bloc.state.categories
             .singleWhere((category) => category.id == 1)
-            .isActive,
-        isFalse,
+            .isDelete,
+        isTrue,
       );
       expect(
         bloc.state.categories
             .singleWhere((category) => category.id == 2)
-            .isActive,
-        isTrue,
+            .isDelete,
+        isFalse,
       );
     },
   );

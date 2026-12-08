@@ -13,7 +13,7 @@ extension CategoryEntityMapping on CategoryEntity {
       icon: icon,
       type: CategoryKind.values.byName(type),
       sortOrder: sortOrder,
-      isActive: isActive,
+      isDelete: isDelete,
     );
   }
 }
@@ -29,7 +29,7 @@ extension CategoryModelMapping on CategoryModel {
       icon: icon,
       type: type.name,
       sortOrder: sortOrder,
-      isActive: isActive,
+      isDelete: isDelete,
     );
   }
 }

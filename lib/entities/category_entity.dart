@@ -16,7 +16,7 @@ class CategoryEntity extends Equatable {
   final String type;
   final int sortOrder;
   @BoolIntConverter()
-  final bool isActive;
+  final bool isDelete;
 
   const CategoryEntity({
     this.id,
@@ -27,7 +27,7 @@ class CategoryEntity extends Equatable {
     required this.icon,
     required this.type,
     required this.sortOrder,
-    required this.isActive,
+    required this.isDelete,
   });
 
   factory CategoryEntity.fromJson(Map<String, dynamic> json) =>
@@ -45,6 +45,6 @@ class CategoryEntity extends Equatable {
     icon,
     type,
     sortOrder,
-    isActive,
+    isDelete,
   ];
 }

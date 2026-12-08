@@ -36,16 +36,16 @@ class CategoryRepositoryImpl implements CategoryRepository {
   Future<int> save(CategoryModel category) {
     return guard('Category could not be saved.', () async {
       final id = category.id;
-      if (id != null && !category.isActive) {
+      if (id != null && category.isDelete) {
         final rows = await _database.query(
           CategoryTable.tableName,
-          columns: [CategoryTable.isActive],
+          columns: [CategoryTable.isDelete],
           where: '${CategoryTable.id} = ?',
           whereArgs: [id],
         );
-        final wasActive =
-            rows.isNotEmpty && rows.single[CategoryTable.isActive] == 1;
-        if (wasActive && await _activeCount() <= 1) {
+        final wasKept =
+            rows.isNotEmpty && rows.single[CategoryTable.isDelete] == 0;
+        if (wasKept && await _activeCount() <= 1) {
           throw const LastItemException();
         }
       }
@@ -61,7 +61,7 @@ class CategoryRepositoryImpl implements CategoryRepository {
     return guard('Category could not be deleted.', () async {
       final rows = await _database.query(
         CategoryTable.tableName,
-        columns: [CategoryTable.isActive],
+        columns: [CategoryTable.isDelete],
         where: '${CategoryTable.id} = ?',
         whereArgs: [id],
       );
@@ -71,8 +71,8 @@ class CategoryRepositoryImpl implements CategoryRepository {
       final total = await _database.count(
         'SELECT COUNT(*) FROM ${CategoryTable.tableName}',
       );
-      final isActive = rows.single[CategoryTable.isActive] == 1;
-      if (total <= 1 || (isActive && await _activeCount() <= 1)) {
+      final isDelete = rows.single[CategoryTable.isDelete] == 1;
+      if (total <= 1 || (!isDelete && await _activeCount() <= 1)) {
         throw const LastItemException();
       }
       await _database.delete(
@@ -86,7 +86,7 @@ class CategoryRepositoryImpl implements CategoryRepository {
   Future<int> _activeCount() {
     return _database.count(
       'SELECT COUNT(*) FROM ${CategoryTable.tableName} '
-      'WHERE ${CategoryTable.isActive} = 1',
+      'WHERE ${CategoryTable.isDelete} = 0',
     );
   }
 

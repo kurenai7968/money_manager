@@ -74,7 +74,7 @@ class AnalysisBloc extends Bloc<AnalysisEvent, AnalysisState> {
         categories: _categoryRows,
         accounts: [
           for (final account in _accountRows)
-            if (account.isActive) account,
+            if (!account.isDelete) account,
         ],
       ),
     );

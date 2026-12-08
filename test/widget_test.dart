@@ -143,7 +143,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Delete'), findsNothing);
-    expect((await loadAccounts()).single.isActive, isTrue);
+    expect((await loadAccounts()).single.isDelete, isFalse);
   });
 
   testWidgets('deleting an account asks for confirmation', (tester) async {
@@ -176,8 +176,8 @@ void main() {
     expect(
       (await loadAccounts())
           .singleWhere((account) => account.name == 'Wallet')
-          .isActive,
-      isTrue,
+          .isDelete,
+      isFalse,
     );
 
     await tester.ensureVisible(find.text('Delete'));
@@ -193,12 +193,12 @@ void main() {
 
     final accounts = await loadAccounts();
     expect(
-      accounts.singleWhere((account) => account.languageEn == 'Cash').isActive,
-      isTrue,
+      accounts.singleWhere((account) => account.languageEn == 'Cash').isDelete,
+      isFalse,
     );
     expect(
-      accounts.singleWhere((account) => account.name == 'Wallet').isActive,
-      isFalse,
+      accounts.singleWhere((account) => account.name == 'Wallet').isDelete,
+      isTrue,
     );
   });
 }

@@ -72,8 +72,8 @@ void main() {
         'INSERT INTO ${AccountTable.tableName} '
         '(${AccountTable.id}, ${AccountTable.name}, ${AccountTable.type}, '
         '${AccountTable.icon}, ${AccountTable.sortOrder}, '
-        '${AccountTable.isActive}) VALUES (?, ?, ?, ?, ?, ?)',
-        [1, 'Alpha', 'cash', 'other', 1, 1],
+        '${AccountTable.isDelete}) VALUES (?, ?, ?, ?, ?, ?)',
+        [1, 'Alpha', 'cash', 'other', 1, 0],
       );
       final updated = await database.rawUpdate(
         'UPDATE ${AccountTable.tableName} SET ${AccountTable.name} = ? '
@@ -144,6 +144,6 @@ Map<String, dynamic> _account(int id, String name) {
     AccountTable.type: 'cash',
     AccountTable.icon: 'other',
     AccountTable.sortOrder: id,
-    AccountTable.isActive: 1,
+    AccountTable.isDelete: 0,
   };
 }

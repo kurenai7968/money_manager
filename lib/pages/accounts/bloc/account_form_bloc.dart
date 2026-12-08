@@ -105,7 +105,7 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
       type: state.type,
       icon: state.icon,
       sortOrder: state.sortOrder,
-      isActive: state.isActive,
+      isDelete: state.isDelete,
     );
     if (!account.hasLabel) {
       emit(
@@ -190,12 +190,12 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
   }
 
   bool _canDelete(AccountModel account) {
-    if (!account.isActive) {
+    if (account.isDelete) {
       return false;
     }
     var active = 0;
     for (final item in _accountRows) {
-      if (item.isActive) {
+      if (!item.isDelete) {
         active++;
       }
     }
@@ -227,7 +227,7 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
           type: existing.type,
           icon: existing.icon,
           sortOrder: existing.sortOrder,
-          isActive: existing.isActive,
+          isDelete: existing.isDelete,
           localized:
               existing.languageEn != null ||
               existing.languageZh != null ||

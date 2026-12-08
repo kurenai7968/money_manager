@@ -78,16 +78,15 @@ class AccountRepositoryImpl implements AccountRepository {
     return guard('Account could not be archived.', () async {
       final rows = await _database.query(
         AccountTable.tableName,
-        columns: [AccountTable.isActive],
+        columns: [AccountTable.isDelete],
         where: '${AccountTable.id} = ?',
         whereArgs: [id],
       );
-      final activeRow =
-          rows.isNotEmpty && rows.single[AccountTable.isActive] == 1;
-      if (activeRow) {
+      final kept = rows.isNotEmpty && rows.single[AccountTable.isDelete] == 0;
+      if (kept) {
         final active = await _database.count(
           'SELECT COUNT(*) FROM ${AccountTable.tableName} '
-          'WHERE ${AccountTable.isActive} = 1',
+          'WHERE ${AccountTable.isDelete} = 0',
         );
         if (active <= 1) {
           throw const LastItemException();
@@ -95,7 +94,7 @@ class AccountRepositoryImpl implements AccountRepository {
       }
       await _database.update(
         AccountTable.tableName,
-        {AccountTable.isActive: 0},
+        {AccountTable.isDelete: 1},
         where: '${AccountTable.id} = ?',
         whereArgs: [id],
       );
@@ -162,7 +161,7 @@ WITH account_balance AS (
     $accounts.${AccountTable.type} AS ${AccountTable.type},
     $accounts.${AccountTable.icon} AS ${AccountTable.icon},
     $accounts.${AccountTable.sortOrder} AS ${AccountTable.sortOrder},
-    $accounts.${AccountTable.isActive} AS ${AccountTable.isActive},
+    $accounts.${AccountTable.isDelete} AS ${AccountTable.isDelete},
     $balance AS balance
   FROM ${AccountTable.tableName} $accounts
   LEFT JOIN ${TransactionTable.tableName} $transactions
@@ -178,14 +177,14 @@ WITH account_balance AS (
     $accounts.${AccountTable.type},
     $accounts.${AccountTable.icon},
     $accounts.${AccountTable.sortOrder},
-    $accounts.${AccountTable.isActive}
+    $accounts.${AccountTable.isDelete}
 )
 SELECT
   account_balance.*,
   SUM(
     CASE
-      WHEN ${AccountTable.isActive} = 1 AND ${AccountTable.type} = '${AccountType.credit.name}' THEN -balance
-      WHEN ${AccountTable.isActive} = 1 THEN balance
+      WHEN ${AccountTable.isDelete} = 0 AND ${AccountTable.type} = '${AccountType.credit.name}' THEN -balance
+      WHEN ${AccountTable.isDelete} = 0 THEN balance
       ELSE 0
     END
   ) OVER () AS net_worth

@@ -16,8 +16,8 @@ AccountEntity _$AccountEntityFromJson(Map<String, dynamic> json) =>
       type: json['type'] as String,
       icon: json['icon'] as String,
       sortOrder: (json['sort_order'] as num).toInt(),
-      isActive: const BoolIntConverter().fromJson(
-        (json['is_active'] as num).toInt(),
+      isDelete: const BoolIntConverter().fromJson(
+        (json['is_delete'] as num).toInt(),
       ),
     );
 
@@ -31,5 +31,5 @@ Map<String, dynamic> _$AccountEntityToJson(AccountEntity instance) =>
       'type': instance.type,
       'icon': instance.icon,
       'sort_order': instance.sortOrder,
-      'is_active': const BoolIntConverter().toJson(instance.isActive),
+      'is_delete': const BoolIntConverter().toJson(instance.isDelete),
     };

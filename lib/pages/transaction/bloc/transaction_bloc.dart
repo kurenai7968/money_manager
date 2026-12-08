@@ -291,7 +291,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
   TransactionState _refresh(TransactionState current) {
     final loaded = [
       for (final account in _accountRows)
-        if (account.isActive) account,
+        if (!account.isDelete) account,
     ];
     final opened = _applyOpening(current);
     final edited = _applyExisting(opened);
@@ -376,7 +376,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
   ) {
     final visible = [
       for (final category in _categoryRows)
-        if (category.isActive && category.type.name == current.type.name)
+        if (!category.isDelete && category.type.name == current.type.name)
           category,
     ]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
     var categoryId = current.categoryId;
