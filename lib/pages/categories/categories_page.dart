@@ -14,20 +14,8 @@ class CategoriesPage extends StatelessWidget {
       create: (context) =>
           CategoriesBloc(context.read(), transactions: context.read())
             ..add(const CategoriesInitialized()),
-      child: CategoriesFrame(
-        child: BlocBuilder<CategoriesBloc, CategoriesState>(
-          builder: (context, state) {
-            return Scaffold(
-              appBar: const CategoriesAppBar(),
-              body: CategoriesBody(
-                categories: state.active,
-                onReorder: (ids) => context.read<CategoriesBloc>().add(
-                  CategoriesReorderPressed(ids),
-                ),
-              ),
-            );
-          },
-        ),
+      child: const CategoriesFrame(
+        child: Scaffold(appBar: CategoriesAppBar(), body: CategoriesBody()),
       ),
     );
   }

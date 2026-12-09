@@ -29,6 +29,8 @@ extension ContextExtension on BuildContext {
     return setting.locale ?? Localizations.localeOf(this);
   }
 
+  Locale get bookLocale => formatLocale(appSetting);
+
   AppSettingModel get appSetting {
     try {
       return watch<AppSettingBloc>().state.appSetting;

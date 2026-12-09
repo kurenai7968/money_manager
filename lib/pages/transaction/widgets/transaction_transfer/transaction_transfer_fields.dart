@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/pages/transaction/widgets/transaction_account/transaction_account_sheet.dart';
+import 'package:money_manager/pages/transaction/widgets/transaction_transfer/transaction_transfer_tile.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/account_book_sheet.dart';
 
@@ -23,28 +24,17 @@ class TransactionTransferFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = context.categoryLanguageCode;
     return ListView(
       children: [
-        ListTile(
-          title: Text(context.l10n.fromAccount),
-          trailing: Text(
-            _name(
-              fromId,
-              context.l10n.chooseAccount,
-              context.categoryLanguageCode,
-            ),
-          ),
+        TransactionTransferTile(
+          title: context.l10n.fromAccount,
+          value: _name(fromId, context.l10n.chooseAccount, languageCode),
           onTap: () => _pick(context, onFrom, fromId),
         ),
-        ListTile(
-          title: Text(context.l10n.toAccount),
-          trailing: Text(
-            _name(
-              toId,
-              context.l10n.chooseAccount,
-              context.categoryLanguageCode,
-            ),
-          ),
+        TransactionTransferTile(
+          title: context.l10n.toAccount,
+          value: _name(toId, context.l10n.chooseAccount, languageCode),
           onTap: () => _pick(context, onTo, toId),
         ),
         Padding(

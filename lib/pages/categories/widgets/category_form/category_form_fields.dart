@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
+import 'package:money_manager/pages/categories/widgets/category_form/category_kind_picker.dart';
 import 'package:money_manager/pages/categories/widgets/icon_choice/icon_choice_grid.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/models/account_book_kinds/category_kind.dart';
@@ -34,21 +35,7 @@ class CategoryFormFields extends StatelessWidget {
         const SizedBox(height: AppSpacing.s),
         TextField(controller: name),
         const SizedBox(height: AppSpacing.xl),
-        if (!editing)
-          SegmentedButton<CategoryKind>(
-            segments: [
-              ButtonSegment(
-                value: CategoryKind.expense,
-                label: Text(context.l10n.expense),
-              ),
-              ButtonSegment(
-                value: CategoryKind.income,
-                label: Text(context.l10n.income),
-              ),
-            ],
-            selected: {type},
-            onSelectionChanged: (value) => onType(value.first),
-          ),
+        if (!editing) CategoryKindPicker(type: type, onType: onType),
         const SizedBox(height: AppSpacing.xl),
         Text(context.l10n.icon, style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: AppSpacing.s),

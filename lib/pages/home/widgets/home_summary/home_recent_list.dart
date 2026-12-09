@@ -1,28 +1,13 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
-import 'package:money_manager/models/account_model.dart';
-import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/models/day_account_book.dart';
+import 'package:money_manager/pages/home/bloc/home_bloc.dart';
+import 'package:money_manager/pages/home/widgets/home_transaction_button.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/transaction/transaction_list.dart';
 
 class HomeRecentList extends StatelessWidget {
-  final List<DayAccountBook> days;
-  final List<CategoryModel> categories;
-  final List<AccountModel> accounts;
-  final Locale locale;
-  final EdgeInsets listPadding;
-  final VoidCallback onTransactionReturned;
-
-  const HomeRecentList({
-    required this.days,
-    required this.categories,
-    required this.accounts,
-    required this.locale,
-    required this.listPadding,
-    required this.onTransactionReturned,
-    super.key,
-  });
+  const HomeRecentList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,16 +29,28 @@ class HomeRecentList extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: days.isEmpty
-              ? Center(child: Text(context.l10n.emptyMonth))
-              : TransactionList(
-                  days: days,
-                  categories: categories,
-                  accounts: accounts,
-                  locale: locale,
-                  padding: listPadding,
-                  onReturned: onTransactionReturned,
+          child: BlocBuilder<HomeBloc, HomeState>(
+            buildWhen: (previous, current) =>
+                previous.days != current.days ||
+                previous.categories != current.categories ||
+                previous.accounts != current.accounts,
+            builder: (context, state) {
+              if (state.days.isEmpty) {
+                return Center(child: Text(context.l10n.emptyMonth));
+              }
+              return TransactionList(
+                days: state.days,
+                categories: state.categories,
+                accounts: state.accounts,
+                locale: context.bookLocale,
+                padding: const EdgeInsets.only(
+                  bottom: HomeTransactionButton.listClearance,
                 ),
+                onReturned: () =>
+                    context.read<HomeBloc>().add(const HomeInitialized()),
+              );
+            },
+          ),
         ),
       ],
     );

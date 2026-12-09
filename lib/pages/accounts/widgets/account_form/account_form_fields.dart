@@ -3,7 +3,7 @@ import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/account_book_kinds/account_type.dart';
 import 'package:money_manager/pages/accounts/bloc/account_form_bloc.dart';
 import 'package:money_manager/pages/accounts/widgets/account_form/account_form_error_label.dart';
-import 'package:money_manager/pages/accounts/widgets/account_form/account_type_label.dart';
+import 'package:money_manager/pages/accounts/widgets/account_form/account_type_choices.dart';
 import 'package:money_manager/pages/categories/widgets/icon_choice/icon_choice_grid.dart';
 import 'package:money_manager/themes/app_themes.dart';
 
@@ -44,18 +44,7 @@ class AccountFormFields extends StatelessWidget {
           onSelected: onIcon,
         ),
         const SizedBox(height: AppSpacing.xl),
-        Wrap(
-          spacing: AppSpacing.s,
-          runSpacing: AppSpacing.s,
-          children: [
-            for (final value in AccountType.values)
-              ChoiceChip(
-                label: Text(accountTypeLabel(context.l10n, value)),
-                selected: type == value,
-                onSelected: (_) => onType(value),
-              ),
-          ],
-        ),
+        AccountTypeChoices(type: type, onType: onType),
         if (error != AccountFormError.none) ...[
           const SizedBox(height: AppSpacing.m),
           Text(

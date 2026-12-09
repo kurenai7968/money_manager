@@ -2,13 +2,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/core/extensions/context_extension.dart';
-import 'package:money_manager/models/category_model.dart';
+import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 import 'package:money_manager/pages/categories/bloc/categories_bloc.dart';
 import 'package:money_manager/pages/categories/widgets/category_form/category_form_actions.dart';
+import 'package:money_manager/pages/categories/widgets/category_form/category_form_draft.dart';
 import 'package:money_manager/pages/categories/widgets/category_form/category_form_fields.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/confirm_delete_dialog.dart';
-import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 
 class CategoryFormBody extends StatefulWidget {
   final int? categoryId;
@@ -25,49 +25,15 @@ class CategoryFormBody extends StatefulWidget {
 }
 
 class _CategoryFormBodyState extends State<CategoryFormBody> {
-  final _name = TextEditingController();
-  String? _icon;
-  late CategoryKind _type;
-  var _sortOrder = 0;
-  var _isDelete = false;
-  var _ready = false;
-  var _waiting = false;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _type = widget.initialKind;
-  }
+  late final CategoryFormDraft _draft = CategoryFormDraft(
+    categoryId: widget.categoryId,
+    initialKind: widget.initialKind,
+  );
 
   @override
   void dispose() {
-    _name.dispose();
+    _draft.dispose();
     super.dispose();
-  }
-
-  void _apply(CategoriesState state) {
-    if (_ready) {
-      return;
-    }
-    if (state.status != CategoriesStatus.success &&
-        state.status != CategoriesStatus.failure) {
-      return;
-    }
-    _ready = true;
-    final existing = state.categories.where(
-      (category) => category.id == widget.categoryId,
-    );
-    if (existing.isNotEmpty) {
-      final category = existing.first;
-      _name.text = category.labelFor(context.categoryLanguageCode);
-      _icon = category.icon;
-      _type = category.type;
-      _sortOrder = category.sortOrder;
-      _isDelete = category.isDelete;
-      return;
-    }
-    _sortOrder = _nextSortOrder(state.categories, _type);
   }
 
   @override
@@ -76,46 +42,46 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
       listenWhen: (previous, current) =>
           previous.status != current.status || previous.error != current.error,
       listener: (context, state) {
-        if (!_waiting) {
+        if (!_draft.waiting) {
           return;
         }
         if (state.status == CategoriesStatus.success &&
             state.error == CategoriesError.none) {
           context.pop();
         } else if (state.error == CategoriesError.nameRequired) {
-          setState(() => _error = context.l10n.nameRequired);
-          _waiting = false;
+          setState(() => _draft.error = context.l10n.nameRequired);
+          _draft.waiting = false;
         } else if (state.error == CategoriesError.lastRemaining) {
-          setState(() => _error = context.l10n.keepOne);
-          _waiting = false;
+          setState(() => _draft.error = context.l10n.keepOne);
+          _draft.waiting = false;
         }
       },
       buildWhen: (previous, current) =>
           previous.status != current.status ||
           previous.categories != current.categories,
       builder: (context, state) {
-        _apply(state);
+        _draft.apply(
+          state,
+          (category) => category.labelFor(context.categoryLanguageCode),
+        );
         final editing = widget.categoryId != null;
         return ListView(
           padding: const EdgeInsets.all(AppSpacing.l),
           children: [
             CategoryFormFields(
-              name: _name,
+              name: _draft.name,
               editing: editing,
-              type: _type,
-              icon: _icon,
-              error: _error,
+              type: _draft.type,
+              icon: _draft.icon,
+              error: _draft.error,
               onType: (type) {
                 final categories = context
                     .read<CategoriesBloc>()
                     .state
                     .categories;
-                setState(() {
-                  _type = type;
-                  _sortOrder = _nextSortOrder(categories, type);
-                });
+                setState(() => _draft.selectType(categories, type));
               },
-              onIcon: (icon) => setState(() => _icon = icon),
+              onIcon: (icon) => setState(() => _draft.selectIcon(icon)),
             ),
             CategoryFormActions(
               canDelete: editing && state.active.length > 1,
@@ -129,29 +95,13 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
   }
 
   void _save() {
-    final text = _name.text.trim();
-    if (text.isEmpty) {
-      setState(() => _error = context.l10n.nameRequired);
+    final model = _draft.modelToSave(context.l10n);
+    if (model == null) {
+      setState(() {});
       return;
     }
-    final icon = _icon;
-    if (icon == null) {
-      setState(() => _error = context.l10n.iconRequired);
-      return;
-    }
-    _waiting = true;
-    context.read<CategoriesBloc>().add(
-      CategorySavePressed(
-        CategoryModel(
-          id: widget.categoryId,
-          name: text,
-          icon: icon,
-          type: _type,
-          sortOrder: _sortOrder,
-          isDelete: _isDelete,
-        ),
-      ),
-    );
+    _draft.waiting = true;
+    context.read<CategoriesBloc>().add(CategorySavePressed(model));
   }
 
   Future<void> _delete() async {
@@ -166,18 +116,7 @@ class _CategoryFormBodyState extends State<CategoryFormBody> {
     if (!confirmed || !mounted) {
       return;
     }
-    _waiting = true;
+    _draft.waiting = true;
     context.read<CategoriesBloc>().add(CategoryDeletePressed(id));
   }
-}
-
-int _nextSortOrder(List<CategoryModel> categories, CategoryKind type) {
-  final orders = [
-    for (final category in categories)
-      if (category.type == type) category.sortOrder,
-  ];
-  if (orders.isEmpty) {
-    return 0;
-  }
-  return orders.reduce((left, right) => left > right ? left : right) + 1;
 }

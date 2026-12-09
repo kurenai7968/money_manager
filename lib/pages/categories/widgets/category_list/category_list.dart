@@ -1,12 +1,8 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/models/category_model.dart';
-import 'package:money_manager/routes/app_routes.dart';
+import 'package:money_manager/pages/categories/widgets/category_list/category_row.dart';
 import 'package:money_manager/themes/app_themes.dart';
-import 'package:money_manager/themes/account_book_palette.dart';
 import 'package:money_manager/widgets/account_book_reorder.dart';
-import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 
 class CategoryList extends StatefulWidget {
   final List<CategoryModel> categories;
@@ -45,31 +41,10 @@ class _CategoryListState extends State<CategoryList> {
       onReorderItem: _reorder,
       itemBuilder: (context, index) {
         final category = _categories[index];
-        return ListTile(
+        return CategoryRow(
           key: ValueKey(category.id),
-          onTap: () {
-            final id = category.id;
-            if (id != null) {
-              context.push(AppRoutes.editCategory(id));
-            }
-          },
-          leading: CircleAvatar(
-            backgroundColor: context.accountBookColor(
-              income: category.type == CategoryKind.income,
-            ),
-            child: Icon(
-              AccountBookPalette.icon(category.icon),
-              color: Theme.of(context).colorScheme.onPrimary,
-            ),
-          ),
-          title: Text(category.labelFor(context.categoryLanguageCode)),
-          trailing: ReorderableDragStartListener(
-            index: index,
-            child: Icon(
-              Icons.drag_handle,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
+          category: category,
+          index: index,
         );
       },
     );

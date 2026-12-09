@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:money_manager/pages/analysis/widgets/analysis_overview/analysis_month_bar.dart';
 
 class AnalysisMonthBars extends StatelessWidget {
   final List<DateTime> months;
@@ -21,26 +22,11 @@ class AnalysisMonthBars extends StatelessWidget {
         children: [
           for (var index = 0; index < months.length; index++)
             Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FractionallySizedBox(
-                        heightFactor: values[index] / maxValue,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: index == months.length - 1
-                                ? Theme.of(context).colorScheme.primary
-                                : Theme.of(context).colorScheme.outline,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Text('${months[index].month}'),
-                ],
+              child: AnalysisMonthBar(
+                month: months[index].month,
+                value: values[index],
+                maxValue: maxValue,
+                current: index == months.length - 1,
               ),
             ),
         ],

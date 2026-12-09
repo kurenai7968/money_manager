@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:money_manager/core/extensions/context_extension.dart';
 import 'package:money_manager/core/extensions/date_time_extension.dart';
-import 'package:money_manager/core/utils/cached_date_format.dart';
 import 'package:money_manager/models/enums/first_day_of_week.dart';
+import 'package:money_manager/pages/transaction/widgets/transaction_app_bar/transaction_date_actions.dart';
+import 'package:money_manager/pages/transaction/widgets/transaction_app_bar/transaction_date_heading.dart';
+import 'package:money_manager/pages/transaction/widgets/transaction_app_bar/transaction_month_bar.dart';
 import 'package:money_manager/themes/app_themes.dart';
 import 'package:money_manager/widgets/account_book_calendar/account_book_calendar.dart';
 
@@ -38,8 +39,6 @@ class _TransactionDateDialogState extends State<TransactionDateDialog> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final locale = widget.locale;
     final screen = MediaQuery.sizeOf(context);
     final cap = AppSpacing.xl * 16;
     final available = screen.width - AppSpacing.l * 2;
@@ -56,31 +55,12 @@ class _TransactionDateDialogState extends State<TransactionDateDialog> {
             shrinkWrap: true,
             padding: const EdgeInsets.all(AppSpacing.l),
             children: [
-              Text(
-                cachedYearMonthDay(locale).format(_day),
-                style: textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              Row(
-                children: [
-                  IconButton(
-                    tooltip: context.l10n.previousMonth,
-                    onPressed: () => _shiftMonth(-1),
-                    icon: const Icon(Icons.chevron_left),
-                  ),
-                  Expanded(
-                    child: Text(
-                      cachedYearMonth(locale).format(_focused),
-                      style: textTheme.titleMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: context.l10n.nextMonth,
-                    onPressed: () => _shiftMonth(1),
-                    icon: const Icon(Icons.chevron_right),
-                  ),
-                ],
+              TransactionDateHeading(day: _day, locale: widget.locale),
+              TransactionMonthBar(
+                focused: _focused,
+                locale: widget.locale,
+                onPrevious: () => _shiftMonth(-1),
+                onNext: () => _shiftMonth(1),
               ),
               SizedBox(
                 height: AccountBookCalendar.extent(context, header: false),
@@ -88,7 +68,7 @@ class _TransactionDateDialogState extends State<TransactionDateDialog> {
                   focusedDay: _focused,
                   selectedDay: _day,
                   firstDayOfWeek: widget.firstDayOfWeek,
-                  locale: locale,
+                  locale: widget.locale,
                   onDaySelected: (selected, focused) {
                     setState(() {
                       _day = selected.dateOnly;
@@ -104,19 +84,7 @@ class _TransactionDateDialogState extends State<TransactionDateDialog> {
                 ),
               ),
               const SizedBox(height: AppSpacing.s),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: Text(context.l10n.cancel),
-                  ),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, _day),
-                    child: Text(context.l10n.done),
-                  ),
-                ],
-              ),
+              TransactionDateActions(day: _day),
             ],
           ),
         ),
