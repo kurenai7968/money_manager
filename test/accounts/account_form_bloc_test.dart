@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_manager/models/account_model.dart';
@@ -45,9 +43,7 @@ void main() {
     'rejects a blank name',
     build: buildBloc,
     act: (bloc) async {
-      bloc.add(
-        const AccountFormInitialized(languageCode: 'en', locale: Locale('en')),
-      );
+      bloc.add(const AccountFormInitialized(languageCode: 'en'));
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
@@ -59,9 +55,11 @@ void main() {
         'status',
         AccountFormStatus.loading,
       ),
-      isA<AccountFormState>()
-          .having((state) => state.prepared, 'prepared', isTrue)
-          .having((state) => state.sortOrder, 'sort', 5),
+      isA<AccountFormState>().having(
+        (state) => state.prepared,
+        'prepared',
+        isTrue,
+      ),
       isA<AccountFormState>().having(
         (state) => state.error,
         'error',
@@ -78,9 +76,7 @@ void main() {
     'saves a new account from the form fields',
     build: buildBloc,
     act: (bloc) async {
-      bloc.add(
-        const AccountFormInitialized(languageCode: 'en', locale: Locale('en')),
-      );
+      bloc.add(const AccountFormInitialized(languageCode: 'en'));
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
@@ -97,6 +93,7 @@ void main() {
       );
       expect(saved.type, AccountType.cash);
       expect(saved.icon, 'other');
+      expect(saved.sortOrder, 5);
       expect(saved.isDelete, isFalse);
       expect(transactionRepo.transactions, isEmpty);
       expect(bloc.state.saved, isTrue);
@@ -121,13 +118,7 @@ void main() {
     build: buildBloc,
     act: (bloc) async {
       accountRepo.balanceById[1] = -100.0;
-      bloc.add(
-        const AccountFormInitialized(
-          accountId: 1,
-          languageCode: 'en',
-          locale: Locale('en'),
-        ),
-      );
+      bloc.add(const AccountFormInitialized(accountId: 1, languageCode: 'en'));
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
@@ -144,11 +135,9 @@ void main() {
         'status',
         AccountFormStatus.loading,
       ),
-      isA<AccountFormState>().having(
-        (state) => state.editing,
-        'editing',
-        isTrue,
-      ),
+      isA<AccountFormState>()
+          .having((state) => state.prepared, 'prepared', isTrue)
+          .having((state) => state.name, 'name', 'Cash'),
       isA<AccountFormState>().having(
         (state) => state.error,
         'error',
@@ -161,13 +150,7 @@ void main() {
     'keeps the last account',
     build: buildBloc,
     act: (bloc) async {
-      bloc.add(
-        const AccountFormInitialized(
-          accountId: 1,
-          languageCode: 'en',
-          locale: Locale('en'),
-        ),
-      );
+      bloc.add(const AccountFormInitialized(accountId: 1, languageCode: 'en'));
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
@@ -185,7 +168,7 @@ void main() {
         AccountFormStatus.loading,
       ),
       isA<AccountFormState>()
-          .having((state) => state.editing, 'editing', isTrue)
+          .having((state) => state.prepared, 'prepared', isTrue)
           .having((state) => state.canDelete, 'delete', isFalse),
       isA<AccountFormState>().having(
         (state) => state.error,
@@ -211,13 +194,7 @@ void main() {
           sortOrder: 1,
         ),
       );
-      bloc.add(
-        const AccountFormInitialized(
-          accountId: 1,
-          languageCode: 'en',
-          locale: Locale('en'),
-        ),
-      );
+      bloc.add(const AccountFormInitialized(accountId: 1, languageCode: 'en'));
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }
@@ -243,9 +220,7 @@ void main() {
     'emits failure when the account cannot be saved',
     build: buildBloc,
     act: (bloc) async {
-      bloc.add(
-        const AccountFormInitialized(languageCode: 'en', locale: Locale('en')),
-      );
+      bloc.add(const AccountFormInitialized(languageCode: 'en'));
       if (!bloc.state.prepared) {
         await bloc.stream.firstWhere((state) => state.prepared);
       }

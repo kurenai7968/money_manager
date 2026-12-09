@@ -77,7 +77,7 @@ void main() {
     build: () => buildBloc(1),
     act: (bloc) => bloc.add(const AccountDetailInitialized()),
     verify: (bloc) {
-      expect(bloc.state.history.map((item) => item.id), [2, 4]);
+      expect(_historyIds(bloc.state), [2, 4]);
       expect(bloc.state.balance, -1200);
     },
     expect: () => [
@@ -111,7 +111,7 @@ void main() {
             AccountDetailStatus.success,
           )
           .having((state) => state.account, 'account', isNull)
-          .having((state) => state.history, 'history', isEmpty),
+          .having((state) => state.days, 'days', isEmpty),
     ],
   );
 
@@ -137,6 +137,13 @@ void main() {
           .having((state) => state.account, 'account', isNull),
     ],
   );
+}
+
+List<int?> _historyIds(AccountDetailState state) {
+  return [
+    for (final day in state.days)
+      for (final item in day.transactions) item.id,
+  ];
 }
 
 class _FailingAccounts implements AccountRepository {

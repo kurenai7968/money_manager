@@ -77,7 +77,6 @@ void main() {
           .having((state) => state.expense, 'expense', 18)
           .having((state) => state.income, 'income', 0)
           .having((state) => state.balance, 'balance', -18)
-          .having((state) => state.transactions, 'month', hasLength(2))
           .having(
             (state) => state.days.single.transactions,
             'day',
@@ -116,7 +115,7 @@ void main() {
         isA<HomeState>()
             .having((state) => state.month, 'month', nextMonth)
             .having((state) => state.selectedDay, 'day', nextDay)
-            .having((state) => state.transactions, 'rows', isEmpty),
+            .having((state) => state.days, 'rows', isEmpty),
         isA<HomeState>()
             .having((state) => state.month, 'month', currentMonth)
             .having((state) => state.selectedDay, 'day', backDay),
@@ -249,7 +248,7 @@ void main() {
           .having((state) => state.expense, 'expense', 0)
           .having((state) => state.income, 'income', 0)
           .having((state) => state.balance, 'balance', 0)
-          .having((state) => state.transactions, 'rows', isEmpty),
+          .having((state) => state.days, 'rows', isEmpty),
     ],
   );
 
@@ -289,23 +288,23 @@ void main() {
           .having((state) => state.income, 'income', 9)
           .having((state) => state.expense, 'expense', 18)
           .having((state) => state.balance, 'balance', -9)
-          .having((state) => state.transactions, 'rows', hasLength(3)),
+          .having(_rows, 'rows', 3),
       isA<HomeState>()
           .having((state) => state.selectedAccountId, 'account', 2)
           .having((state) => state.income, 'income', 9)
           .having((state) => state.expense, 'expense', 0)
           .having((state) => state.balance, 'balance', 9)
-          .having((state) => state.transactions, 'rows', hasLength(2)),
+          .having(_rows, 'rows', 2),
       isA<HomeState>()
           .having((state) => state.selectedAccountId, 'account', 1)
           .having((state) => state.income, 'income', 0)
           .having((state) => state.expense, 'expense', 18)
           .having((state) => state.balance, 'balance', -18)
-          .having((state) => state.transactions, 'rows', hasLength(2))
+          .having(_rows, 'rows', 2)
           .having((state) => state.days.single.net, 'net', -18),
       isA<HomeState>()
           .having((state) => state.selectedAccountId, 'account', isNull)
-          .having((state) => state.transactions, 'rows', hasLength(3)),
+          .having(_rows, 'rows', 3),
     ],
   );
 
@@ -338,7 +337,7 @@ void main() {
           .having((state) => state.selectedAccountId, 'account', isNull),
       isA<HomeState>()
           .having((state) => state.selectedAccountId, 'account', 1)
-          .having((state) => state.transactions, 'rows', hasLength(2)),
+          .having(_rows, 'rows', 2),
       isA<HomeState>().having(
         (state) => state.status,
         'status',
@@ -346,10 +345,18 @@ void main() {
       ),
       isA<HomeState>()
           .having((state) => state.selectedAccountId, 'account', isNull)
-          .having((state) => state.transactions, 'rows', hasLength(2))
+          .having(_rows, 'rows', 2)
           .having((state) => state.accounts.single.isDelete, 'deleted', isTrue),
     ],
   );
+}
+
+int _rows(HomeState state) {
+  var count = 0;
+  for (final day in state.days) {
+    count += day.transactions.length;
+  }
+  return count;
 }
 
 AccountModel _account(

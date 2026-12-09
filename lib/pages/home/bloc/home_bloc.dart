@@ -114,7 +114,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         status: _failed ? HomeStatus.failure : HomeStatus.success,
         selectedAccountId: accountId,
         clearSelectedAccount: accountId == null,
-        transactions: transactions,
         income: income,
         expense: expense,
         days: daysOf(transactions),

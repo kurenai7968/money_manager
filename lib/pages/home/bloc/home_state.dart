@@ -9,7 +9,6 @@ class HomeState extends Equatable {
   final HomeView view;
   final DateTime month;
   final DateTime? selectedDay;
-  final List<TransactionModel> transactions;
   final double income;
   final double expense;
   final double balance;
@@ -23,7 +22,6 @@ class HomeState extends Equatable {
     required this.selectedDay,
     required this.status,
     required this.view,
-    required this.transactions,
     required this.income,
     required this.expense,
     required this.days,
@@ -40,7 +38,6 @@ class HomeState extends Equatable {
       selectedDay: today.dateOnly,
       status: HomeStatus.initial,
       view: HomeView.summary,
-      transactions: const [],
       income: 0,
       expense: 0,
       days: const [],
@@ -55,7 +52,6 @@ class HomeState extends Equatable {
     HomeView? view,
     DateTime? month,
     DateTime? selectedDay,
-    List<TransactionModel>? transactions,
     double? income,
     double? expense,
     List<DayAccountBook>? days,
@@ -69,7 +65,6 @@ class HomeState extends Equatable {
       view: view ?? this.view,
       month: month ?? this.month,
       selectedDay: selectedDay ?? this.selectedDay,
-      transactions: transactions ?? this.transactions,
       income: income ?? this.income,
       expense: expense ?? this.expense,
       days: days ?? this.days,
@@ -87,7 +82,6 @@ class HomeState extends Equatable {
     view,
     month,
     selectedDay,
-    transactions,
     income,
     expense,
     balance,

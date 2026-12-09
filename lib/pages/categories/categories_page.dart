@@ -21,8 +21,8 @@ class CategoriesPage extends StatelessWidget {
               appBar: const CategoriesAppBar(),
               body: CategoriesBody(
                 categories: state.active,
-                onReorder: (kind, ids) => context.read<CategoriesBloc>().add(
-                  CategoriesReorderPressed(kind, ids),
+                onReorder: (ids) => context.read<CategoriesBloc>().add(
+                  CategoriesReorderPressed(ids),
                 ),
               ),
             );

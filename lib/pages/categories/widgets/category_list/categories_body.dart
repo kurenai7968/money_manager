@@ -6,7 +6,7 @@ import 'package:money_manager/models/account_book_kinds/category_kind.dart';
 
 class CategoriesBody extends StatelessWidget {
   final List<CategoryModel> categories;
-  final void Function(CategoryKind kind, List<int> ids) onReorder;
+  final ValueChanged<List<int>> onReorder;
 
   const CategoriesBody({
     required this.categories,
@@ -27,7 +27,7 @@ class CategoriesBody extends StatelessWidget {
               for (final category in categories)
                 if (category.type == kind) category,
             ],
-            onReorder: (ids) => onReorder(kind, ids),
+            onReorder: onReorder,
           ),
       ],
     );

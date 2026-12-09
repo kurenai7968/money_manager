@@ -30,11 +30,10 @@ class CategoryDeletePressed extends CategoriesEvent {
 }
 
 class CategoriesReorderPressed extends CategoriesEvent {
-  final CategoryKind kind;
   final List<int> ids;
 
-  const CategoriesReorderPressed(this.kind, this.ids);
+  const CategoriesReorderPressed(this.ids);
 
   @override
-  List<Object?> get props => [kind, ids];
+  List<Object?> get props => [ids];
 }

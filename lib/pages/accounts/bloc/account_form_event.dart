@@ -10,16 +10,11 @@ sealed class AccountFormEvent extends Equatable {
 class AccountFormInitialized extends AccountFormEvent {
   final int? accountId;
   final String languageCode;
-  final Locale locale;
 
-  const AccountFormInitialized({
-    required this.languageCode,
-    required this.locale,
-    this.accountId,
-  });
+  const AccountFormInitialized({required this.languageCode, this.accountId});
 
   @override
-  List<Object?> get props => [accountId, languageCode, locale];
+  List<Object?> get props => [accountId, languageCode];
 }
 
 class AccountFormTypeSelected extends AccountFormEvent {

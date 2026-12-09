@@ -4,14 +4,12 @@ enum AnalysisStatus { initial, loading, success, failure }
 
 class AnalysisState extends Equatable {
   final AnalysisStatus status;
-  final DateTime month;
   final CategoryKind kind;
   final AnalysisRollup rollup;
   final List<CategoryModel> categories;
   final List<AccountModel> accounts;
 
   const AnalysisState({
-    required this.month,
     required this.rollup,
     this.status = AnalysisStatus.initial,
     this.kind = CategoryKind.expense,
@@ -21,7 +19,6 @@ class AnalysisState extends Equatable {
 
   AnalysisState copyWith({
     AnalysisStatus? status,
-    DateTime? month,
     CategoryKind? kind,
     AnalysisRollup? rollup,
     List<CategoryModel>? categories,
@@ -29,7 +26,6 @@ class AnalysisState extends Equatable {
   }) {
     return AnalysisState(
       status: status ?? this.status,
-      month: month ?? this.month,
       kind: kind ?? this.kind,
       rollup: rollup ?? this.rollup,
       categories: categories ?? this.categories,
@@ -38,12 +34,5 @@ class AnalysisState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    status,
-    month,
-    kind,
-    rollup,
-    categories,
-    accounts,
-  ];
+  List<Object?> get props => [status, kind, rollup, categories, accounts];
 }

@@ -31,7 +31,6 @@ class AnalysisBloc extends Bloc<AnalysisEvent, AnalysisState> {
   static AnalysisState _initial(DateTime Function() now) {
     final month = now().monthStart;
     return AnalysisState(
-      month: month,
       rollup: analysisRollup(const [], month, CategoryKind.expense),
     );
   }
@@ -69,7 +68,6 @@ class AnalysisBloc extends Bloc<AnalysisEvent, AnalysisState> {
     emit(
       base.copyWith(
         status: _failed ? AnalysisStatus.failure : AnalysisStatus.success,
-        month: month,
         rollup: analysisRollup(_transactionRows, month, base.kind),
         categories: _categoryRows,
         accounts: [

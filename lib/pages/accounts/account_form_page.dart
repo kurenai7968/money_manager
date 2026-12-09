@@ -30,7 +30,6 @@ class AccountFormPage extends StatelessWidget {
                 AccountFormInitialized(
                   accountId: accountId,
                   languageCode: languageCode,
-                  locale: locale,
                 ),
               ),
           child: BlocListener<AccountFormBloc, AccountFormState>(
@@ -48,7 +47,6 @@ class AccountFormPage extends StatelessWidget {
                 return Scaffold(
                   appBar: AccountFormAppBar(editing: accountId != null),
                   body: AccountFormBody(
-                    accountId: accountId,
                     state: state,
                     onIcon: (icon) => context.read<AccountFormBloc>().add(
                       AccountFormIconSelected(icon),

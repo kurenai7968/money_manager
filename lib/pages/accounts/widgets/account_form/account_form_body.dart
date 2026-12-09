@@ -8,7 +8,6 @@ import 'package:money_manager/widgets/confirm_delete_dialog.dart';
 import 'package:money_manager/models/account_book_kinds/account_type.dart';
 
 class AccountFormBody extends StatefulWidget {
-  final int? accountId;
   final AccountFormState state;
   final ValueChanged<String> onIcon;
   final ValueChanged<AccountType> onType;
@@ -16,7 +15,6 @@ class AccountFormBody extends StatefulWidget {
   final VoidCallback onDelete;
 
   const AccountFormBody({
-    required this.accountId,
     required this.state,
     required this.onIcon,
     required this.onType,

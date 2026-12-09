@@ -4,7 +4,6 @@ import 'package:money_manager/models/account_book_model.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/day_account_book.dart';
-import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/services/account_book_service.dart';
 
 part 'account_detail_event.dart';
@@ -68,7 +67,6 @@ class AccountDetailBloc extends Bloc<AccountDetailEvent, AccountDetailState> {
         status: status,
         account: selected.account,
         balance: selected.balance,
-        history: selected.transactions,
         days: daysOf(selected.transactions),
         categories: categories,
         accounts: accounts,

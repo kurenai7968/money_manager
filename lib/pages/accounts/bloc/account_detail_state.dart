@@ -6,7 +6,6 @@ class AccountDetailState extends Equatable {
   final AccountDetailStatus status;
   final AccountModel? account;
   final double balance;
-  final List<TransactionModel> history;
   final List<DayAccountBook> days;
   final List<CategoryModel> categories;
   final List<AccountModel> accounts;
@@ -15,7 +14,6 @@ class AccountDetailState extends Equatable {
     this.status = AccountDetailStatus.initial,
     this.account,
     this.balance = 0,
-    this.history = const [],
     this.days = const [],
     this.categories = const [],
     this.accounts = const [],
@@ -26,7 +24,6 @@ class AccountDetailState extends Equatable {
     AccountModel? account,
     bool clearAccount = false,
     double? balance,
-    List<TransactionModel>? history,
     List<DayAccountBook>? days,
     List<CategoryModel>? categories,
     List<AccountModel>? accounts,
@@ -35,7 +32,6 @@ class AccountDetailState extends Equatable {
       status: status ?? this.status,
       account: clearAccount ? null : account ?? this.account,
       balance: balance ?? this.balance,
-      history: history ?? this.history,
       days: days ?? this.days,
       categories: categories ?? this.categories,
       accounts: accounts ?? this.accounts,
@@ -47,7 +43,6 @@ class AccountDetailState extends Equatable {
     status,
     account,
     balance,
-    history,
     days,
     categories,
     accounts,

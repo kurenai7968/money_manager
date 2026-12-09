@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_manager/models/account_book_kinds/account_type.dart';
@@ -15,6 +13,10 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
   final AccountRepository _accounts;
   final AccountBookService _accountBook;
   var _prepared = false;
+  int? _accountId;
+  var _sortOrder = 0;
+  var _isDelete = false;
+  var _localized = false;
   String? _languageCode;
   String? _languageEn;
   String? _languageZh;
@@ -40,15 +42,13 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
     Emitter<AccountFormState> emit,
   ) async {
     _languageCode = event.languageCode;
-    final next = state.copyWith(
-      editing: event.accountId != null,
-      accountId: event.accountId ?? state.accountId,
-    );
-    if (_prepared || _languageCode == null) {
-      emit(next);
+    if (event.accountId != null) {
+      _accountId = event.accountId;
+    }
+    if (_prepared) {
       return;
     }
-    emit(next.copyWith(status: AccountFormStatus.loading));
+    emit(state.copyWith(status: AccountFormStatus.loading));
     try {
       final loaded = await _accountBook.loadAccounts();
       _accountRows = [for (final book in loaded) book.account];
@@ -59,10 +59,10 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
     } catch (_) {
       _accountRows = const [];
       _balances = const {};
-      emit(next.copyWith(status: AccountFormStatus.failure));
+      emit(state.copyWith(status: AccountFormStatus.failure));
       return;
     }
-    _emitPrepared(emit, next);
+    _emitPrepared(emit, state);
   }
 
   void _onTypeSelected(
@@ -95,17 +95,17 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
     }
     final code = event.languageCode;
     final account = AccountModel(
-      id: state.accountId,
-      name: state.localized ? null : name,
-      languageEn: state.localized ? (code == 'en' ? name : _languageEn) : null,
-      languageZh: state.localized ? (code == 'zh' ? name : _languageZh) : null,
-      languageZhCn: state.localized
+      id: _accountId,
+      name: _localized ? null : name,
+      languageEn: _localized ? (code == 'en' ? name : _languageEn) : null,
+      languageZh: _localized ? (code == 'zh' ? name : _languageZh) : null,
+      languageZhCn: _localized
           ? (code == 'zh_CN' ? name : _languageZhCn)
           : null,
       type: state.type,
       icon: state.icon,
-      sortOrder: state.sortOrder,
-      isDelete: state.isDelete,
+      sortOrder: _sortOrder,
+      isDelete: _isDelete,
     );
     if (!account.hasLabel) {
       emit(
@@ -118,9 +118,9 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
     }
     try {
       final id = await _accounts.save(account);
+      _accountId = id;
       emit(
         state.copyWith(
-          accountId: id,
           status: AccountFormStatus.success,
           error: AccountFormError.none,
           saved: true,
@@ -135,7 +135,7 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
     AccountFormArchivePressed event,
     Emitter<AccountFormState> emit,
   ) async {
-    final id = state.accountId;
+    final id = _accountId;
     if (id == null) {
       return;
     }
@@ -210,7 +210,7 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
     _prepared = true;
     AccountModel? existing;
     for (final account in _accountRows) {
-      if (account.id == current.accountId) {
+      if (account.id == _accountId) {
         existing = account;
         break;
       }
@@ -219,19 +219,18 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
       _languageEn = existing.languageEn;
       _languageZh = existing.languageZh;
       _languageZhCn = existing.languageZhCn;
+      _sortOrder = existing.sortOrder;
+      _isDelete = existing.isDelete;
+      _localized =
+          existing.languageEn != null ||
+          existing.languageZh != null ||
+          existing.languageZhCn != null;
       emit(
         current.copyWith(
           status: AccountFormStatus.success,
           prepared: true,
-          editing: true,
           type: existing.type,
           icon: existing.icon,
-          sortOrder: existing.sortOrder,
-          isDelete: existing.isDelete,
-          localized:
-              existing.languageEn != null ||
-              existing.languageZh != null ||
-              existing.languageZhCn != null,
           name: existing.labelFor(code),
           canDelete: _canDelete(existing),
         ),
@@ -244,12 +243,7 @@ class AccountFormBloc extends Bloc<AccountFormEvent, AccountFormState> {
         sortOrder = account.sortOrder + 1;
       }
     }
-    emit(
-      current.copyWith(
-        status: AccountFormStatus.success,
-        prepared: true,
-        sortOrder: sortOrder,
-      ),
-    );
+    _sortOrder = sortOrder;
+    emit(current.copyWith(status: AccountFormStatus.success, prepared: true));
   }
 }
