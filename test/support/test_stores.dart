@@ -22,7 +22,7 @@ Future<String> openTestDatabase() async {
     '${DateTime.now().microsecondsSinceEpoch}-'
     '${_databaseNames.nextInt(1 << 32)}.db',
   );
-  await AppDatabase.instance.initialize(path: file);
+  await AppDatabase.instance.initialize(path: file, seed: false);
   addTearDown(() => deleteTestDatabase(file));
   return file;
 }

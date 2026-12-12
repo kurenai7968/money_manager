@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:money_manager/app_config.dart';
+import 'package:money_manager/database/sqlite/seed_account_book.dart';
 import 'package:money_manager/database/sqlite/sql_executor.dart';
 import 'package:money_manager/database/sqlite/tables/account_table.dart';
 import 'package:money_manager/database/sqlite/tables/category_table.dart';
@@ -23,7 +24,7 @@ class AppDatabase with _SqlExecutorMethods implements SqlExecutor {
   @override
   DatabaseExecutor get _executor => _db;
 
-  Future<void> initialize({String? path}) async {
+  Future<void> initialize({String? path, bool seed = true}) async {
     if (_database != null) return;
     _database = await openDatabase(
       path ?? await _defaultPath(),
@@ -34,6 +35,9 @@ class AppDatabase with _SqlExecutorMethods implements SqlExecutor {
         await db.execute(TransactionTable.createSql);
       },
     );
+    if (seed) {
+      await seedAccountBook(database: this);
+    }
   }
 
   @visibleForTesting

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:money_manager/app.dart';
 import 'package:money_manager/database/sqlite/app_database.dart';
+import 'package:money_manager/database/sqlite/seed_account_book.dart';
 import 'package:money_manager/models/account_model.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/transaction_model.dart';
@@ -9,7 +10,6 @@ import 'package:money_manager/repositories/account_repository.dart';
 import 'package:money_manager/repositories/category_repository.dart';
 import 'package:money_manager/repositories/transaction_repository.dart';
 import 'package:money_manager/routes/app_router.dart';
-import 'package:money_manager/services/account_book_service.dart';
 
 import 'test_stores.dart';
 
@@ -38,10 +38,7 @@ Future<void> pumpApp(
   for (final transaction in transactions) {
     await transactionRepository.save(transaction);
   }
-  await seedAccountBook(
-    accounts: accountRepository,
-    categories: categoryRepository,
-  );
+  await seedAccountBook(database: database);
   AppRouter.reset();
   await tester.pumpWidget(const App());
 }

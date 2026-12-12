@@ -65,7 +65,7 @@ lib/
 
 `AppProviders` constructs `AccountRepositoryImpl`, `CategoryRepositoryImpl`, `TransactionRepositoryImpl`, `AppSettingRepositoryImpl`, and `AccountBookServiceImpl`. It provides those repositories, the service, and `AppSettingBloc`. It does not take repository arguments. Repository implementations take named constructor arguments (`database` for SQLite, `store` for settings).
 
-`AccountBookServiceImpl` takes the account, category, and transaction repositories as named arguments. A page bloc calls it to load accounts with balances, load categories, and save or delete a transaction. A single-table write goes to that table's repository. `seedAccountBook` runs once at startup. Reads do not check for an empty table.
+`AccountBookServiceImpl` takes the account, category, and transaction repositories as named arguments. A page bloc calls it to load accounts with balances, load categories, and save or delete a transaction. A single-table write goes to that table's repository. `seedAccountBook` lives in `database/sqlite` and runs once from `AppDatabase.initialize`. A test that inserts rows first calls it after those inserts. Reads do not check for an empty table.
 
 `AppSettingBloc` is the only bloc provided above the router. A page creates its own bloc and dispatches that bloc's start event. Widgets on the page read and dispatch only that bloc. They may also read `AppSettingBloc` for language, theme, the first weekday, or the income and expense color pair. `SettingsPage` does not create `AppSettingBloc`.
 

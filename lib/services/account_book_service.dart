@@ -1,6 +1,4 @@
 import 'package:money_manager/models/account_book_model.dart';
-import 'package:money_manager/models/account_defaults.dart';
-import 'package:money_manager/models/category_defaults.dart';
 import 'package:money_manager/models/category_model.dart';
 import 'package:money_manager/models/transaction_model.dart';
 import 'package:money_manager/repositories/account_repository.dart';
@@ -15,20 +13,6 @@ abstract interface class AccountBookService {
   Future<int> saveTransaction(TransactionModel transaction);
 
   Future<void> deleteTransaction(int id);
-}
-
-Future<void> seedAccountBook({
-  required AccountRepository accounts,
-  required CategoryRepository categories,
-}) async {
-  if ((await accounts.getAll()).isEmpty) {
-    await accounts.save(defaultAccount());
-  }
-  if ((await categories.getAll()).isEmpty) {
-    for (final category in defaultCategories()) {
-      await categories.save(category);
-    }
-  }
 }
 
 class AccountBookServiceImpl implements AccountBookService {
